@@ -5,6 +5,7 @@ Sources:
 - dqxxkx.cn current issue page, because its listed RSS XML is currently 404.
 - ygxb.ac.cn official per-issue RSS endpoints discovered from its RSS page JS.
 - ch.whu.edu.cn official per-issue RSS files.
+- 测绘学报 current issue from the official CAST journal platform.
 """
 
 from __future__ import annotations
@@ -50,6 +51,10 @@ DEFAULT_HEADERS = {
 
 UTC = dt.timezone.utc
 RUN_TIMEZONE = ZoneInfo("Asia/Shanghai")
+CHXB_SOURCE = "测绘学报"
+CHXB_BASE = "https://castjournals.cast.org.cn/joweb/chxb/CN/"
+CHXB_CURRENT = CHXB_BASE + "current"
+COMBINED_FEED_DESCRIPTION = "武汉大学学报（信息科学版）、地球信息科学学报、遥感学报、测绘学报官方期刊内容汇总。"
 
 OFFICIAL_FEED_URLS = {
     "0264-8377": "https://rss.sciencedirect.com/publication/science/02648377",
@@ -902,6 +907,64 @@ def parse_dqxxkx_current() -> list[FeedItem]:
     return items
 
 
+def parse_chxb_current(text: str) -> list[FeedItem]:
+    soup = BeautifulSoup(text, "html.parser")
+    issue = soup.select_one("span.n-j-q")
+    issue_text = issue.get_text(" ", strip=True) if issue else ""
+    match = re.search(r"刊出日期\s*[:：]\s*(\d{4}-\d{2}-\d{2})", issue_text)
+    if not match:
+        raise ValueError("Missing 测绘学报 issue publication date")
+    published = dt.date.fromisoformat(match[1])
+
+    items = []
+    for article in soup.select("li.noselectrow .article-l"):
+        title_link = article.select_one(".j-title-1 a[href]")
+        if title_link is None:
+            raise ValueError("Missing 测绘学报 article link")
+        title = " ".join(title_link.get_text(" ", strip=True).split())
+        link = urllib.parse.urljoin(CHXB_CURRENT, title_link["href"])
+        if not title or not re.fullmatch(re.escape(CHXB_BASE) + r"\d+", link):
+            raise ValueError("Invalid 测绘学报 article title or official URL")
+        doi_node = article.select_one(".j-doi")
+        doi = re.search(r"10\.11947/j\.AGCS\.[\w.\-]+",
+                        doi_node.get_text(" ", strip=True), re.I) if doi_node else None
+        authors = article.select_one(".j-author")
+        citation = article.select_one(".j-volumn")
+        fields = []
+        if authors:
+            fields.append("作者：" + authors.get_text(" ", strip=True))
+        if citation:
+            fields.append(citation.get_text(" ", strip=True))
+        if doi:
+            fields.append("DOI: " + doi[0])
+        items.append(FeedItem(
+            source=CHXB_SOURCE, title=title, link=link,
+            guid=f"doi:{doi[0].lower()}" if doi else link,
+            description="<br/>".join(html.escape(field) for field in fields),
+            source_url=CHXB_CURRENT,
+            dates={"publication": published.isoformat(), "publication_source": "publisher issue date"},
+        ))
+    if not items:
+        raise ValueError("No articles in the official 测绘学报 issue")
+    return dedupe_items(items)
+
+
+def refresh_chxb(output_path: Path) -> list[FeedItem]:
+    from rss_health import record
+
+    previous = [item for item in read_existing_feed_items(output_path) if item.source == CHXB_SOURCE]
+    try:
+        fresh = parse_chxb_current(fetch_text(CHXB_CURRENT, timeout=35, retries=2))
+    except (OSError, ValueError, RuntimeError) as error:
+        log(f"[warn] {CHXB_SOURCE} source failed: {error}")
+        record(CHXB_SOURCE, "preserved" if previous else "failed", len(previous), detail=str(error))
+        return previous
+    retained = dedupe_items(fresh + previous)
+    record(CHXB_SOURCE, "ok", len(retained), identities=[item.guid for item in retained])
+    log(f"[info] {CHXB_SOURCE}: {len(fresh)} current issue items, {len(retained)} total")
+    return retained
+
+
 def get_ygxb_site_id() -> int:
     url = "https://www.ygxb.ac.cn/rc-pub/front/site/findBySld?sld=www"
     headers = {
@@ -1480,6 +1543,7 @@ def main() -> int:
         )
     )
 
+    all_items.extend(refresh_chxb(output_path))
     all_items = preserve_failed_sources(all_items, output_path, failed_sources)
     final_items = dedupe_items(all_items)
     written_count = write_rss(
@@ -1487,11 +1551,7 @@ def main() -> int:
         output_path,
         feed_title="Journal RSS Aggregator",
         feed_link=args.feed_link,
-        feed_description=(
-            f"Combined journal feed for dqxxkx current issue, "
-            f"ygxb/ch.whu issues, and configured Crossref journals "
-            f"from configured date ranges."
-        ),
+        feed_description=COMBINED_FEED_DESCRIPTION,
         max_items=args.max_items,
     )
     log(
