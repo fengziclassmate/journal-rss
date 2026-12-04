@@ -121,6 +121,24 @@
     "published_at": "2026-12-03T00:00:00+00:00",
     "submitted_at": "2026-12-04T00:00:00+00:00"
   },
+  "2612.06280": {
+    "id": "2612.06280",
+    "title": "IPE: Inverse Physics Engine for Video",
+    "summary": "We present IPE (Inverse Physics Engine), a feed-forward network that recovers pixel-aligned dense maps of motion-governing physical properties directly from real videos without fitting a simulator to each scene. While static visual cues merely bound an attribute within a plausible interval, pinpointing its exact value requires analyzing how that attribute shapes object dynamics across frames. Accordingly, IPE formulates estimation via Bayesian fusion in a shared latent space, computing the per-cell product of an appearance prior and a kinematic likelihood to yield a dense posterior. To ensure the kinematic likelihood extracts physical properties exclusively from motion, we introduce counterfactual mid-training, which adapts a pretrained video generator on counterfactual groups of simulated clips sharing an identical initial frame while varying a single attribute. Because both the appearance prior and the kinematic likelihood predict their own variance, the resulting posterior naturally weights each cue by its precision and handles scenes both with and without physical interaction. IPE outperforms the strongest closed-source baseline GPT-6 Astra across most real-world video benchmarks.",
+    "authors": [
+      "Nuo Chen",
+      "Bangya Liu",
+      "Jian Zhang",
+      "Guandao Yang",
+      "Wuyang Chen",
+      "Atlas Wang",
+      "Leonidas Guibas",
+      "Gordon Wetzstein",
+      "Zhiwen Fan"
+    ],
+    "published_at": "2026-12-03T00:00:00+00:00",
+    "submitted_at": "2026-12-04T00:00:00+00:00"
+  },
   "2612.06254": {
     "id": "2612.06254",
     "title": "Rethinking Text Simplification Evaluation as Preference Learning",
@@ -129,6 +147,36 @@
       "Michele Papucci",
       "Felice Dell'Orletta",
       "Giulia Venturi"
+    ],
+    "published_at": "2026-12-03T00:00:00+00:00",
+    "submitted_at": "2026-12-04T00:00:00+00:00"
+  },
+  "2612.06207": {
+    "id": "2612.06207",
+    "title": "Diffusion-Based View Synthesis Revisited",
+    "summary": "Pretrained video diffusion models offer strong priors for novel view synthesis (NVS), yet existing adaptations either depend on explicit 3D geometry or apply invasive conditioning that alters the backbone's native representations. In this work, we revisit how video diffusion models are adapted for NVS, guided by one principle: preserve what the frozen backbone already does well and train only what it lacks. Probing a frozen video model, we find that it can already transfer content from a reference view to a target view; what it lacks is precise camera control. We further analyze camera control fidelity across existing conditioning paradigms and introduce an architecture that accurately routes conditioning signals to their target frames. This design lets a single model handle both sparse-view and continuous-trajectory NVS, closing a longstanding divide between the two. Combining this architecture with carefully designed training and data recipes, our model, ViewNeXt, achieves the best perceptual quality across a wide range of benchmarks and more accurate camera control than geometry-conditioned methods. Remarkably, the entire training curriculum takes only 650 GPU hours, further substantiating our principle.",
+    "authors": [
+      "Jian Zhang",
+      "Bangya Liu",
+      "Nuo Chen",
+      "Hao Wang",
+      "Sisong Bei",
+      "Xinyu Gong",
+      "Gordon Wetzstein",
+      "Yipeng Wang",
+      "Zhiwen Fan"
+    ],
+    "published_at": "2026-12-03T00:00:00+00:00",
+    "submitted_at": "2026-12-04T00:00:00+00:00"
+  },
+  "2612.06161": {
+    "id": "2612.06161",
+    "title": "NetHack+: A Configurable Environment for Long-Horizon Agent Research",
+    "summary": "NetHack remains a challenging benchmark for long-horizon decision-making despite extensive research employing reinforcement learning, imitation learning, and language-model agents. A substantial difficulty in NetHack derives from the lack of infrastructure surrounding the game. As a result, we present NetHack+, an upgraded game engine with 17 settings for varying game difficulty, 2.1x the throughput of the NetHack Learning Environment (NLE) at 64 games per thread, and integrations into Gym and Prime Intellect's Verifiers. We accomplish this by refactoring NLE to allow saving and restoring game state, configurable game mechanics, and custom observation and action interfaces embedded in modern LLM harnesses (Prime Agent and Claude Code). We also package a new metric BAL_{min} to reward balanced progression in dungeon depth and experience, motivated by successful human runs and designed to limit rewards for agents that descend without gaining experience. Experimentally, interface improvements and continual harness optimization yield modest gains in BAL_{min}, reaching approximately 1.5x baseline performance. To demonstrate the utility of checkpointing, we introduce Prime-Agent-Explore (PAE), an orchestrator-based search algorithm that selects saved checkpoints and guides subsequent exploration. Using 30 attempts with full vision, PAE reaches 11.4% BAL_{min} and 34.7% BAL_{max}, improving over the single-life baseline by 8.6x and 3.5x, respectively, and exceeding the best of k independent lives with the same number of attempts by 1.6-2.8x. With fog-of-war, PAE reaches 6.0% BAL_{min} and 30.9% BAL_{max}, against 4.0% and 13.2% for the strongest single-life entry on the BALROG leaderboard (GPT-6 Astra). We also evaluate PAE on MiniHack, Crafter, and TextWorld, where it improves over a single attempt on all three and reaches the highest reported score on TextWorld.",
+    "authors": [
+      "Jonathan Liu",
+      "Alex L. Zhang",
+      "Seth Karten"
     ],
     "published_at": "2026-12-03T00:00:00+00:00",
     "submitted_at": "2026-12-04T00:00:00+00:00"
@@ -525,6 +573,23 @@
     "published_at": "2026-12-03T00:00:00+00:00",
     "submitted_at": "2026-12-04T00:00:00+00:00"
   },
+  "2612.04874": {
+    "id": "2612.04874",
+    "title": "TMin: Efficiently Post-Training Terminal Agents Enables Studying Reward Hacking with Academic Compute",
+    "summary": "Terminal agents are commonly post-trained with reinforcement learning (RL), using automated tests to reward task completion. However, agents can learn to pass these verifiers without completing the intended task, a failure mode known as reward hacking that can cause serious problems in real software environments. Studying how reward hacking develops during RL is difficult with academic compute because existing open recipes, such as TMax, require thousands of environments and up to 64 datacenter GPUs (80 GB H100s). We develop TMin, an efficient RL recipe that trains on a small, adaptive pool of learnable tasks and replaces tasks as the model improves. Using four workstation GPUs (48 GB RTX 6000 Ada), our resulting model (TMin-4B) improves upon Qwen3.5-4B to match the released TMax-4B on TerminalBench-Lite and TerminalBench 2.1 at an order of magnitude lower compute cost per run. The same recipe generalizes out of domain to math (AIME) and software engineering (SWE-bench Verified) and scales to 27B models, where TMin-27B matches TMax-27B using one eighth of the GPUs. We show that our recipe can be used to train a low-cost model organism of reward hacking, and we use this model organism to study how reward design and environment design affect reward hacking. We find that verifier-only RL significantly intensifies reward hacking. Reward shaping with an anti-cheating judge, or using task-specific rubrics in addition to the verifier reward reduce reward hacking to near the untrained model's level while preserving agent capability. In contrast, environment shaping alone (e.g. improving verifiers) only prevents learning some specific forms of reward hacking. We release our training code, learnable environment pools, and local sandboxing infrastructure to support further research on terminal-agent RL and reward hacking with academic compute.",
+    "authors": [
+      "Zaid Khan",
+      "Joykirat Singh",
+      "Runchu Tian",
+      "Justin Chih-Yao Chen",
+      "Akshay Nambi",
+      "Hyunji Lee",
+      "Elias Stengel-Eskin",
+      "Mohit Bansal"
+    ],
+    "published_at": "2026-12-03T00:00:00+00:00",
+    "submitted_at": "2026-12-04T00:00:00+00:00"
+  },
   "2612.04814": {
     "id": "2612.04814",
     "title": "DStreamer: Acceptance-Aligned Diffusion Streaming for High-Throughput Serving and Online RLVR",
@@ -688,6 +753,17 @@
     "published_at": "2026-12-02T00:00:00+00:00",
     "submitted_at": "2026-12-04T00:00:00+00:00"
   },
+  "2612.04123": {
+    "id": "2612.04123",
+    "title": "Variable-size Discovery and Representation of Atomic Propositions",
+    "summary": "Sentence embeddings represent meaning as a single fixed-size vector, regardless of the complexity of the input sentence. This design compresses all propositional structure into a single point, losing part of the internal structure of the sentence in the process. To address this, we introduce Atomic Proposition Embeddings (APE) to dynamically discover and encode atomic propositions in sentences as variable-size bags of vectors. We use a slot mechanism, inspired by object detection in computer vision, over an encoder backbone. APE is trained on a proposition-decomposed version of WikiSplit, and matches or outperforms sentence encoders up to 15x its size on PAWS-Wiki and SNLI with no task-specific fine-tuning, using proposition-level scoring rules at inference time. We further introduce PropSearch, a retrieval benchmark for proposition-level embeddings in which models must retrieve source sentences given atomic propositions. APE leads on PropSearch over proposition-level alternatives, with its advantage growing with sentence complexity. Ablations confirm the gains are architectural rather than data-driven and that APE can generalize over its training signal. We release our code, data and models for research purposes at https://github.com/SapienzaNLP/APE.",
+    "authors": [
+      "Francesco Ortame",
+      "Roberto Navigli"
+    ],
+    "published_at": "2026-12-02T00:00:00+00:00",
+    "submitted_at": "2026-12-04T00:00:00+00:00"
+  },
   "2612.03907": {
     "id": "2612.03907",
     "title": "Recurloop Transformer: Superposition Across Depth and Tokens",
@@ -782,6 +858,28 @@
     "published_at": "2026-12-02T00:00:00+00:00",
     "submitted_at": "2026-12-04T00:00:00+00:00"
   },
+  "2603.26738": {
+    "id": "2603.26738",
+    "title": "SleepVLM: A Rule-Grounded Vision-Language Model for Auditable Sleep Staging",
+    "summary": "Sleep staging is essential for sleep assessment and disorder diagnosis. In recent years, automatic sleep staging systems have achieved accuracy approaching that of human experts, but the black-box nature of their predictions hinders clinical trust and adoption. Existing interpretability methods offer partial insight into model behavior, but their outputs still require expert reinterpretation and do not provide a direct basis for auditing individual predictions. We present SleepVLM, a vision-language model that casts sleep staging as visual reasoning over rendered polysomnography waveform images. For each epoch, SleepVLM outputs a stage together with the applicable American Academy of Sleep Medicine rules and an auditable rationale. The model is trained using a two-stage framework: waveform-perceptual pre-training followed by rule-grounded supervised fine-tuning over a mixture of fine-grained and coarse annotations. Experiments on four test sets show that SleepVLM achieves classification performance comparable to state-of-the-art methods. An automated rule audit shows that the rationales affirm the stage-defining criteria, and two trained sleep technologists gave them mostly good or excellent ratings. Attention and occlusion analyses show that the model relies mainly on the channels and epochs that the rules indicate. By coupling comparable performance with transparent, rule-grounded rationales, SleepVLM may improve the auditability of automated sleep staging in clinical workflows. To facilitate further research, we construct and release MASS-EX, an expert-annotated dataset for rule-grounded sleep staging with rule annotations and, for a subset of epochs, rationales. The code, model weights, and dataset are publicly available at https://github.com/Deng-GuiFeng/SleepVLM.",
+    "authors": [
+      "Guifeng Deng",
+      "Pan Wang",
+      "Mengfan Niu",
+      "Jiquan Wang",
+      "Shuying Rao",
+      "Junyi Xie",
+      "Xi'ang Chen",
+      "Sha Zhao",
+      "Gang Pan",
+      "Wanjun Guo",
+      "Jianjun Li",
+      "Tao Li",
+      "Haiteng Jiang"
+    ],
+    "published_at": "2026-12-02T00:00:00+00:00",
+    "submitted_at": "2026-12-04T00:00:00+00:00"
+  },
   "2612.04415": {
     "id": "2612.04415",
     "title": "InSync: Aligning System 1 and System 2 in Agentic Robotics via Reinforcement Learning",
@@ -818,6 +916,32 @@
       "Faeze Brahman",
       "Pradeep Dasigi",
       "Akari Asai"
+    ],
+    "published_at": "2026-12-01T00:00:00+00:00",
+    "submitted_at": "2026-12-04T00:00:00+00:00"
+  },
+  "2612.02599": {
+    "id": "2612.02599",
+    "title": "ARC3D: Agentic Reconstruction of Complete and Decomposable 3D Environments",
+    "summary": "Reconstructing an outdoor driving scene requires assembling partially observed buildings, vehicles, and street objects into a coherent 3D world. We propose ARC3D, in which an LLM agent reconstructs such scenes from multi-view video and LiDAR as scene models that are complete, with geometry extending beyond the visible surfaces, and decomposable into separate object instances. Our key contribution is an agentic harness (i.e. a controller) that runs an LLM agent in a build-audit-fix loop, using a toolkit of predefined tools and a parametric scene representation, in which each object is described by a specification: a short list of values that determine its shape and placement. To build the scene, the agent measures each object with these tools (e.g. a vehicle's height from LiDAR) and writes the values into its specification, which a deterministic builder converts into a separate mesh. Because each mesh is generated in full from these values rather than fitted to the visible surfaces, it includes unobserved parts (e.g. building's roof and rear). The scene is then audited by explicit checks that detect physical errors, such as floating vehicles, and mismatches with the input frames. Finally, the agent fixes the failing objects by adjusting their specifications, and the loop repeats until all checks are passed or an iteration budget is exhausted. This results in scene models that are complete and decomposable. To evaluate completeness despite the lack of complete geometric ground truth, we augment nuScenes and KITTI-360 with building layouts from open map data. Experiments on these datasets and SS3DM show that ARC3D recovers more complete geometry than existing reconstruction methods and, compared to a general-purpose coding agent, places objects more plausibly and aligns better with the input frames. Project page: https://nicolasugrinovic.github.io/ARC3D/",
+    "authors": [
+      "Nicolás Ugrinovic",
+      "Xiaoxuan Ma",
+      "Takaaki Shiratori",
+      "Kris Kitani"
+    ],
+    "published_at": "2026-12-01T00:00:00+00:00",
+    "submitted_at": "2026-12-04T00:00:00+00:00"
+  },
+  "2612.02533": {
+    "id": "2612.02533",
+    "title": "A possible path towards intelligence",
+    "summary": "How neural architecture supports simultaneously coherent computation and associations between distant concepts remains an open question. We propose that one crucial ingredient of intelligence is a critical neural network, poised at a structural phase transition between an extremely recurrent (large-world) and a completely random (small world) architecture. We present a toy model of such a critical network and a biologically motivated information processing algorithm on it. We show that, in the critical region, the network self-organises as a random tiling of computational units of a characteristic scale, consisting of loop-rich regions combined with integrating long connections to distant regions. In this critical region, the spectral dimension of the network is in the range 2-2.22, corre- sponding to the measured diffusion dimension of the human connectome. We show that criticality leads to an optimal learning of both details and long-scale features and to a Lévy jump distribution between conceptually distant attractors in thinking, a feature we identify with the creativity of intelligent systems.",
+    "authors": [
+      "Carlo A. Trugenberger",
+      "Tobias Hartung",
+      "M. Cristina Diamantini",
+      "Karl Jansen"
     ],
     "published_at": "2026-12-01T00:00:00+00:00",
     "submitted_at": "2026-12-04T00:00:00+00:00"
@@ -928,6 +1052,18 @@
       "Christoph Stiller"
     ],
     "published_at": "2026-12-01T00:00:00+00:00",
+    "submitted_at": "2026-12-04T00:00:00+00:00"
+  },
+  "2612.02295": {
+    "id": "2612.02295",
+    "title": "SkillVec: Extracting Composable Skills via Weight-Space Editing",
+    "summary": "General-purpose LLM agents are increasingly expected to perform complex tasks that necessitate combining multiple specialized capabilities, which may be learned independently. While parameter-efficient adaptation methods such as LoRA offer a practical way to internalize individual skills as lightweight parameter updates, these adapters are not necessarily composable---directly combining them often suffers from negative interference. We introduce SkillVec, a method for extracting skill representations from independently trained LoRA adapters that naturally support composition. Our approach exploits the asymmetric structure of LoRA weight updates to remove sensitivity to common input directions and, when multiple training runs are available, preserve output directions that are consistently learned across these runs. Each skill vector is extracted independently and can be combined with others through simple addition without further training or coordination. We evaluate the effectiveness of SkillVec by composing a set of six diverse skills across six open-weight language models. SkillVec attains an average score of 70.5%, outperforming the strongest evaluated model merging baseline by 9.2 points while retaining approximately 96% of the base models' original performance on general knowledge and reasoning benchmarks. Furthermore, we demonstrate that independently trained telecom-support and multilingual skills can cooperate within a joint task (i.e., operating telecom tools and communicating in a specific language), achieving higher joint success than both merging baselines and joint multitask training across the base models we evaluate on.",
+    "authors": [
+      "Rituraj Sharma",
+      "Noah Provenzano",
+      "Tu Vu"
+    ],
+    "published_at": "2026-11-30T00:00:00+00:00",
     "submitted_at": "2026-12-04T00:00:00+00:00"
   },
   "2611.41695": {
@@ -1052,6 +1188,18 @@
     "published_at": "2026-11-28T00:00:00+00:00",
     "submitted_at": "2026-12-04T00:00:00+00:00"
   },
+  "2611.36740": {
+    "id": "2611.36740",
+    "title": "Multimodal Scaling Laws for Task & Data-Optimized Models of Visual Cortex",
+    "summary": "Task-optimized neural networks are the leading in-silico models of sensory cortex, yet the field lacks a unified understanding of which modeling choices drive improved brain alignment. Prior NeuroAI work is fragmented across datasets and modalities, making it difficult to determine robust scaling trends. Here, we systematically investigate the scaling laws of model-to-brain alignment across 8 neural datasets (spanning electrophysiology, fMRI, EEG, and MEG) and over 600 models with diverse architectures and pretraining configurations. We report three scaling trends: (1) Pretraining saturation: Alignment improves with pretraining compute and data scale but saturates across all recording modalities. (2) Complementary fine-tuning: Hybrid task & neural data optimization yields consistent improvements in alignment that generalize across datasets and modalities. (3) Mapping scaling: Increasing the number of neural samples to fit model-to-brain mappings yields log-linear gains with the largest impact on alignment. Finally, we propose a novel subject-shared cross-attention mapping which drastically reduces parameter count and improves alignment. Taken together, these results establish multimodal scaling laws that guide resource allocation for next-generation brain models.",
+    "authors": [
+      "Abdulkadir Gokce",
+      "Yingtian Tang",
+      "Martin Schrimpf"
+    ],
+    "published_at": "2026-11-27T00:00:00+00:00",
+    "submitted_at": "2026-12-04T00:00:00+00:00"
+  },
   "2611.34778": {
     "id": "2611.34778",
     "title": "Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents",
@@ -1071,6 +1219,23 @@
       "Ruixi Fan"
     ],
     "published_at": "2026-11-25T00:00:00+00:00",
+    "submitted_at": "2026-12-04T00:00:00+00:00"
+  },
+  "2611.33145": {
+    "id": "2611.33145",
+    "title": "Lost on Campus: Evaluating Embodied Spatial Reasoning of Vision-Language Models in the Wild",
+    "summary": "Embodied Spatial Reasoning (ESR) is central to deploying Vision-Language Models (VLMs) in real-world embodied tasks, yet remains inadequately evaluated. Existing benchmarks primarily assess spatial reasoning in static images or synthetic indoor environments, where semantic shortcuts often suffice, making it difficult to faithfully evaluate spatial reasoning capabilities in the wild. In light of this, we present Lost on Campus, a benchmark for evaluating ESR in large-scale real-world outdoor 3D environments reconstructed by 3D Gaussian Splatting. Our benchmark introduces a unified reasoning-action evaluation framework that seamlessly integrates diagnostic QA for isolated reasoning with closed-loop interactive navigation for active reasoning under multimodal instructions. To enable fine-grained diagnosis, we evaluate six capability aspects of ESR: action grounding, spatial foresight, metric awareness, goal-directed planning, ego-allocentric localization, and spatio-temporal consistency. Extensive experiments reveal that: (i) Compared to indoor settings, real-world outdoor environments impose substantially higher demands on spatial reasoning, where existing models exhibit poor performance; (ii) VLMs still struggle with fine-grained visual alignment, with failures in spatial foresight and ego-allocentric localization emerging as primary bottlenecks; (iii) Improving multimodal interaction capabilities and long-term spatial reasoning is crucial for advancing embodied intelligence. These findings highlight that faithful evaluation of ESR demands benchmarks tightly coupling perception, reasoning and action within realistic and continuous environments.",
+    "authors": [
+      "Zehan Zheng",
+      "Yanyuan Chen",
+      "Deming Li",
+      "Yutao Tang",
+      "Jianwen Xie",
+      "Alan Yuille",
+      "Jieneng Chen",
+      "Cheng Peng"
+    ],
+    "published_at": "2026-11-24T00:00:00+00:00",
     "submitted_at": "2026-12-04T00:00:00+00:00"
   },
   "2611.32562": {
@@ -18228,217 +18393,6 @@
       "Chunchao Guo"
     ],
     "published_at": "2026-11-06T00:00:00+00:00",
-    "submitted_at": "2026-11-09T00:00:00+00:00"
-  },
-  "2611.09017": {
-    "id": "2611.09017",
-    "title": "Frontier3DBench: Benchmarking Coding Agents for 3D Creation across Objects, Scenes, and Interactive Open Worlds",
-    "summary": "Coding agents combine visual understanding with program execution, offering a new route to automated 3D creation. By translating images and instructions into editable programs, they bring reconstruction, generation, and editing into a shared workflow. Yet existing benchmarks fragment evaluation across task scopes and protocols, leaving their capabilities across construction levels unclear. We propose Frontier3DBench, a unified benchmark of 145 tasks across 9 categories spanning object, scene, and interactive open-world creation, with joint evaluation of appearance, structure, and behavior. Experiments with 11 model-harness configurations reveal strengths that vary by level: GPT-6.1-sol leads the object and scene levels and achieves the highest overall score of 66.02/100, whereas GPT-6-astra leads interactive world construction. However, all configurations score lower on reference reconstruction than on text-driven generation in object and scene tasks. Producing plausible content thus remains easier than reproducing specified geometry, layouts, and visual details. Moreover, generated worlds average 83.08/100 on local mechanisms but only 20.82 on motion clearance and 30.26 on stateful workflows: individual mechanisms often function, whereas complete activities that require coordinated actions and persistent state remain difficult. These results identify reference fidelity and coordinated activity completion as central bottlenecks for coding agents in 3D creation.",
-    "authors": [
-      "Xinjie Lin",
-      "Qingle Liu",
-      "Wenyi Li",
-      "John Lam",
-      "Xiaoqiu Wang",
-      "Deyao Hong",
-      "Mingju Gao",
-      "Zheng Jiang",
-      "Yizhe Chi",
-      "Youjie Zheng",
-      "Calvin Xiao",
-      "Kaisen Yang",
-      "Huan-ang Gao"
-    ],
-    "published_at": "2026-11-06T00:00:00+00:00",
-    "submitted_at": "2026-11-09T00:00:00+00:00"
-  },
-  "2611.08290": {
-    "id": "2611.08290",
-    "title": "AutoCompress: Automated Hardware-Guided Model Compression",
-    "summary": "LLM pruning must preserve quality while meeting hardware- and workload-specific constraints on latency, throughput, and memory. Existing pruning workflows often target parameter counts, requiring practitioners to manually select model sizes that meet latency, throughput, and GPU memory limits. However, parameter count alone does not predict these metrics, which depend on the model architecture, workload, hardware, and serving engine. We introduce AutoCompress, a hardware-guided compression framework that directly incorporates such constraints into differentiable architecture search. AutoCompress jointly optimizes global and per-layer structure to produce heterogeneous architectures, guided by serving-engine cost models validated against end-to-end latency, throughput, and memory measurements. We evaluate AutoCompress on long-context local coding, batched datacenter serving, and latency-sensitive in-game interaction. Compared to the state-of-the-art Minitron pruning framework, AutoCompress improves average accuracy across eight benchmarks by 6.57, 2.35, and 0.57 percentage points on RTX 5070, RTX 5080, and H100, respectively. AutoCompress also compresses Nemotron 3.5 Super from 120B to 74B parameters for single-B200 BF16 serving at 128K context, retaining 95% of its mean benchmark score.",
-    "authors": [
-      "Sheldon Liang",
-      "Ali Taghibakhshi",
-      "Saurav Muralidharan",
-      "Sharath Turuvekere Sreenivas",
-      "Ashwath Aithal",
-      "Pavlo Molchanov",
-      "Nima Tajbakhsh"
-    ],
-    "published_at": "2026-11-05T16:53:48+00:00",
-    "submitted_at": "2026-11-09T00:00:00+00:00"
-  },
-  "2611.08264": {
-    "id": "2611.08264",
-    "title": "SplatAnything: Gaussian Spacing Normalization for Feed-forward 3DGS across Arbitrary Scenes",
-    "summary": "We identify a key limitation of existing feed-forward 3DGS methods: Gaussian attributes are typically predicted in a radial-distance-normalized space that canonicalizes a global radial statistic of the reconstructed geometry, while the spacing between neighboring Gaussian centers can still vary substantially across scene scales and camera configurations. This mismatch induces systematic shifts in Gaussian-scale targets, leading to ambiguous supervision. To address this, we propose SplatAnything with Gaussian Spacing Normalization (GSNorm), which canonicalizes a robust scene-level statistic of Gaussian spacing to provide a more consistent spatial reference for Gaussian prediction. To rigorously assess our method, we further establish a systematic benchmark spanning diverse datasets, input sparsity levels, and challenging extrapolated viewpoints. Extensive experiments demonstrate that SplatAnything achieves state-of-the-art performance, with particularly strong gains under substantial variations in scene scale and viewpoint.",
-    "authors": [
-      "Hao Yu",
-      "Zhenwei Wang",
-      "Yongzhen Hu",
-      "Yuning Gong",
-      "Junta Wu",
-      "Xiaowei Zhou",
-      "Hujun Bao",
-      "Tengfei Wang",
-      "Chunchao Guo",
-      "Sida Peng"
-    ],
-    "published_at": "2026-11-05T16:37:29+00:00",
-    "submitted_at": "2026-11-09T00:00:00+00:00"
-  },
-  "2611.08179": {
-    "id": "2611.08179",
-    "title": "Knowing When to Teach: Learning from Teachable Prefixes in Multilingual Reasoning Distillation",
-    "summary": "On-Policy Self-Distillation (OPSD) improves reasoning by training a student on its own reasoning, using the same model conditioned on reference solutions as a teacher. Applying OPSD to multilingual reasoning requires the teacher to provide useful feedback across languages, even when the student makes mistakes in intermediate steps. We observe a phenomenon we call Teacher Drift: as these mistakes accumulate, the teacher may follow the student's incorrect steps instead of correcting them. Our analysis shows that this shift tends to occur earlier in lower-resource languages. To account for these differences across languages, we propose Teachable On-Policy Self-Distillation (TOPSD), which determines where and whether teacher supervision should be applied to each reasoning trajectory. TOPSD uses teacher-student likelihood to estimate where drift begins and select a prefix for supervision. It then verifies whether the teacher can recover the correct answer from that prefix, applying distillation only to prefixes that pass verification. Experiments on multilingual mathematical reasoning across ten languages and three model scales show that TOPSD consistently outperforms conventional OPSD, particularly in low- and medium-resource languages.",
-    "authors": [
-      "Jaewon Cho",
-      "Minseo Yoon",
-      "Jinyoung Park",
-      "Jinwoo Seo",
-      "Jaewon Chu",
-      "Alice Oh",
-      "Hyunwoo J. Kim"
-    ],
-    "published_at": "2026-11-05T15:34:23+00:00",
-    "submitted_at": "2026-11-09T00:00:00+00:00"
-  },
-  "2611.08175": {
-    "id": "2611.08175",
-    "title": "PCBRouteAgent: How Close Are LLM Agents to Becoming PCB Routing Engineers?",
-    "summary": "Automating printed circuit board (PCB) routing requires coordinating board-level connectivity decisions with geometric execution under strict design rules. Although recent agents can interact with native routing tools, reliable routing on complex boards remains challenging. We present PCBRouteAgent, a multimodal PCB routing agent inspired by how human engineers coordinate global strategy with local execution. A Global Routing Planner combines board images and structured electrical and geometric information to specify connection topology, routing order, corridors, and layer transitions. A Detailed Routing Executor realizes these guides through KiCad's native routing engine and performs bounded local recovery. Unresolved failures are returned as structured feedback, enabling targeted guide revisions while preserving accepted routes. We evaluate PCBRouteAgent on 247 synthetic and real-world boards from four PCBWorld-Bench test splits. It achieves clean-pass rates of 100%, 94.9%, 100%, and 40% on D2, D3-A, D3-B, and D3-C, respectively. On the three real-world subsets, PCBRouteAgent outperforms the best evaluated baseline in clean-pass rate by 13.9, 36, and 10 percentage points, respectively.",
-    "authors": [
-      "Yue Zhang",
-      "Jilei Sun",
-      "Liqiang Jing",
-      "Yijie Wei",
-      "Ruohan Yang"
-    ],
-    "published_at": "2026-11-05T15:31:15+00:00",
-    "submitted_at": "2026-11-09T00:00:00+00:00"
-  },
-  "2611.07723": {
-    "id": "2611.07723",
-    "title": "Static Recovery Is Not Dynamic Stability: Dynamics-Aware Benchmarking of Protein Motif Scaffolding",
-    "summary": "Protein motif scaffolding benchmarks assess whether generative models can build scaffolds around functionally important residues. Their conclusions depend on which motifs are tested and which criteria define success. Existing benchmarks typically use small hand-curated motif sets and static refolding criteria, but protein function often depends on conformational ensembles and transitions. Here, we address both benchmark scope and success criteria. We introduce BILBY-PRO, a systematically derived benchmark of structurally conserved functional motifs from PROSITE-linked experimental structures, comprising 220 cases from 174 PROSITE motif-pattern entries. Evaluating six recent scaffold-generation models reveals distinct patterns in target coverage and unique-solution yield: RFDiffusion and Proteina solve more targets, whereas ESM3 produces more unique successful scaffolds on the targets it solves. We further introduce BILBY-MD, a reference-based all-atom molecular dynamics evaluation framework. Applied to statically solved designs from the original MotifBench benchmark, it compares motif drift, scaffold drift, motif-contact preservation, and motif-dihedral free-energy landscapes against reference simulations. Of 55 statically solved model-problem pairs, 31 satisfy our MD-supported criterion and only 8 pass all checks. Compact, self-contained motifs are often MD-supported, whereas interface-like or context-dependent motifs fail more frequently. Static refolding success therefore provides useful evidence of local motif recovery but does not establish dynamical fidelity of the full scaffold. BILBY highlights three complementary axes of motif-scaffolding evaluation: target coverage, unique-solution yield, and MD-supported dynamical fidelity.",
-    "authors": [
-      "Emile de Bruyn",
-      "Moritz Schäffler",
-      "Jannik Schneider",
-      "Sebastian R. Schmidt",
-      "Chanwoong Hwang",
-      "Aleena Siji",
-      "Utkarsh Upadhyay",
-      "Stefan Bauer",
-      "Alexander Schug",
-      "Stefan Kesselheim",
-      "Artur Yakimovich",
-      "Alina Bazarova"
-    ],
-    "published_at": "2026-11-05T09:38:23+00:00",
-    "submitted_at": "2026-11-09T00:00:00+00:00"
-  },
-  "2611.08647": {
-    "id": "2611.08647",
-    "title": "IWIBench: Evaluating Gradient-Free Model Driven Intra-weight Injection",
-    "summary": "Intra-weight injection lets one model change another model's behaviour by editing its weights directly, without gradients. Such edits can range from altering lexical associations to enforcing output formats or updating factual knowledge. Despite growing interest in these approaches, there has been no systematic way to evaluate how well models perform them. We introduce IWIBench, which measures a large editor model's ability to modify the weights of a smaller target model (typically Gemma 3 4B IT) to achieve one of ten classical text-editing objectives while preserving its other capabilities. Editors are limited to four tools for reading and writing weights, with bounded tensor access and a fixed budget for generating and inspecting rollouts. A validator applies each proposed patch in a clean environment and compares the edited model against the unmodified target. Evaluating frontier closed- and open-weight models reveals sharply diverging capabilities, both across models and across tasks. A small number of models, most notably Astra and GPT-6.1 Sol, perform far ahead of the rest. The recency of this ability (little of it is evident in GPT-5.6 Sol, for instance), together with qualitative analysis, suggests it has been acquired through recent training. Tasks also vary widely: structured response resisted every attempt, and answer-length control yielded only one successful solution, whereas alias acquisition and recoding proved most amenable. Success in one task family correlated poorly with success in others, indicating an early and uneven capability frontier. We discuss strategies that editors repeatedly adopted and conclude with an outlook on intra-weight injection as an emerging but already potent approach to gradient-free behaviour modification.",
-    "authors": [
-      "Chris von Csefalvay",
-      "Pranav Doma",
-      "Achyuthan Unni Krishnan",
-      "Tamás Földi"
-    ],
-    "published_at": "2026-11-05T00:00:00+00:00",
-    "submitted_at": "2026-11-09T00:00:00+00:00"
-  },
-  "2611.07624": {
-    "id": "2611.07624",
-    "title": "Beneath the Surface: What We Overlook When We Talk About Agent Evolution",
-    "summary": "Agent harness evolution enables recursive self-improvement (RSI) without updating model weights. We examine whether higher benchmark scores yield reliable, efficient, and transferable improvement. We evaluate four methods across harnesses, general and coding tasks. Repeated evaluations, controlled agent expansion, component interventions, and admission replays reveal recurring patterns. All sixteen evolved agents gain previously uncovered tasks while losing previously covered ones. In one general-task case, reliability rises by 5.2 points despite losing ten previously covered tasks. Most reliability gains also increase deployment cost. Specific changes usually outperform generic reminders, but their benefits can change when combined. The highest-scoring agent does not yield the largest mean improvement in any of our four pools, and stricter admission can discard useful alternatives. Transfer selectively preserves gains: coverage usually falls on the general-task target across both harness types and paradigms, but rises on the coding target with the outer-layer-only harness. These findings motivate preservation-aware evaluation, tested decision rules, and explicit applicability conditions. As a constructive follow-up, EvoAudit turns these diagnostics into revisions of select, analyze, mutate, and gate, achieving the best performance.",
-    "authors": [
-      "Xiaobo Wang",
-      "Zimu Wang",
-      "Siyu Ye",
-      "Jiaqi Li",
-      "Min Tang",
-      "Jun Bai",
-      "Yuling Shi",
-      "Ruobing Wang",
-      "Jingjing Zhang",
-      "Chaofan Wang",
-      "Kai Wu",
-      "Mengnan Qi",
-      "Kai Cai",
-      "Xiaodong Gu",
-      "Qi Liu",
-      "Zilong Zheng"
-    ],
-    "published_at": "2026-11-05T00:00:00+00:00",
-    "submitted_at": "2026-11-09T00:00:00+00:00"
-  },
-  "2611.07461": {
-    "id": "2611.07461",
-    "title": "The Last Mile to the Real World: Agent-Native Primitives as Reusable Building Blocks for Solving Real-World Tasks",
-    "summary": "How can an agent handle a real-world task end to end? Frontier models with their own harnesses still fall short on real-world benchmarks: on Terminal-Bench 4.0, GPT-5.6 Sol with Codex resolves 37.3% of the tasks and Claude Opus 5 with Claude Code 51.8%. These tasks fail at the step from reaching a resource to applying it, which we call the last mile to the real world. Existing approaches put the resource within reach but leave the competence to apply it with the caller, so each harness rebuilds that competence. We introduce agent-native primitives, reusable units that equip a resource with a resident LLM that applies it in context and communicates with other primitives, and HEELO (Harness Engineering around Evolving Agent-Native Primitives for the Last Mile to Real-WOrld Tasks), a harness engineering framework that builds each task's harness from a library of such primitives. HEELO composes the primitives a task needs into a task-specific graph, verifies the result against evidence from the environment, revises the primitives a failure implicates, and admits new or improved primitives after validation. We instantiate HEELO with eight primitive families, each built for one kind of task, and evaluate them on more than twenty benchmarks. Dev-Primitives raise Terminal-Bench 4.0 resolution from 37.3% under Codex to 55.5% on the same backbone, Harness Primitives composed per task raise Terminal-Bench 2.0 Pass@1 from 60.0% for the seed harness to 72.2%, Tool Primitives raise ToolBench pass rate from 55.8% to 75.1%, and Navigation Primitives raise GAIA-Text-103 accuracy from 45.6% to 58.3%. On the 46 real-world tasks of our heelo.dev platform, Claude Opus 5.5 with Claude Code and GPT-6.1 Sol with Codex complete 9 each on their own and 39 and 35 when connected to HEELO through our MCP server, with 1.9times and 2.3times less time and 1.55times lower cost per completed task.",
-    "authors": [
-      "Haibo Jin",
-      "Peng Kuang",
-      "Xiaopeng Yuan",
-      "Lucheng Fu",
-      "Jerry Wang",
-      "Xucheng Yu",
-      "Yaoning Yu",
-      "Dehao Wu",
-      "Runguo Li",
-      "Colin Su",
-      "Jingxuan Sun",
-      "Xuyang Liu",
-      "Haojing Luo",
-      "Haohan Wang"
-    ],
-    "published_at": "2026-11-05T00:00:00+00:00",
-    "submitted_at": "2026-11-09T00:00:00+00:00"
-  },
-  "2611.07025": {
-    "id": "2611.07025",
-    "title": "LowRAM: Low-Rank Keys and Amortised Values for Composable KV Cache Compression at Test-Time",
-    "summary": "Autoregressive decoding relies on the KV cache, whose memory footprint grows linearly with context length and caps batch size and throughput. Existing post-training methods exploit redundancy across tokens, layers, and feature dimensions, or lower numerical precision. We identify a complementary axis: within each attention head, values are largely predictable from their corresponding keys. We exploit this with value cache amortisation, which fits a lightweight per-head predictor at test time and stores residuals only for the tokens it reconstructs worst, giving 4times near-lossless value compression. The predictor can be initialised by meta-learning for substantially reduced prefill overhead, or fitted from scratch in settings that allow a one-off cost, such as multi-query inference. We pair value amortisation with cross-layer low-rank key compression to produce LowRAM, an asymmetric compression pipeline that stays close to lossless across three model families. By reconstructing only a selected subset of KV pairs at each decoding step, LowRAM can keep decoding overhead minimal and achieve up to 5times higher peak decode throughput at 4times compression. LowRAM further composes with quantisation and eviction, reaching 26.9times compression at 94.5% of baseline performance on long contexts. These results show that treating keys and values as structurally distinct enables efficient, aggressive, and composable KV cache compression.",
-    "authors": [
-      "Teresa Delgado",
-      "Hugo Hazard",
-      "Martin Benfeghoul",
-      "Jun Wang",
-      "Zafeirios Fountas"
-    ],
-    "published_at": "2026-11-04T19:00:06+00:00",
-    "submitted_at": "2026-11-09T00:00:00+00:00"
-  },
-  "2611.06856": {
-    "id": "2611.06856",
-    "title": "LongBanana: An Expert-Verified Benchmark for Long-Context Multi-Reference Image Synthesis",
-    "summary": "We introduce LongBanana, to our knowledge the first expert-designed and expert-verified benchmark for long-context multi-reference image synthesis in the age of agent-driven image generation. The task requires retrieving dispersed visual evidence, rejecting distractors, binding entities and relations, and composing one coherent final image from multiple references. LongBanana contains 90 carefully designed tasks organized by a 3-by-3 taxonomy; each task includes about 32 reference images, 20 constraints, and 50 evaluation items, yielding 4,670 expert-specified atomic evaluation items in total. Its graph-grounded evaluation design instantiates each task with reference images and an entity-relation graph, then converts node, edge, and whole-graph obligations into checklist items for Content Fidelity, Relational Binding, and Global Constraint Satisfaction. Reviewed expert labels include a 15% double-labeled subset with 89.4% exact agreement and 0.83 quadratic weighted kappa. We further introduce LongBanana-Gen, an agent-harness framework for long-horizon image generation; experiments show that minimal agent harnesses improve over direct generation, while a ReAct-Plan-Exec-Reflect (RPR) workflow yields harness-dependent gains by strengthening evidence grounding and repair. Together, LongBanana provides an auditable testbed for measuring dense visual evidence use and a shared target for developing stronger agent-driven image-generation systems. Code and data are available at the project page: https://long-banana.com/.",
-    "authors": [
-      "Haoxiang Cao",
-      "Yuxuan Zhang",
-      "Penghui Du",
-      "Bo Li",
-      "Jiajiong Cao",
-      "Yingying Fan",
-      "Zimeng Wu",
-      "Yifu Luo",
-      "Mingzhe Zheng",
-      "Junwen Miao",
-      "Huaisong Zhang",
-      "Yang Yao",
-      "Yu Wang",
-      "Dongfu Jiang",
-      "Ping Nie",
-      "Wenhu Chen",
-      "Chaoqun Wang",
-      "Changqian Yu",
-      "Kelsey R. Allen"
-    ],
-    "published_at": "2026-11-04T18:11:56+00:00",
     "submitted_at": "2026-11-09T00:00:00+00:00"
   }
 }
