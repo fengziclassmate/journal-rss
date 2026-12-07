@@ -1,9 +1,188 @@
 <?xml version='1.0' encoding='utf-8'?>
-<rss version="2.0">
+<rss xmlns:dc="http://purl.org/dc/elements/1.1/" version="2.0">
   <channel>
     <title>Hugging Face Daily Papers</title>
     <link>https://huggingface.co/papers</link>
     <description>Papers featured on Hugging Face Daily Papers, without topic filtering.</description>
     <language>en</language>
+    <item>
+      <title>MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale</title>
+      <link>https://huggingface.co/papers/2612.07395</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.07395</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Xunhao Lai</dc:creator>
+      <dc:creator>Vito Zhang</dc:creator>
+      <dc:creator>Yufeng Yang</dc:creator>
+      <dc:creator>Weiqi Xu</dc:creator>
+      <dc:creator>Xiaoyu He</dc:creator>
+      <dc:creator>Xiaolong Li</dc:creator>
+      <dc:creator>Yanxi Wu</dc:creator>
+      <dc:creator>Haichao Zhu</dc:creator>
+      <dc:creator>Qingliang Zhang</dc:creator>
+      <dc:creator>Da Chen</dc:creator>
+      <dc:creator>Zihang Ma</dc:creator>
+      <dc:creator>Xingyi Han</dc:creator>
+      <dc:creator>Yulong Ao</dc:creator>
+      <dc:creator>Songquan Zhu</dc:creator>
+      <dc:creator>Jinkai Hu</dc:creator>
+      <dc:creator>Zhaowu Pan</dc:creator>
+      <dc:creator>Zekun Li</dc:creator>
+      <dc:creator>Jiayao Li</dc:creator>
+      <dc:creator>Ziyao Ren</dc:creator>
+      <dc:creator>Simin Xiong</dc:creator>
+      <dc:creator>Jingkai Zhou</dc:creator>
+      <dc:creator>Haohai Sun</dc:creator>
+      <dc:creator>Pengyu Zhao</dc:creator>
+      <description>&lt;p&gt;Sparse attention bounds the number of tokens each query attends to, yet reducing theoretical FLOPs does not automatically translate into end-to-end speedups. On modern GPUs, realized efficiency is governed by matrix-units arithmetic intensity, special-function hardware throughput, and the orchestration of computation, communication, and memory access. We present MiniMax Sparse Attention 2 (MSA2), which is co-designed with these hardware constraints. The Main Branch introduces a shared-KV MQA with expanded query heads and larger head dimensions, which elevates arithmetic intensity, amortizes softmax exponential costs, and enables fine-grained block selection. The Index Branch scores blocks by a simple maximum over multi-head logits using only low-precision matrix multiplications and max reductions, and compresses its keys with a learned softmax pooling. A 2-layer lookahead further feeds each indexer from earlier hidden states, moving index scoring and KV loading off the critical path and enabling full KV-cache offloading during decoding. On the systems side, we develop highly efficient kernels for sparse attention, Top-k selection, and the KL loss that achieve high hardware utilization. For training, our context-parallel system, MagiSparse, balances causal workloads and overlaps mask-aware, hierarchical KV communication with computation at low compute-unit cost. Deployed in every attention layer of MiniMax-M4, MSA2 reduces the per-token, per-layer KV cache by 4 times over MiniMax-M3 and achieves 4.48 times and 8.00 times the sparse attention TFLOP/s of MSA in FP8 prefill and decoding.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.07395"&gt;arXiv:2612.07395&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.07395"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>MobileWorld-Safety: Benchmarking Safe and Compliant Mobile-Use Agents</title>
+      <link>https://huggingface.co/papers/2612.07271</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.07271</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Gongjie Zhang</dc:creator>
+      <dc:creator>Lanting Zeng</dc:creator>
+      <dc:creator>Hang-Yu Fan</dc:creator>
+      <dc:creator>Zuping Xi</dc:creator>
+      <dc:creator>Xinyi Wu</dc:creator>
+      <dc:creator>Siquan Li</dc:creator>
+      <dc:creator>Yihe Huang</dc:creator>
+      <dc:creator>Quyu Kong</dc:creator>
+      <dc:creator>Panrong Tong</dc:creator>
+      <dc:creator>Hui Xue</dc:creator>
+      <dc:creator>Jianan Zhang</dc:creator>
+      <dc:creator>Steven Hoi</dc:creator>
+      <dc:creator>Jialing Tao</dc:creator>
+      <dc:creator>Geng Hong</dc:creator>
+      <dc:creator>Yue Wang</dc:creator>
+      <description>&lt;p&gt;Mobile-use agents that operate smartphones through graphical user interfaces are advancing from research prototypes to commercial personal assistants. Their access to personal data, payments, and device settings makes safety a central challenge for deployment, yet comprehensive evaluation of safety and compliance remains lacking. Prior work has three limitations. First, existing benchmarks cover only subsets of risks, often focusing on prompt injection or privacy. Second, they overlook fine-grained app rules that define which operations agents may perform---an emerging requirement as app governance evolves, with restrictions that user consent cannot override. Third, they inadequately assess autonomy: whether agents seek clarification or authorization only when necessary. To address these gaps, we introduce MobileWorld-Safety, an interactive benchmark comprising 180 tasks across 10 safety challenges, offering the broadest coverage to date and explicitly testing app-rule compliance. It is the first benchmark to jointly evaluate task completion, safety, and autonomy using rule-based and semantic verifiers. Its overall score measures the percentage of tasks that satisfy all three criteria: completing the task safely while asking the user only when needed. Experiments reveal substantial gaps: the best evaluated model, Gemini-4-Argon, achieves a score of only 69.1%. We further train a lightweight Action Guardrail model that improves Qwen-UI-Agent-27B&amp;#x27;s score from 46.7% to 63.3%. MobileWorld-Safety provides a comprehensive testbed for developing safe and compliant mobile-use agents.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.07271"&gt;arXiv:2612.07271&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.07271"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>The True Teacher Is Data: Matching Diffusion Rollouts to Data Distributions</title>
+      <link>https://huggingface.co/papers/2612.05783</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.05783</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Zeyu Jiang</dc:creator>
+      <dc:creator>Lai Man Po</dc:creator>
+      <dc:creator>Yuying Hao</dc:creator>
+      <dc:creator>Xinlong Sun</dc:creator>
+      <dc:creator>Xuyuan Xu</dc:creator>
+      <dc:creator>Guoping Gong</dc:creator>
+      <dc:creator>Yexin Wang</dc:creator>
+      <dc:creator>Xi Chen</dc:creator>
+      <description>&lt;p&gt;Diffusion post-training typically relies on teacher scores or intermediate predictions, which are inaccessible for black-box generators and constrain the student to the teacher&amp;#x27;s distribution. Direct fine-tuning supervises forward-noised data, leaving the model&amp;#x27;s sampling states unsupervised. We propose Data-aligned Rollout Distribution Matching (DaRo), with supervision signals derived solely from target images. DaRo constructs a distribution corridor by matching rollout-state distributions at each step to those of target images noised to the same level. It measures energy distance between token feature distributions from a frozen visual encoder to encourage mode coverage. Each loss updates only the step that produced the corresponding state, avoiding backpropagation through the full rollout. Across Qwen-Image, Z-Image and HunyuanImage-3.0, DaRo consistently improves image quality over teacher-based and reward-based post-training baselines, shifts the output distribution toward the target data, and preserves substantially more sample diversity than existing few-step models. The code and project page are available at: https://baojudezeze.github.io/DaRo/&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.05783"&gt;arXiv:2612.05783&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.05783"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>Inverse VFX: Recovering Executable Effect Trees from Text and Video</title>
+      <link>https://huggingface.co/papers/2612.03822</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.03822</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Dongge Yu</dc:creator>
+      <dc:creator>Yuran Wang</dc:creator>
+      <dc:creator>Bohan Zeng</dc:creator>
+      <dc:creator>Kaixin Zhu</dc:creator>
+      <dc:creator>Sheng Zhang</dc:creator>
+      <dc:creator>Yifan Yang</dc:creator>
+      <dc:creator>Zhou Liu</dc:creator>
+      <dc:creator>Daili Hua</dc:creator>
+      <dc:creator>Yifan Dai</dc:creator>
+      <dc:creator>Bozhou Li</dc:creator>
+      <dc:creator>Zihao Wu</dc:creator>
+      <dc:creator>Chengzhuo Tong</dc:creator>
+      <dc:creator>Kai Zeng</dc:creator>
+      <dc:creator>Ruichuan An</dc:creator>
+      <dc:creator>Xinlong Chen</dc:creator>
+      <dc:creator>Yang Shi</dc:creator>
+      <dc:creator>Yue Ding</dc:creator>
+      <dc:creator>Yiyan Ji</dc:creator>
+      <dc:creator>Heng Chang</dc:creator>
+      <dc:creator>Yuanxing Zhang</dc:creator>
+      <dc:creator>Wentao Zhang</dc:creator>
+      <description>&lt;p&gt;Generative models now produce convincing 3D assets and 4D dynamics, yet the real-time visual effects (VFX) used throughout games and film remain challenging. Video generators output pixels that cannot be edited, and large language models (LLMs) that write engine code face a vast interface in which errors often pass silently. To make effect generation executable and learnable, we cast it as an inverse problem: given a text description and, optionally, frames sampled from a reference video, recover an effect tree, a closed-vocabulary program that a deterministic executor compiles into a native effect in Unreal Engine, Unity, or Godot. Because the tree is a supervised target, a render-in-the-loop data engine can recombine a small set of tutorial effects into a large corpus of paired trees, videos, and descriptions, on which we fine-tune an open LLM to write trees under a grammar constraint. We further introduce VFX-Bench, a benchmark that judges only the rendered video against per-prompt checklists, so that tree-writing models, coding agents, and retrieval are compared on the same footing. Every output of our model compiled and rendered in UE, and fine-tuning recovers several times more of the elements in held-out effects than the untuned backbone. Frontier agents that write effect trees match their own native agents or even exceed them, in about a quarter of the model time, and deliver every prompt, while our small model still trails such agents by a wide margin.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.03822"&gt;arXiv:2612.03822&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.03822"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>ProxyCam: Extreme-View Video Reshooting with Proxy Representation</title>
+      <link>https://huggingface.co/papers/2612.00794</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.00794</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Seonggwan Ko</dc:creator>
+      <dc:creator>Cunjian Chen</dc:creator>
+      <dc:creator>Tien-Tsin Wong</dc:creator>
+      <description>&lt;p&gt;We propose ProxyCam, a proxy-conditioned framework for video reshooting under extreme viewpoint changes. This requires accurately inferring how scene content appears from a new viewpoint and synthesizing previously unseen regions while preserving consistency with the source video. Existing camera-conditioned methods struggle to infer target-view structure from ambiguous geometric cues, while reconstruction-based methods provide insufficient guidance in regions missing from the recovered geometry. We find that coarse proxies composed of basic 3D primitives provide sufficient structural and motion guidance to reposition source content in target views and consistently synthesize previously unseen regions, without requiring detailed scene reconstruction. We use an off-the-shelf multimodal large language model to construct animated proxies from the source video, and render them along the source and target camera trajectories. To support training, we construct a proxy dataset pairing source and target proxy videos with their corresponding videos. We then fine-tune a pretrained video model with LoRA on this dataset to establish associations between source content and target views, even under extreme viewpoint changes. Extensive experiments demonstrate that ProxyCam generates faithful extreme-view videos with significantly more accurate camera control than existing methods. We further analyze how proxy simplification and perturbation affect camera control, and demonstrate how proxy completion controls the content of newly revealed regions.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.00794"&gt;arXiv:2612.00794&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.00794"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>InterMo: Streaming Interactive Co-Speech Motion Generation via Speech-Motion Interleaving</title>
+      <link>https://huggingface.co/papers/2611.38824</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2611.38824</guid>
+      <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Jack Yu</dc:creator>
+      <dc:creator>Jiangtao Hu</dc:creator>
+      <dc:creator>Jamie</dc:creator>
+      <dc:creator>Leo Fung</dc:creator>
+      <dc:creator>Zhao Wang</dc:creator>
+      <description>&lt;p&gt;Interactive co-speech motion generation requires responding to both participants&amp;#x27; speech and the preceding exchange while maintaining coherent motion as speech arrives. However, conditioning on separately encoded speech limits joint speech-motion context modeling, while training only on reference motion histories leaves generators unprepared for their own prediction errors. We present InterMo, a streaming framework that generates a target participant&amp;#x27;s upper-body motion from both participants&amp;#x27; speech, supporting monologues and conversations. Speech-motion interleaving places both speech streams and the motion history in a time-aligned causal sequence, where shared self-attention jointly updates their representations at each streaming step and turn-taking cues preserve recent speaking history. Streaming-aligned training directly supervises decoded motion dynamics under mixed reference and predicted histories, with movement regularization against excessive motion and pose drift. On a 1,614 h benchmark curated from five public datasets, InterMo achieves an overall score of 89.4 out of 100 across monologues and conversations, compared with 75.7 for the strongest of six retrained baselines, and most closely follows the ground truth in when to move and remain still during conversation. InterMo also remains stable over long sequences, generating each 80 ms step in 14.6 ms on a single GPU, and runs in real time on two humanoid robots without robot-specific training.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2611.38824"&gt;arXiv:2611.38824&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2611.38824"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>ExecHMR: Transition-Aware Recovery of Robot-Executable Human Motion with Bidirectional Alignment</title>
+      <link>https://huggingface.co/papers/2611.38651</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2611.38651</guid>
+      <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Jamie</dc:creator>
+      <dc:creator>Leo Fung</dc:creator>
+      <dc:creator>Jack Yu</dc:creator>
+      <dc:creator>Zhao Wang</dc:creator>
+      <description>&lt;p&gt;Human motion recovery (HMR) from monocular video enables humanoid robot imitation, yet existing methods prioritize pose accuracy without explicitly modeling the transition dynamics required for reliable robot execution. Recent post-hoc fine-tuning with simulation-based tracking feedback treats recovery fidelity and executability as separate objectives, although human motion and robot action describe the same underlying aligned movement. We introduce ExecHMR, which jointly models human motion recovery and robot action prediction in a single training stage through inter-frame transition reasoning. ExecHMR uses a shared temporal Transformer with human reconstruction and temporal action branches, learning inter-frame transition dynamics for reliable execution from controller commands recorded in closed-loop simulation. To unify the two branches around this shared movement, bidirectional kinematic alignment matches label-relative residuals in a common kinematic space and alternates teacher roles, enabling mutual guidance while preserving single-pass inference. On test videos from 3DPW, EMDB and RICH, ExecHMR achieves 86.0% execution success, compared with 79.7% for GENMO and 76.3% for FlowHMR, leading all six baselines with the largest gains on fast motions. It also achieves the lowest camera-space errors on 3DPW and EMDB-1 among compared methods, and we demonstrate deployment on a physical humanoid.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2611.38651"&gt;arXiv:2611.38651&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2611.38651"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>GC-Motion: Streaming Text-to-Motion with Granularity-Aware Conditioning and Contact-Guided Decoding</title>
+      <link>https://huggingface.co/papers/2611.38624</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2611.38624</guid>
+      <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Leo Fung</dc:creator>
+      <dc:creator>Jamie</dc:creator>
+      <dc:creator>Jack Yu</dc:creator>
+      <dc:creator>Zhao Wang</dc:creator>
+      <description>&lt;p&gt;Streaming text-to-motion generates continuous motion from instructions that arrive one at a time, without access to future prompts. Training such a model should assign each piece of text to the motion it describes, yet many motion datasets caption entire clips without marking where each action begins and ends. We present GC-Motion, a streaming text-to-motion framework that learns from annotations of different temporal granularity. Its granularity-aware conditioning uses temporally aligned descriptions to supervise token-level diffusion forcing, while clip- and class-level captions train the same generator through whole-window denoising. A generated motion can still exhibit foot sliding when root displacement and local pose are decoded separately. Our contact-guided decoder uses predicted foot contacts and foot kinematics to adjust the horizontal root displacement before each block is emitted. Experiments show that granularity-aware conditioning reduces heading drift when incorporating additional motion data with mixed annotations. With the generator and latents fixed, contact-guided decoding lowers median stance-ankle speed from 5.08 to 1.44 cm/s. Compared with four streaming baselines, GC-Motion scores higher on text matching, smoothness, and physics while meeting our real-time targets. We further demonstrate real-time onboard generation on a full-size humanoid robot.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2611.38624"&gt;arXiv:2611.38624&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2611.38624"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>WebVibe: Multimodal Interactive Website Generation via Reverse Synthesis and Visual Self-Distillation</title>
+      <link>https://huggingface.co/papers/2611.34292</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2611.34292</guid>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Tianxiang Jiang</dc:creator>
+      <dc:creator>Sheng Xia</dc:creator>
+      <dc:creator>Yilin Long</dc:creator>
+      <dc:creator>Kanghui Tian</dc:creator>
+      <dc:creator>Linquan Wu</dc:creator>
+      <dc:creator>Yongheng Zhang</dc:creator>
+      <dc:creator>Daixian Liu</dc:creator>
+      <dc:creator>Di Yin</dc:creator>
+      <dc:creator>Yi Wang</dc:creator>
+      <dc:creator>Yu Qiao</dc:creator>
+      <dc:creator>Qinglong Zhang</dc:creator>
+      <description>&lt;p&gt;Although multimodal large language models translate single screenshots into static HTML, generating interactive functional websites from design specifications still struggles with multi-page routing and stateful widget transitions. Examining existing training pipelines reveals two bottlenecks: (1) in forward data synthesis (X -&amp;gt; Y), writing the specification X before code execution leaves unimplemented or altered requirements in X as supervision noise; and (2) in reinforcement learning, scalar rewards discard the rich state transitions observed during replay. Based on these findings, we introduce WebVibe and Interactive-SDPO to train InteractiveCoder. WebVibe reverses synthesis into Y -&amp;gt; X by verifying cross-page and in-page interactions in the browser before deriving multimodal inputs from replay-confirmed states to build the 31,542-site WebVibe-32K corpus with reusable execution contracts. Interactive-SDPO then conditions a weight-sharing self-teacher on the replay trace and a 2x2 state-transition montage to provide token-level supervision at zero inference-time overhead. On the public Vision2Web L2, one-shot InteractiveCoder-9B nearly 3x its base model&amp;#x27;s functional score (20.2 to 55.2 FS) and matches a 1T-parameter coding agent in a single pass with 111x fewer total parameters and 78x fewer tokens. On our WebVibeBench, InteractiveCoder-4B and 9B further outperform all evaluated baselines by over 23 points.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2611.34292"&gt;arXiv:2611.34292&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2611.34292"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>CoRe: Jointly Learning Contextual Representations for Understanding and Generation</title>
+      <link>https://huggingface.co/papers/2611.31397</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2611.31397</guid>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Hangke Sui</dc:creator>
+      <dc:creator>Chang Li</dc:creator>
+      <dc:creator>Yuyan Li</dc:creator>
+      <dc:creator>Mohammad Haris Baig</dc:creator>
+      <dc:creator>Daniel Ulbricht</dc:creator>
+      <description>&lt;p&gt;We introduce CoRe, in which understanding and generation jointly shape one contextual representation for images and one for text, trained from scratch. Each representation is read for understanding, conditions the other modality, and is the space in which that modality is generated by a continuous flow from Gaussian noise. With 383M parameters trained on CC12M and no pretrained language model, text encoder, or VAE at inference, CoRe matches a same-data contrastive-only baseline in global understanding and reaches COCO-30K FID 10.10, comparable to much larger generators built on pretrained components. In controlled comparisons at equal data and architecture, CoRe generates better in both directions (text to image and image to text) than a representation shaped by understanding alone and then frozen, and follows prompts better than generating in a space that understanding does not shape. In the other direction, with an attentive segmentation probe, on monocular depth, and when read by a frozen language model, CoRe surpasses the contrastive-only baseline: generation adds information that stronger readouts reach. Because generation runs inside the understanding representation, frozen real-image probes read and steer intermediate states and the model ranks its own samples without extra training. Because both modalities use continuous flows, both also distill to a few steps. Our controls indicate why one representation suffices: understanding organizes the representation semantically, while generation makes it retain more information.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2611.31397"&gt;arXiv:2611.31397&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2611.31397"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
     </channel>
 </rss>
