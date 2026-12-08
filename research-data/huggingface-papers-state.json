@@ -49,6 +49,47 @@
     "published_at": "2026-12-07T00:00:00+00:00",
     "submitted_at": "2026-12-08T00:00:00+00:00"
   },
+  "2612.11686": {
+    "id": "2612.11686",
+    "title": "WorldBind: Explicit Correspondence Makes 4D Composition Easy",
+    "summary": "4D composition places subjects from image and video references in a shared scene and controls their motion and the camera. Existing methods address these tasks with separate models. We observe that a pretrained video model renders reference appearance well but often struggles to match each region of a guidance video to the correct reference. Building on this observation, we introduce WorldBind, a single model for 4D composition that makes this correspondence explicit. Paired RGB and XYZ inputs make this correspondence explicit: RGB provides appearance, while shared world coordinates encoded as colors link guidance videos to reference images. We train the model on monocular videos alone with cross-time reprojection, which renders each guidance frame from content observed at other frames. This removes the copying shortcut and needs no authored controls or paired editing data. At inference, an LLM agent helps users author the 4D scene in Blender. One model performs six tasks, surpasses specialized methods on camera retargeting and motion editing, and outperforms standard fine-tuning with fewer training iterations. Our project website is https://worldbind.github.io/.",
+    "authors": [
+      "Jiahan Zhang",
+      "Shaoteng Liu",
+      "Tianyu Wang",
+      "Chongjian Ge",
+      "Soo Ye Kim",
+      "Yijun Li",
+      "Yuqian Zhou",
+      "Zhifei Zhang",
+      "Haodong Li",
+      "Zhe Lin",
+      "Anand Bhattad"
+    ],
+    "published_at": "2026-12-07T00:00:00+00:00",
+    "submitted_at": "2026-12-08T00:00:00+00:00"
+  },
+  "2612.11656": {
+    "id": "2612.11656",
+    "title": "UniWAVE: Unifying World as Video for Embodied Intelligence",
+    "summary": "World Action Models (WAMs) have emerged as a promising paradigm for embodied intelligence by leveraging video models to capture physical dynamics and guide robot behavior. However, the representation gap between video and robot actions often requires additional inverse dynamics models (IDMs) or action experts to translate generated videos into executable actions, leaving visual prediction and robot control loosely coupled. Recent approaches seek to bridge this gap by rendering actions directly in pixel space, enabling a shared representation for video generation and robot control. However, these methods typically rely on camera-dependent, multi-view generation capabilities acquired through specialized pretraining to recover 3D actions, limiting their generality across different robotic settings. Moreover, the high computational cost of multi-view video generation introduces substantial inference latency, making these methods impractical for closed-loop control. In this paper, we present UniWAVE (Unifying World As Video for Embodied Intelligence), a general, video-only framework for efficient and accurate closed-loop robot control. Specifically, we propose a robot-centric, compact, and camera-decoupled action video representation that enables direct action prediction through video models without imposing specific requirements on observation or action configurations. Other input modalities, such as point maps, can also be directly incorporated into our framework in video form. UniWAVE also supports policy generation, action-conditioned world modeling, and inverse dynamics modeling within a unified architecture, significantly outperforming respective baselines.",
+    "authors": [
+      "Yikun Miao",
+      "Hongrui Yin",
+      "Zhiming Liu",
+      "Teng Xi",
+      "Xiaoyi Pang",
+      "Quanxin Shou",
+      "Ziyu Wang",
+      "Bohai Gu",
+      "Haodong Wang",
+      "Guoxin Zhang",
+      "Pengfei Wan",
+      "Song Guo"
+    ],
+    "published_at": "2026-12-07T00:00:00+00:00",
+    "submitted_at": "2026-12-08T00:00:00+00:00"
+  },
   "2612.11620": {
     "id": "2612.11620",
     "title": "What Learned KV-Cache Compensation Actually Repairs",
@@ -981,6 +1022,19 @@
     "published_at": "2026-12-05T00:00:00+00:00",
     "submitted_at": "2026-12-08T00:00:00+00:00"
   },
+  "2609.33066": {
+    "id": "2609.33066",
+    "title": "Constant-Storage Procedural Neural Synthesis via Complex Quadratic Boundary Dynamics: Formal Verification in Lean 4 and Bare-Metal Gauntlet Validation",
+    "summary": "Conventional neural architectures store O(W) floating-point weight tensors, creating memory bottlenecks and preventing native execution inside deterministic virtual machines such as the Ethereum Virtual Machine (EVM). While feedforward ReLU verification is NP-complete via SMT and bound-propagation tools (Reluplex, Marabou, alpha,beta-CROWN, VNN-COMP), unbounded orbit halting over continuous domains is undecidable in the Blum-Shub-Smale model. We present Version 3 of our two-tier constant-storage procedural boundary verification bridge unifying FNS v4.0, OED v4.0, WERR Map v3.0, and Werracle v2.0. Replacing hidden weight tensors with a 24-byte coordinate seed (one 32-byte EVM slot) near the complex quadratic boundary dM, we certify 20 zero-dependency theorems in Lean 4.21.0 (WerracleProofV3.lean, 0 sorry, 0 warnings, standard core axioms only): Z/9Z ideal/unit partitioning (I_3={0,3,6}, K_error=(Z/9Z)^x, u^6=1 mod 9), 8-state cube invariance, [1,9]/[1,12] iteration bounds, inductive loop-invariant int64 overflow freedom for |cx|,|cy|<=2.0 (z^2<=393,220^2<2^38, |z_x z_y|<=131,072^2<2^35), tight [180,9820]-bps sigmoid and [1111,10000]-bps 12-pt Tripod ranges, complete 9-value spectrum {1..9}, fixed-risk (riskScoreFP=0) decision sensitivity, 66-iter default seed witness, and calibrated Yellow Paper/EIP-2929 gas caps (<=17,050 at 66 iters vs. 16,993+/-8 empirical view gas; <=22,258<=24,000 worst-case; <=83.5k warm tx). Separating Rung 3 proofs from Rung 4a/4b traces, we pair Lean 4 with 40-core Xeon telemetry (100k decisions in 6.49 s), exact 2D product-Cauchy integration (88.36% vs. 62.57% 1D) plus a C^0 plateau escape benchmark (N=200: Cauchy 3.0 vs. IQR-Gaussian 7.0 steps, Wilcoxon p=2.12e-23), M_soft pass-through (89.58%) vs. binary FPR (0.25%, ROC-AUC 1.0000/0.9978), and an unconfounded 180-semiprime ablation (180/180 vs. 131/180; 12/60 at 56-bit, McNemar p=3.55e-15).",
+    "authors": [
+      "Volkan Dagli",
+      "Zerrin Dagli",
+      "Daghan Dagli",
+      "Volkan Dağlı"
+    ],
+    "published_at": "2026-12-05T00:00:00+00:00",
+    "submitted_at": "2026-12-08T00:00:00+00:00"
+  },
   "2612.10944": {
     "id": "2612.10944",
     "title": "JAM: A Joint-Embedding Predictive Action Model for Visual Robot Control",
@@ -1009,6 +1063,18 @@
       "Yeji Choi",
       "Minkyeong Jeon",
       "Seungryong Kim"
+    ],
+    "published_at": "2026-12-04T00:00:00+00:00",
+    "submitted_at": "2026-12-08T00:00:00+00:00"
+  },
+  "2612.10752": {
+    "id": "2612.10752",
+    "title": "Machine-Checked Single-Seed Procedural XOR and Complete Two-Input Boolean Expressivity in Lean 4",
+    "summary": "Since Minsky and Papert (1969), the exclusive-OR (XOR) parity task has stood as the canonical mathematical obstruction demonstrating that a single affine linear threshold unit achieves at most 3/4 (75%) accuracy without parameterized hidden layers. Preserving that affine impossibility theorem intact, we prove--both formally in the Lean 4 kernel and empirically under continuous Gaussian perturbations--that a single procedural boundary neuron parameterized by one three-scalar coordinate seed Θ= (c_x, c_y, s) over a canonical Quadro (2times 2) sampling aperture resolves XOR, XNOR, and all 16/16 two-input Boolean functions with zero parameterized hidden layers and zero stored synaptic weight matrices. Using exact dyadic rational arithmetic in Q[i] (H=7, R=2, denominator 64), our zero-dependency Lean 4 artifact (XorBoundaryProof.lean, Lean 4.21.0) machine-checks 27 theorems with zero sorry, zero warnings, zero custom axioms, and zero trustCompiler reliance, certifying both the 1969 affine obstruction (over Z^4 and Q^4) and constructive 3-scalar witnesses for all 16/16 Boolean gates under one globally fixed boundedness predicate (ψ_7 = 8, 0 stored threshold bytes; 3 B int8, 12 B float32, 24 B float64). Across 30 Monte Carlo noise batches (12,000 samples/level), a genuine 8-byte SplitMix64 seed on raw float64 bits collapses to 49.50% at σ=10^{-12} (49.87% at σ=0.15) and the optimal max-margin affine perceptron (x_1+x_2>-1) stays capped at 75.00% / 74.80% / 73.17%, whereas our smooth R=256 Quadro neuron (16 B float32 w/τ) holds 95.49%, 91.61%, and 86.55% at σ=0.15, 0.25, 0.35 (30/30 paired wins, p_{Bonf} le 1.03times 10^{-5}). Global scans of 100,000 seeds confirm positive-measure abundance (0.646% log-uniform; 0.209% linear-uniform).",
+    "authors": [
+      "Volkan Dagli",
+      "Zerrin Dagli",
+      "Daghan Dagli"
     ],
     "published_at": "2026-12-04T00:00:00+00:00",
     "submitted_at": "2026-12-08T00:00:00+00:00"
@@ -1300,6 +1366,22 @@
     "published_at": "2026-12-03T00:00:00+00:00",
     "submitted_at": "2026-12-08T00:00:00+00:00"
   },
+  "2612.04778": {
+    "id": "2612.04778",
+    "title": "Chain-of-Multimodal-Thought: Interleaved Textual and Latent Visual Reasoning",
+    "summary": "Textual chain-of-thought (CoT) helps language models solve complex problems through intermediate reasoning steps expressed in words, but visual details such as depth and object boundaries are difficult to describe precisely in text. Latent visual CoT can encode these details in continuous visual tokens, though gains in perception can come at the cost of analytical reasoning. We introduce Chain-of-Multimodal-Thought (CoMT), which interleaves free-form text with continuous visual thoughts to improve perceptual reasoning while preserving the analytical strengths of textual CoT. The model begins with a visual summary of the scene and generates object-level visual latents as it refers to individual objects in the text. During supervised warm-up, we distill knowledge from three frozen vision experts into these latents. DINOv2 and Depth Anything V2 supervise scene semantics and depth, respectively, while SAM 3 provides instance-level supervision for localizing individual objects. To encourage the model to use its visual latents, we block direct attention from text tokens to image patches on a random subset of warm-up examples. We then post-train CoMT with reinforcement learning (RL). The sequence-level reward includes depth and object-grounding terms only for correctly answered natural-image questions, while on-policy distillation from a text-only teacher guides the textual reasoning steps on math and chart questions. Across 16 multimodal benchmarks, CoMT outperforms CoVT-4B by 4.8 points on average. Compared with Vero, a text-only RL baseline trained from the same base model on the same RL data, CoMT improves average accuracy on perception-centric benchmarks by 2.0 points and maintains comparable average scores on text reasoning-centric benchmarks.",
+    "authors": [
+      "Bomin Wei",
+      "Junwei Yu",
+      "Yiming Qin",
+      "Konstantinos Kallidromitis",
+      "Jiaxin Ge",
+      "Trevor Darrell",
+      "XuDong Wang"
+    ],
+    "published_at": "2026-12-03T00:00:00+00:00",
+    "submitted_at": "2026-12-08T00:00:00+00:00"
+  },
   "2612.03308": {
     "id": "2612.03308",
     "title": "CHARM: Compressible Hilbert Order Autoregressive Model for Image Generation",
@@ -1383,6 +1465,16 @@
     "published_at": "2026-12-01T00:00:00+00:00",
     "submitted_at": "2026-12-08T00:00:00+00:00"
   },
+  "2612.00324": {
+    "id": "2612.00324",
+    "title": "Wav2Nano: A 157 KB Distilled Speech Model for On-Device Vocal Affect Estimation",
+    "summary": "I distilled Wav2Nano, a 157 KB speech model with roughly 10,000 times fewer parameters than its WavLM teacher, to estimate vocal affect on iPhone and Android. The model scores how energized, assertive, and positive or negative a voice sounds. For ten seconds of speech, Wav2Nano requires 0.840 billion floating-point operations (GFLOPs), compared with 360.624 GFLOPs for WavLM and 1.564 GFLOPs for a Wav2Small reimplementation. On one Apple M3 CPU thread, Wav2Nano scored the same window in 19.52 ms at the median, compared with 35.15 ms for Wav2Small. My first student gave nearly identical arousal and dominance scores and struggled to distinguish happy from angry speech. I kept the architecture fixed and revised the training targets and loss weights. On a 14-speaker CREMA-D subset, the student's AUC for ranking happy speech above angry speech rose from 0.40 to 0.707. This improvement came at the same inference cost.",
+    "authors": [
+      "Sabber Ahamed"
+    ],
+    "published_at": "2026-11-30T00:00:00+00:00",
+    "submitted_at": "2026-12-08T00:00:00+00:00"
+  },
   "2611.40749": {
     "id": "2611.40749",
     "title": "Code2RSI: Towards Recursive Self-Improvement for Real-to-Sim Code World Models",
@@ -1426,6 +1518,19 @@
       "Anas Khan",
       "Daniel Del Castillo Llano",
       "Eran Nussinovitch"
+    ],
+    "published_at": "2026-11-26T00:00:00+00:00",
+    "submitted_at": "2026-12-08T00:00:00+00:00"
+  },
+  "2611.35512": {
+    "id": "2611.35512",
+    "title": "Wizmos: Parameterized Word Gizmos for Multimodal Image Attribute Control",
+    "summary": "Input prompts to text-to-image models leave many visual choices unspecified, with few ways to explore them. We introduce wizmos (word gizmos): reusable, parameterized controls attached to prompt words, mapping meaningful attribute parameters to corresponding visual changes. Each wizmo exposes a continuous attribute-specific domain, such as a colour wheel or a two-dimensional spatial region, through which users can explore different values of the attribute. Once constructed, wizmos transfer across generations and compose on and across objects, forming a reusable toolbox for exploring the generator's unspecified choices. Our general framework learns mappings from attribute parameters to contextualized text-state offsets in a frozen multimodal diffusion transformer. We fit these mappings to produce continuous visual changes along attribute scales defined through geometric measurements, reference comparisons, or scores from predictors and VLMs. We demonstrate wizmos spanning geometry, appearance, and semantic and perceptual attributes, including specifications and parameterizations unsupported by prior art. We evaluate their accuracy, progression, preservation, transfer and composition, and show applications in interactive editing and exploration. Project page: https://www.cs.toronto.edu/~zhaoqi/wizmos/",
+    "authors": [
+      "Qingcheng Zhao",
+      "Karran Pandey",
+      "Or Patashnik",
+      "Karan Singh"
     ],
     "published_at": "2026-11-26T00:00:00+00:00",
     "submitted_at": "2026-12-08T00:00:00+00:00"
@@ -18720,116 +18825,6 @@
       "Ding Zhao"
     ],
     "published_at": "2026-11-12T00:00:00+00:00",
-    "submitted_at": "2026-11-13T00:00:00+00:00"
-  },
-  "2611.16517": {
-    "id": "2611.16517",
-    "title": "UniSpark: Exploring Hybrid Attention for Multimodal Understanding and Generation",
-    "summary": "We present UniSpark-9B, a unified multimodal model that investigates hybrid attention for visual understanding and generation. Built on a Mixture-of-Transformer-Experts backbone with approximately 9B parameters in each branch, UniSpark combines full attention for explicit token interactions with GatedDeltaNet linear attention for compact context propagation. Autoregressive text prediction and visual flow matching jointly support visual question answering, text-to-image generation, instruction-guided editing, and interleaved text-image prediction. In interleaved generation, noisy visual targets are isolated from subsequent predictions, while clean visual representations provide context for later outputs. A blockwise protocol enforces this distinction through attention masks in full-attention layers and recurrent-state retention rules in linear-attention layers. The selected training sources contain 159.7M generation samples, 213.4M understanding samples, and 624.8K interleaved sequences. A four-stage curriculum jointly trains multimodal understanding and visual generation, refining answer accuracy and instruction following while extending image synthesis to 2K. UniSpark scores 2470.3 on MME-S and 0.83 on GenEval. Qualitative examples further illustrate its capabilities in interleaved image generation, video synthesis, and video editing. Together, these results demonstrate that hybrid attention provides an effective backbone for unified multimodal understanding and generation.",
-    "authors": [
-      "Jiancheng Pan",
-      "Yuzheng Liu",
-      "Hengyuan Cao",
-      "Qiyuan Zhang",
-      "Yangyan Li",
-      "Biao Gong",
-      "Zheng Zhang",
-      "Ka Long Cheng",
-      "Xinyang Wang",
-      "Yujun Shen"
-    ],
-    "published_at": "2026-11-12T00:00:00+00:00",
-    "submitted_at": "2026-11-13T00:00:00+00:00"
-  },
-  "2611.16409": {
-    "id": "2611.16409",
-    "title": "Experience-Handoff Reinforcement Learning for Recursive Self-Improvement",
-    "summary": "It is common to train Large Language Models (LLMs) for agentic tasks with Reinforcement Learning (RL) from scalar rewards. However, this throws away the fine-grained information about the environment that the agent experienced during the trial (e.g., error logs). To utilize this rich information, recent works wrap the agent in a harness that refines its own inputs through reflection or compaction and hands past experience to future rollouts, but the construction of the handed-off artifacts (e.g., a playbook) is itself not learned. We want the best of both worlds: gradient updates from a scalar reward, while also utilizing environment information to hand off experience. As a concrete testbed, we fix the Agentic Context Engineering () harness and train one model to act, reflect, and curate task-local playbooks. Our method, , evaluates candidate experience-handoff artifacts by their downstream effect on future actor rollouts, and co-optimizes the role-specific behaviors (action generator, insight reflector, and playbook curator) under a fixed scaffold. Across agentic benchmarks,  achieves higher held-out performance than baseline methods. The results suggest that agent training should optimize not only the actions in the current rollout, but also the model-written experience that future rollouts inherit.",
-    "authors": [
-      "Doyoung Kim",
-      "Byeongguk Jeon",
-      "Kailin Zhang",
-      "Sherry Yang"
-    ],
-    "published_at": "2026-11-12T00:00:00+00:00",
-    "submitted_at": "2026-11-13T00:00:00+00:00"
-  },
-  "2611.16321": {
-    "id": "2611.16321",
-    "title": "From Large Language Models to Efficient System One Models via Adaptive Computation",
-    "summary": "Transferring LLMs into System One decision models typically replaces the language modeling head with a decision head while retaining the full backbone, making every decision pay for all layers. Yet it remains unclear how much depth such decisions require. We find that decision information is concentrated in intermediate layers, with early layers building essential features and the final six layers removable without loss, while independently trained smaller models largely mimic the full model rather than developing specialized decision capabilities. These findings suggest that efficiency requires not simply smaller backbones, but shared computation across different depths. Building on this, we propose , which jointly trains a full model with prefix sub-models that share its final layers and decision head through self-distillation. A lightweight gate reads the hidden state at each exit to determine whether additional computation is needed, allowing one model to operate at multiple layers. Across seven decision benchmarks, our approach matches or outperforms independently trained models at every depth, while achieving better accuracy-efficiency trade-offs through adaptive computation.",
-    "authors": [
-      "Minh-Anh Nguyen"
-    ],
-    "published_at": "2026-11-12T00:00:00+00:00",
-    "submitted_at": "2026-11-13T00:00:00+00:00"
-  },
-  "2611.16217": {
-    "id": "2611.16217",
-    "title": "WorldDraft: If Code Builds the World, Can Video Models Just Render It?",
-    "summary": "Multimodal coding agents decouple 4D world construction from visual generation, repurposing video models from world generators toward generative renderers. This division of labor raises a fundamental question: if code builds the world, can video models just render it? A reliable generative renderer hinges on two complementary criteria: (i) world preservation, retaining prescribed 4D kinematics and camera paths; and (ii) visual realization, persistently binding text-specified target attributes over time. To evaluate this capability, we introduce WorldDraft, a benchmark of 432 strictly paired test cases across 48 executable 4D world families spanning six dynamic challenge categories. Under a 3 times 3 factorial design, WorldDraft orthogonally crosses draft granularity (abstract proxy to previs) and appearance alignment (neutral to conflicting) under identical dynamics. Extensive evaluations across 12 representative models reveal that: (I) world preservation and visual realization remain in stark operational tension; (II) richer draft scaffolding anchors structure but paradoxically impairs appearance fidelity; and (III) conflicting source cues trigger severe source leakage (up to 64%), exposing fragile cross-modal disentanglement. To mitigate these bottlenecks, we propose WorldDraft-Primer, a plug-and-play visual prompting strategy that consistently improves both objectives across frozen video renderers. Together, WorldDraft and WorldDraft-Primer lay a foundation for bridging programmatic 4D simulation with video generation, advancing physically grounded generative rendering.",
-    "authors": [
-      "Zhiyu Hou",
-      "Wen-Jie Shu",
-      "Harold Haodong Chen",
-      "Weilin Ruan",
-      "Chenfei Liao",
-      "Liuzhou Zhang",
-      "Disen Lan",
-      "Xiaogang Xu",
-      "Qi Chen",
-      "Ser-Nam Lim"
-    ],
-    "published_at": "2026-11-12T00:00:00+00:00",
-    "submitted_at": "2026-11-13T00:00:00+00:00"
-  },
-  "2607.13920": {
-    "id": "2607.13920",
-    "title": "DeepStress: Stress-Testing Deep Search Agents",
-    "summary": "While search agents demonstrate impressive capabilities in multi-step question answering, their robustness to poor-quality evidence remains under-explored. Such evidence is rare in benchmark corpora, and resulting failures are hard to reproduce. We propose DeepStress, a dynamic stress-testing framework that subjects agents to degraded evidence at controlled rates. It replaces the retrieval module with a synthetic environment where documents are generated dynamically for each query, under independent control of their trustworthiness, relevance, and factuality. To characterize behavior under stress, we go beyond binary accuracy with a five-way classification of final-answer outcomes and two new reliability-aware metrics, RAS and CoPRAS, which credit cautious behavior and account for computational cost. Evaluating 12 systems on questions from HotpotQA and BrowseComp-Plus, we find that several open-weight agents answer confidently when sources contain obvious credibility red flags, and that many HotpotQA questions are answered from parametric knowledge even when all returned documents are factually wrong.",
-    "authors": [
-      "Ismael Rousseau",
-      "Geraldine Damnati",
-      "Frederic Bechet"
-    ],
-    "published_at": "2026-11-12T00:00:00+00:00",
-    "submitted_at": "2026-11-13T00:00:00+00:00"
-  },
-  "2611.16009": {
-    "id": "2611.16009",
-    "title": "JustRUA: A Controlled Study of GPT-6 Robot-Use Agents",
-    "summary": "GPT-6 Astra can drive a robot arm directly through a fixed harness, and scores of such robot-use agents on RoboDojo have risen quickly since. Reported systems differ in harness and test subset and often change several designs at once, so it is hard to tell which choices produce the gains. We take these designs apart and test them in one framework, along the harness around the model, the action interface, the reuse of experience and the scene geometry given to the model. A lean harness that keeps the full episode history and stops each motion early goes a long way. Reusing experience changes how the model acts but is not a free lunch, and scene geometry helps most, even when depth is predicted from RGB alone. JustRUA starts from the official L3 harness and keeps only what matters most. Even with no learned policy, self-improvement loop or task-specific tuning, this simple harness raises the score on the RoboDojo simulation benchmark substantially, from 29.7 to 50.3.",
-    "authors": [
-      "Zefan Wang",
-      "Yufan Dang",
-      "Xuanwei Shi",
-      "Mingqi Gao",
-      "Cheng Yin",
-      "SikYuen Tam",
-      "Hanyu Liu",
-      "Yasheng Wang",
-      "Yaxi Lu",
-      "Songyang Zhang",
-      "Xin Cong",
-      "Yuan Yao"
-    ],
-    "published_at": "2026-11-11T00:00:00+00:00",
-    "submitted_at": "2026-11-13T00:00:00+00:00"
-  },
-  "2611.15844": {
-    "id": "2611.15844",
-    "title": "Open Vision Banana: A Fully Open Recipe for Generative Visual Perception",
-    "summary": "Recent work suggests that pretrained image generators encode real-world understanding beyond image synthesis. Vision Banana exploits this by framing vision tasks as conditional image editing. However, its data, weights, code, and implementation details are not public. We present Open Vision Banana (OVB), a fully open and reproducible recipe for converting pretrained generators into unified multi-task perception systems. Our analyses identify the design choices that matter most for generalization, including color encoding, prompt design, parameter adaptation, and task balancing. These choices interact, so individually helpful choices can hurt when combined with others. Starting from 4B and 9B parameter open-weight base models and using 2.1M-3.8M training pairs from public datasets, OVB surpasses Vision Banana's reported Cityscapes zero-shot performance (73.9 vs. 69.9 mIoU) and rivals state-of-the-art affine-invariant depth estimators. Its non-zero-shot variants come within five points of Vision Banana on referring and reasoning segmentation but remain further behind on instance segmentation. All models largely retain the base model's image-editing abilities. With legend ensembling, we introduce a test-time scaling method for generator-based perception. It segments an image under several class-color legends and fuses the results by majority vote, correcting unstable color-class bindings and improving mIoU by up to 8.7 points on Cityscapes and 15.0 points on COCO-Object without retraining. We release the dataset construction and processing pipeline, the training and evaluation code, as well as the final, intermediate, and ablation checkpoints. Project website: https://openvisionbanana.github.io",
-    "authors": [
-      "Arpit Jadon",
-      "Valentinos Pariza",
-      "Jona Ruthardt",
-      "Ryousuke Yamada",
-      "A. Sophia Koepke",
-      "Andrei Bursuc",
-      "Yuki M. Asano"
-    ],
-    "published_at": "2026-11-11T00:00:00+00:00",
     "submitted_at": "2026-11-13T00:00:00+00:00"
   }
 }
