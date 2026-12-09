@@ -1,9 +1,243 @@
 <?xml version='1.0' encoding='utf-8'?>
-<rss version="2.0">
+<rss xmlns:dc="http://purl.org/dc/elements/1.1/" version="2.0">
   <channel>
     <title>Hugging Face Daily Papers</title>
     <link>https://huggingface.co/papers</link>
     <description>Papers featured on Hugging Face Daily Papers, without topic filtering.</description>
     <language>en</language>
+    <item>
+      <title>Finding Changes on Earth: Open-Vocabulary Change Localization in Earth Observation</title>
+      <link>https://huggingface.co/papers/2612.13564</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.13564</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Dionysis Christopoulos</dc:creator>
+      <dc:creator>Bill Psomas</dc:creator>
+      <dc:creator>Sotirios Spanos</dc:creator>
+      <dc:creator>Valerio Marsocci</dc:creator>
+      <dc:creator>Valsamis Ntouskos</dc:creator>
+      <dc:creator>Giorgos Tolias</dc:creator>
+      <dc:creator>Konstantinos Karantzalos</dc:creator>
+      <description>&lt;p&gt;Earth observation archives hold decades of imagery, yet finding where and when a described change occurred remains an open problem. We formulate open-vocabulary change localization: given a change query in natural language, find where it happened in an archive of image sequences, when, and both. We contribute two datasets annotated from scratch: FCEarth, 1,529 satellite sequences from around the world, and FCPrague, 1,178 new aerial sequences that cover Prague over twenty years. We also introduce ChangeScan, a training-free method that works with any vision-language model (VLM): it scores every span of a sequence to find where, and every step to find when. We compare it with 18 baselines from six families, repurposed for the new task. ChangeScan is the best method overall on both datasets, answers a query in under a second, and improves as VLMs improve. However, finding a change in space and time is still an open challenge.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.13564"&gt;arXiv:2612.13564&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.13564"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>Sample&amp;Fuse: Enhancing Feed-Forward 3D Gaussian Splatting Renders with Per-Ray Depth Distributions</title>
+      <link>https://huggingface.co/papers/2612.13496</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.13496</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Aaron Olender</dc:creator>
+      <dc:creator>Roni Itkin</dc:creator>
+      <dc:creator>Ishay Be'ery</dc:creator>
+      <dc:creator>Ianir Ideses</dc:creator>
+      <dc:creator>Sagie Benaim</dc:creator>
+      <dc:creator>Eli Alshan</dc:creator>
+      <description>&lt;p&gt;Feed-forward 3D Gaussian Splatting (3DGS) reconstructs a scene from a few input images in a single pass, but its novel-view renders often lack fine details that the nearby input views clearly capture. Many render enhancers rely on generative priors that are prone to hallucinations, and those that use the input views locate details by image matching or near a single depth per pixel, which can be unreliable where the reconstruction is inaccurate. Our key insight is that even there, the Gaussians tell us where to look in the input views: along each target ray, their compositing weights define a distribution over candidate depths that carries more information than any single depth. Building on this, we introduce Sample&amp;amp;Fuse, a single-pass, feed-forward enhancer that (1) samples the input views at several depths drawn from this distribution and (2) learns, for each target pixel, how to fuse the sampled colors with the render. Sample&amp;amp;Fuse achieves the highest PSNR among evaluated enhancers on the same renders. A single network trained on renders from one feed-forward model improves unseen backbones without retraining, reducing LPIPS by 38% on average at six input views. It transfers zero-shot to new datasets and 4K renders.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.13496"&gt;arXiv:2612.13496&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.13496"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>DoZero: Tiny Portuguese Embedding Models Trained from Scratch</title>
+      <link>https://huggingface.co/papers/2612.13444</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.13444</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Tardelli Ronan Coelho Stekel</dc:creator>
+      <description>&lt;p&gt;We present DoZero, a family of Brazilian-Portuguese text-embedding models with 1.5M, 7.5M and 37.5M parameters, trained from random initialization. Each model is a single mixture-of-experts encoder with two output views: a mean-pooled single vector for classification, clustering and similarity, and 128-dimensional per-token vectors scored with MaxSim (late interaction) for search. Training has two stages. The first distills Qwen3-Embedding-8B into the single vector on 800k decontaminated Portuguese texts. The second trains both views jointly on up to 690k synthetic query-passage pairs written by an LLM and filtered by a teacher round trip, with mined hard negatives and knowledge distillation from a ColBERT teacher. On MTEB-BR, a benchmark of native Brazilian-Portuguese tasks, the 1.5M and 7.5M models reach 48.6 and 50.0 macro when the eight search tasks are routed to the MaxSim view (46.0 and 48.7 with the single vector alone). No model below 97M parameters on the MTEB-BR leaderboard scores higher. On four CPU cores the two models encode 390 and 80 passages per second, 18 and 3.7 times as many as multilingual-e5-small. In our ablations, a pretrained initialization brought no gain for the single vector, more synthetic data mattered more than the choice among ColBERT teachers, and a much larger teacher hurt a very small student. Scaling the student to 37.5M parameters adds only +1.1 macro. A comparison with the teachers suggests why: in search the students reach 91-97% of their ColBERT teachers, but they recover only 67-78% of the large teacher&amp;#x27;s pair-classification and STS quality, which points to the supervision signal rather than model capacity as the limiting factor. Models, code, training data and teacher vectors are released under permissive licenses.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.13444"&gt;arXiv:2612.13444&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.13444"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>Sparsity for Streaming: Towards Real-Time Video Editing on Minimax-H3</title>
+      <link>https://huggingface.co/papers/2612.13358</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.13358</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Zhonghao Dai</dc:creator>
+      <dc:creator>Yunfeng Wu</dc:creator>
+      <dc:creator>Songhua Liu</dc:creator>
+      <description>&lt;p&gt;Modern video generators built on multimodal diffusion transformers (MMDiTs), such as H3, rely on multimodal attention to flexibly handle text-to-video, image-to-video, and video-to-video generation within a single model. In video editing, however, such full bidirectional attention poses two challenges: target video frames depend on future video frames, preventing streaming, and attention cost grows quadratically with video length, slowing down editing. To address these challenges, we propose F^2Edit, a framework toward real-time streaming video editing. Unlike prior methods that typically add source features to target features at corresponding spatial positions, F^2Edit at its core leverages a sparse attention mechanism, where each target frame attends only to its corresponding source frame and a bounded window of target key-value tokens. This design achieves the best of three worlds: (1) it removes dependencies on future tokens, enabling streaming without a separate teacher-forcing or self-forcing stage; (2) it makes attention complexity linear in video length, bringing editing toward real time; and (3) attending to the entire corresponding source frame supports a wider range of edits, including changes to spatial layout. Moreover, to further speed up editing, we introduce an edit-region head that identifies the regions to edit after the first denoising step, so that subsequent steps process only the tokens in those regions, and refine the editor by preference optimization on its own samples. Experiments demonstrate that F^2Edit achieves editing quality comparable to that of offline editing and, in streaming mode, runs end to end at 2.4 FPS on two A100 GPUs and 24 FPS on eight B200 GPUs.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.13358"&gt;arXiv:2612.13358&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.13358"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>Quantization Scientist: Agent-Driven Discovery of Optimized Quantization Recipes for LLM Serving</title>
+      <link>https://huggingface.co/papers/2612.12957</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.12957</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Jeffrey T. H. Wong</dc:creator>
+      <dc:creator>Cheng Zhang</dc:creator>
+      <dc:creator>Wayne Luk</dc:creator>
+      <dc:creator>Yiren Zhao</dc:creator>
+      <description>&lt;p&gt;Quantization reduces the memory, bandwidth, and compute requirements of LLM inference, but its end-to-end benefits are highly deployment-dependent. Typically, human experts propose a single quantization method and attempt to demonstrate its superiority across all model-hardware combinations, overlooking opportunities for deployment-specific optimization. To this end, we introduce QScientist, the first fully automated agentic framework that discovers novel quantization schemes specialized to the deployment at hand and co-designs quantization with its underlying GPU kernels to fully leverage native hardware primitives. Without human intervention, QScientist surpasses the Pareto frontier of SoTA quantization methods on different downstream benchmarks, and consistently discovers genuinely novel quantization strategies across diverse GPU-model pairs. For instance, in a 4-hour exploration, QScientist discovers quantization schemes that, at matching downstream accuracy, outperform SoTA MACaQ by 1.26times on the RTX PRO 6000 and NVIDIA&amp;#x27;s NVFP4 by 1.23times on the H200 served with vLLM. QScientist enables practitioners to automatically obtain deployment-specific quantization schemes, without having to rely on generic solutions or costly manual co-design. More broadly, our results highlight the potential of autonomous agents to optimize critical infrastructure components, such as LLM serving quantization, showcasing the full RSI (Recursive Self-Intelligence) potential of these agents.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.12957"&gt;arXiv:2612.12957&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.12957"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>One-VIO: Intrinsics and Extrinsics Calibration-Free Learned Visual-Inertial Odometry for Any Lens</title>
+      <link>https://huggingface.co/papers/2612.12068</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.12068</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Luca Di Giammarino</dc:creator>
+      <dc:creator>Emanuele Giacomini</dc:creator>
+      <description>&lt;p&gt;Visual-inertial odometry requires the camera intrinsics and the extrinsics to an inertial measurement unit (IMU), which are often unknown or outdated. Learned odometry usually assumes a calibrated pinhole camera, and classical systems need initial values for both. We present One-VIO, a learned visual-inertial odometry that starts without intrinsics or extrinsics and estimates them online, for any lens. It tracks the unrectified images through one camera model valid beyond 180 degrees. A lens prior learned from over ten thousand real lens calibrations reduces the ambiguity between focal length and distortion. Since the camera and the IMU rotate by the same angle, the gyroscope constrains the focal length before the camera-IMU rotation is known. An inertial back-end then estimates the rotation, lever arm, and time offset from identity. With the official calibration, One-VIO is as accurate as the best visual-inertial systems on most of the seven datasets and fails on fewer sequences than any of them. Without calibration, it tracks more than twice as many held-out sequences as the best of them and ranks among the most accurate even against systems given the official calibration. Code, lens prior, training renders, and benchmark will be released at https://rvp-group.github.io/one-vio/.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.12068"&gt;arXiv:2612.12068&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.12068"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>Task Vector Reuse Along Pre-Training Trajectories: Predicting and Accelerating Post-Training Evaluation</title>
+      <link>https://huggingface.co/papers/2612.11879</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.11879</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Haoran Que</dc:creator>
+      <dc:creator>Kai-Xuan Ding</dc:creator>
+      <dc:creator>Cheng Li</dc:creator>
+      <dc:creator>Xiaoqiang Xia</dc:creator>
+      <dc:creator>Yantao Du</dc:creator>
+      <dc:creator>Ge Zhang</dc:creator>
+      <dc:creator>Ke Shen</dc:creator>
+      <dc:creator>Shen Yan</dc:creator>
+      <dc:creator>Wei Ye</dc:creator>
+      <dc:creator>Shikun Zhang</dc:creator>
+      <dc:creator>Y. Chai</dc:creator>
+      <description>&lt;p&gt;Evaluating the post-training potential of checkpoints along a pre-training trajectory can require a separate supervised fine-tuning (SFT) run for every checkpoint, followed by downstream evaluation. We call this procedure SFT-then-Eval, and it can be costly when many checkpoints are considered. We study task vector reuse as a lower cost alternative, transferring the task vector from an anchor checkpoint to other checkpoints along the same pre-training trajectory. Across four trajectories of different pre-training settings, we find that task vector transfer can equip pre-training checkpoints with post-training capabilities. However, the score gap from SFT-then-Eval tends to grow as the target moves farther from the anchor, while checkpoint ranking consistency generally improves with later anchors. Our analysis of model weight patterns finds that the task vector is nearly orthogonal to the pre-training weight change, its norm varies little across checkpoints, and task vectors from later checkpoints cluster more closely in parameter space. Under the assumption that parameter space proximity reflects benchmark performance similarity, these patterns are consistent with the observed results. We further explore two strategies with distinct objectives. PCA-guided task vector correction improves prediction accuracy when reusing task vectors and yields results closest to SFT-then-Eval among five correction baselines. Continued SFT from a target checkpoint initialized with a transferred task vector reduces training compute, approaching SFT-then-Eval results with only 22\% of the full SFT compute on average. It also improves checkpoint ranking consistency from 0.39 to 0.43 compared with direct task vector transfer.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.11879"&gt;arXiv:2612.11879&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.11879"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>A Survey of Expectation-Maximization Methods for Policy Optimization in Deep Reinforcement Learning</title>
+      <link>https://huggingface.co/papers/2612.11873</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.11873</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Adrian Mircea Nenu</dc:creator>
+      <dc:creator>Satya Prakash Dash</dc:creator>
+      <dc:creator>Victor M. Yeom-Song</dc:creator>
+      <dc:creator>Yingxiao Huo</dc:creator>
+      <dc:creator>Beining Zhang</dc:creator>
+      <dc:creator>Yihe Zhou</dc:creator>
+      <dc:creator>Hossein Abdi</dc:creator>
+      <dc:creator>Brendan Bennett</dc:creator>
+      <dc:creator>Samuel Kaski</dc:creator>
+      <dc:creator>Mingfei Sun</dc:creator>
+      <description>&lt;p&gt;Policy optimization is a central problem in reinforcement learning (RL) for which many approaches have been developed to address convergence, stability, and sample efficiency. Expectation-Maximization (EM) brings a probabilistic perspective on policy optimization, viewing it as maximum-likelihood estimation in a latent-variable model, spanning continuous control and robotics, offline RL, preference-based alignment of large language models, self-training with verifiable rewards, learning in world models, diffusion and flow-matching models. In this view, optimality is introduced as observed evidence, and policy optimization is accomplished by inferring which actions are most likely conditioned on achieving future returns. We survey and unify EM-based methods for policy optimization in deep RL through a framework that we term materialize-then-project. In the canonical E-step, a non-parametric target policy is materialized by reweighting an anchor policy by exponentiated advantages, and in the M-step, a parametric policy is projected onto that target through weighted maximum-likelihood estimation. We organize the surveyed literature according to modifications that methods make to the canonical EM loop&amp;#x27;s E-step or M-step. In addition, we consolidate the practical implementation techniques, including temperature adaptation, advantage estimation and filtering, and trust-region constraints. Finally, we empirically examine a subset of these techniques and provide diagnostics, code-level optimizations, and reproducible implementations.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.11873"&gt;arXiv:2612.11873&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.11873"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>Fantastic Tokens and Where to Edit Them: Fast, Faithful Editing with Sparse Edit Maps</title>
+      <link>https://huggingface.co/papers/2612.11698</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.11698</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Chih-Hao Lin</dc:creator>
+      <dc:creator>Jin Huang</dc:creator>
+      <dc:creator>Haoxiang Li</dc:creator>
+      <dc:creator>Shenlong Wang</dc:creator>
+      <description>&lt;p&gt;Image and video editors regenerate every token, even for a local edit, so unedited content drifts and every edit pays the cost of a whole new image. We find that a local edit lives in a few latent tokens: pasting only these tokens into the input latent preserves the edit and leaves everything else intact. Inspired by this, we present Revelio, which edits only the tokens that should change. A map predictor, repurposed from the editing diffusion transformer, predicts a sparse edit map in a single forward step, and a sparse editor, fine-tuned from the same model, denoises only the marked tokens and copies the rest from the input. Unedited tokens are thus kept exactly, and compute follows the edit. Experiments on few-step and many-step image editors and a video editor show high-quality edits with 2.8 to 3.9times less diffusion transformer compute, more than prior region-skipping methods and superior content preservation. The method further enables map-guided editing and drift-free multi-turn editing.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.11698"&gt;arXiv:2612.11698&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.11698"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>VLX-Decide: A System One Model for Multimodal Agents across Digital and Physical Environments</title>
+      <link>https://huggingface.co/papers/2612.11416</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.11416</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Tiancheng Zhao</dc:creator>
+      <dc:creator>Peng Liu</dc:creator>
+      <dc:creator>Yibo Ma</dc:creator>
+      <dc:creator>Chunxin Fang</dc:creator>
+      <dc:creator>Kyusong Lee</dc:creator>
+      <description>&lt;p&gt;Multimodal agents operating in digital and physical environments must repeatedly choose among alternatives grounded in the current observation, from interface elements on a screen to feasible robot trajectories. We introduce VLX-Decide, a System 1 decision model that maps an instruction and multimodal context to a probability distribution over supplied candidates in a single forward pass. VLX-Decide introduces a Mixture of Readouts (MoR) that combines answer-code prediction with a learned gate for matching the query to each candidate&amp;#x27;s representation. We train 2B and 27B models using recursive self-improvement (RSI), with recurring evaluation errors guiding successive training runs. In a controlled three-seed text study, MoR improves in-domain accuracy by 1.0 percentage point overall and by 4.1 points on questions with ten or more candidates. Over successive RSI rounds, the 2B model improves from 35.3 to 64.5 on the public Decision Index text track. We also introduce the Multimodal Agent Decision Index (MADI), a held-out benchmark of 4,400 image and video decisions spanning six grounded capabilities. VLX-Decide-27B leads all 29 baselines across all six capabilities, achieving a MADI score of 85.9. VLX-Decide-2B scores 80.4, exceeding the strongest baseline, a 27B model, by 9.2 points.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.11416"&gt;arXiv:2612.11416&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.11416"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>Not All Teachers Are Reachable: A Statistical Manifold View of On-Policy Distillation</title>
+      <link>https://huggingface.co/papers/2612.11322</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.11322</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Mohan Jing</dc:creator>
+      <dc:creator>Yue Yang</dc:creator>
+      <dc:creator>Kaili Zhang</dc:creator>
+      <dc:creator>Bo Tang</dc:creator>
+      <dc:creator>Tao Liu</dc:creator>
+      <dc:creator>Weiqing Li</dc:creator>
+      <description>&lt;p&gt;On-policy distillation (OPD) offers a compute-efficient method for transferring capabilities from reinforcement learning (RL) teachers. However, it remains unclear whether a student can represent its teacher&amp;#x27;s output distributions. From a statistical manifold perspective, a teacher is unreachable when its output distributions lie off the student&amp;#x27;s manifold, which is the set of distributions the student architecture can represent. The same-architecture RL teacher is reachable by construction, and larger same-family teachers are harder to fit. Distilled from its own RL model, Qwen3-1.7B reaches a final top-16 overlap ratio of 0.9816 and a KL divergence of 0.0016. With Qwen3-4B-RL and Qwen3-8B-RL as teachers, its overlap ratio plateaus near 0.75, with final KL of 0.2907 and 0.1665, respectively. Normalized geometric mixtures of pre-RL and RL output distributions remain close to the student&amp;#x27;s manifold. Across five mixture weights from 0.8 to 1.2, Qwen3-1.7B/4B/8B fit their respective geometric mixture targets with final overlap ratios above 0.94 and KL below 0.01. In multi-teacher OPD, domain-routed distillation yields a closer fit to each domain&amp;#x27;s RL teacher than unrouted distillation from mixtures of the teachers&amp;#x27; output distributions, achieving a mean final overlap ratio of 0.9759 and a mean KL of 0.0036 across math and code. The code is available on https://github.com/Jmh0527/Not-All-Teachers-Are-Reachable.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.11322"&gt;arXiv:2612.11322&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.11322"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>AutoResearch Arena: An Evidence-Linked Benchmark for Auto-research Agents</title>
+      <link>https://huggingface.co/papers/2612.10395</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.10395</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Jianbiao He</dc:creator>
+      <dc:creator>Dawei Wang</dc:creator>
+      <dc:creator>Ruofeng Yang</dc:creator>
+      <dc:creator>Haoyuan Hu</dc:creator>
+      <dc:creator>Mengru Wang</dc:creator>
+      <dc:creator>Haifeng Bai</dc:creator>
+      <dc:creator>Lei Yang</dc:creator>
+      <dc:creator>Linyi Yang</dc:creator>
+      <description>&lt;p&gt;AutoResearch Arena benchmarks end-to-end computational research using shared task specifications and adapters that preserve each agent framework&amp;#x27;s native workflow. Unlike evaluations that rely heavily on fixed baselines, our suite includes four from-scratch tasks and one with PPO starter code, preserving each framework&amp;#x27;s native workflow. The benchmark reports final-artifact scores, trajectories from logged measurements, and six-dimensional process assessments grounded in plans, experiment traces, reports, and execution logs. Across seven frameworks and four model configurations, 125 of 140 evaluation conditions yielded valid task scores. Where scores were comparable, the leading framework varied by task and model. An audit of one run uncovered an unsupported sensitivity claim and a change to the final estimator with no recorded retest. Separate measurement audits found that trajectory metrics were sensitive to logging choices and that agreement between two judges varied by process dimension. Code and benchmark results are available in the GitHub repository and on the live leaderboard.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.10395"&gt;arXiv:2612.10395&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.10395"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>Off-Policy Hindsight Distillation</title>
+      <link>https://huggingface.co/papers/2612.08251</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.08251</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Sarthak Harne</dc:creator>
+      <dc:creator>Yash Pandya</dc:creator>
+      <dc:creator>Akshay Nambi</dc:creator>
+      <description>&lt;p&gt;Reinforcement learning with outcome rewards, as in GRPO, assigns the same scalar reward to every token in a trajectory, which gives a sparse and increasingly weak learning signal on long, multi-turn agentic tasks. On-policy distillation (OPD) supplies a dense, per-token signal from a teacher&amp;#x27;s log-probabilities. However, it requires a teacher trained in a separate run and a second set of student rollouts, roughly doubling training cost. We propose Off-Policy Hindsight Distillation (OPHD), which obtains a dense signal within a single GRPO run. A teacher trains with GRPO as usual, while the student generates no rollouts of its own and instead replays the teacher&amp;#x27;s batches in order, with importance weighting to correct for the off-policy data. At fixed intervals, the teacher checkpoint is frozen as a look-ahead teacher that has already trained on the batches the student replays. This teacher scores every token with a bounded, normalized advantage that can train the student on its own or shape the verifiable task reward without reversing its sign. We extend the method to multiple domains (MOPHD), with one online teacher per domain. On Qwen3-8B across instruction following, search QA, and τ^2-bench, MOPHD improves mean accuracy by +3.2 points (9% relative) over GRPO and +2.0 points (5% relative) over multi-teacher OPD, at 1.15x GRPO&amp;#x27;s training time versus 1.99x for MOPD. With a single teacher, verifier-shaped OPHD improves τ^2-bench multi-turn tool use by +8.5 points (28% relative) over GRPO in mixed-domain training at 1.19x its cost, and by +5.5 points (16% relative) in single-domain training at 1.24x its cost. OPHD is a drop-in replacement for GRPO that requires no pre-trained teacher to get dense rewards.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.08251"&gt;arXiv:2612.08251&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.08251"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>A Simple World Action Model</title>
+      <link>https://huggingface.co/papers/2612.07966</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.07966</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Haodong Li</dc:creator>
+      <dc:creator>Shaoteng Liu</dc:creator>
+      <dc:creator>Wei Huang</dc:creator>
+      <dc:creator>Tianyu Wang</dc:creator>
+      <dc:creator>Chongjian Ge</dc:creator>
+      <dc:creator>Shuai Yang</dc:creator>
+      <dc:creator>Chenzhi Liu</dc:creator>
+      <dc:creator>Zanyi Wang</dc:creator>
+      <dc:creator>Xi Chen</dc:creator>
+      <dc:creator>Xiaojuan Qi</dc:creator>
+      <dc:creator>Yukang Chen</dc:creator>
+      <dc:creator>Zhe Lin</dc:creator>
+      <dc:creator>Manmohan Chandraker</dc:creator>
+      <description>&lt;p&gt;World action models (WAMs) use visual world modeling to guide action prediction from current observations. In the setting of next-action-chunk prediction on tasks seen during training, existing WAMs often use downstream visual fine-tuning, future imagination, and iterative action denoising to turn pretrained vision models into robot policies. But are these mechanisms necessary? We show that good pretrained visual features suffice. We introduce FAR (feature-to-action regression), a simple and fast WAM recipe that regresses actions directly from frozen visual features using only an L_1 loss. It generates action chunks in one forward pass without future imagination and keeps the vision backbones fixed during training. We implement FAR with seven pretrained visual encoders and evaluate it on LIBERO, RoboTwin 2.0, and real-world conveyor grasping tasks. Our best configurations achieve 98.50% success on LIBERO and 93.00% on RoboTwin 2.0, comparable to leading WAMs. On real-world conveyor grasping tasks, FAR achieves 60% success at 6.0 cm/s, compared with 0% for FastWAM and π_{0.5}. Thanks to FAR&amp;#x27;s algorithmic simplicity and hardware acceleration, our fastest configurations achieve median H100 latencies of 5.70 ms on LIBERO and 5.72 ms on RoboTwin 2.0 (I/O excluded). To our knowledge, in this setting, FAR is one of the simplest and fastest (when hardware accelerated) WAM recipes to date, with highly competitive performance. Project page: https://haodong2000.github.io/FAR/&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.07966"&gt;arXiv:2612.07966&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.07966"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>GroundTeX: From Tagged PDF Compilation to Faithful Training Data for Document Parsing</title>
+      <link>https://huggingface.co/papers/2612.07483</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.07483</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Pius Horn</dc:creator>
+      <dc:creator>Janis Keuper</dc:creator>
+      <description>&lt;p&gt;Many document parsing models are trained on vast amounts of arXiv papers, yet they still tend to drop content, scramble the reading order, and garble formulas and tables when parsing scientific documents. We show that many of these errors are already present in the annotations that prior pipelines derive from the LaTeX sources, and that models fine-tuned on these annotations reproduce them. We therefore propose a more reliable way to obtain such training data, based on LaTeX&amp;#x27;s recently introduced native PDF tagging. Originally developed for accessibility and document reuse, PDF tagging records which content on each page belongs to which paragraph, formula, or table in a structure tree. We introduce GroundTeX, a fully automated pipeline that compiles LaTeX sources into tagged PDFs and extracts page-level annotations from them: content blocks with bounding boxes in reading order, with formulas in LaTeX and tables in HTML. Applying it to CC-licensed arXiv papers, we provide over 1.2 million annotated pages of training data. On GroundTeX-Bench, a new benchmark of annotation faithfulness, GroundTeX produces about 7 to 26 times fewer errors than four prior pipelines, including DocGenome and NVIDIA&amp;#x27;s NVpdftex. At every tested scale, a vision-language model performs better on the scientific test pages of olmOCR-Bench and OmniDocBench when fine-tuned on GroundTeX than on equally sized datasets from prior pipelines. Tuning on just 50,000 GroundTeX pages already yields better results than training on 250,000 pages from any other pipeline. The code, dataset, and benchmark are available at https://github.com/phorn1/groundtex.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.07483"&gt;arXiv:2612.07483&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.07483"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>Learning at and Beyond the Competence Boundary for On-Policy Post-Training</title>
+      <link>https://huggingface.co/papers/2612.06757</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.06757</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Yilei Zhao</dc:creator>
+      <dc:creator>Wentao Zhang</dc:creator>
+      <dc:creator>Xuan Wang</dc:creator>
+      <dc:creator>Lei Xiao</dc:creator>
+      <dc:creator>Wei Yang Bryan Lim</dc:creator>
+      <description>&lt;p&gt;On-policy post-training adapts learning to a model&amp;#x27;s current behavior, while adaptive curriculum learning adjusts task selection to its evolving competence. Yet adapting responses and selecting from existing tasks still leaves a critical gap: persistent failures reveal capability deficits but do not by themselves create the new practice needed to overcome them. To address this gap, we propose CASE, a Competence-Aware Selection with Error-targeted generation framework for adaptive on-policy post-training. CASE adapts both the response and task distributions: at each round, it retains tasks near the student&amp;#x27;s current competence boundary and uses a teacher agent to diagnose recurring failures and generate verified intermediate problems targeting the underlying weaknesses. The student then learns from freshly sampled responses on the selected and generated tasks using group relative policy optimization with executable rewards. We evaluate CASE with Qwen-3.5-9B across code, math, and finance, including analyses of task selection, error-targeted generation, and teacher choice. The results show complementary gains from selection and generation, with an average pass@1 improvement of 7.69 percentage points over the base model on out-of-domain benchmarks.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.06757"&gt;arXiv:2612.06757&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.06757"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>MoI-Bench: A Benchmark for Image Generation and Editing on Mobile Devices</title>
+      <link>https://huggingface.co/papers/2610.37599</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2610.37599</guid>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Kailai Feng</dc:creator>
+      <dc:creator>Haoxiang Rao</dc:creator>
+      <dc:creator>Yuxiang Wei</dc:creator>
+      <dc:creator>Bo Chen</dc:creator>
+      <dc:creator>Junsong Li</dc:creator>
+      <dc:creator>Yang Pan</dc:creator>
+      <dc:creator>Chengkun Cai</dc:creator>
+      <dc:creator>Jagmohan Chauhan</dc:creator>
+      <description>&lt;p&gt;Developing on-device image models requires considering practical user needs, task types and device resource constraints. However, existing benchmarks provide limited guidance on identifying capability gaps between on-device models and server-side models. We introduce MoI-Bench, a benchmark grounded in mobile user needs, comprising 64 subtasks and 1150 samples. It defines 16 operations, such as removal and replacement, and eight visual target categories covering content such as portraits and text. These form two orthogonal axes whose applicable combinations define specific tasks, such as removing facial makeup. To better guide model improvement, we further propose MoI-Eval, which introduces task-specific criteria covering instruction following, visual quality and detail preservation. We further construct sample-level evaluation questions and aggregate their scores into overall quality and capability profiles along the operation, target and criteria axes. We evaluate representative on-device and server-side models and measure mobile deployment costs. Results show that this decoupled Operation x Target design provides finer-grained guidance for improving compact models. For example, it highlights the need to prioritize specific capability gaps (e.g., text-replacement) over broad application-level goals (e.g., improving text editing). Unlike conventional benchmarks that rank models using a single score, we introduce a two-dimensional Quality-Deployability capability map to assess models for practical mobile use. The map shows that current on-device models can achieve efficient generation or editing but expanding their task coverage deserves greater attention than further improving deployment efficiency. Further progress requires improving editing quality, particularly identity preservation and text rendering, while broadening task coverage.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2610.37599"&gt;arXiv:2610.37599&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2610.37599"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
     </channel>
 </rss>
