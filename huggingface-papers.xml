@@ -6,6 +6,222 @@
     <description>Papers featured on Hugging Face Daily Papers, without topic filtering.</description>
     <language>en</language>
     <item>
+      <title>Easy to Reconstruct, Hard to Generate: Measuring the Writability of Speech Generation Targets</title>
+      <link>https://huggingface.co/papers/2612.14317</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.14317</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Jie Jin</dc:creator>
+      <dc:creator>Ziyin Ma</dc:creator>
+      <dc:creator>Min Yin</dc:creator>
+      <dc:creator>Jinyu Chen</dc:creator>
+      <dc:creator>Haigang Song</dc:creator>
+      <dc:creator>Zhaoyi Zhang</dc:creator>
+      <dc:creator>Shude Yang</dc:creator>
+      <dc:creator>Yu Yao</dc:creator>
+      <description>&lt;p&gt;Speech generators are usually built on representations chosen for how faithfully they reconstruct audio: acoustic codec tokens or semantic speech tokens. We argue for a second criterion: how close a generator trained under a fixed budget gets to the representation&amp;#x27;s own reconstruction reference, which we call writability. We train the same 350M autoregressive talker, with the same data, architecture, steps and audio exposure, to write ten targets. With reconstruction references within 0.4 CER points, the writability gap on long Chinese and English replies is +0.4-0.8 points for the audio encoder space of a speech LLM (before or after its projector), +1.9 for semantic S3 tokens at a matching frame rate, and +2.9 for codec tokens, across two training seeds. Discreteness accounts for a large part of the codec&amp;#x27;s gap: regressing the continuous latent of the same codec, rendered by the same decoder, lowers it to +0.9-1.2, though independent recognisers still place it behind the encoder spaces. Continuity is not sufficient either: off-the-shelf Whisper features are as hard as semantic tokens (+2.2), whereas two encoders initialised from the same Whisper model and then trained inside audio LLMs, Qwen2-Audio and Kimi-Audio, are as easy to write as ours (+0.4 and +0.8). Fine-tuning Whisper on in-domain transcription roughly halves its gap whether it is read by its own decoder (+1.0) or by an LLM (+0.7); the difference between readers is within run-to-run variation. On short read sentences only the token targets stay clearly behind, and in a listening test the codec path is rated least natural. We then describe a full-duplex system that speaks in a speech LLM&amp;#x27;s own audio-input embedding: a 350M talker writes it (2.6% CER), a streaming decoder renders it with a prompted voice, the same frozen LLM reads its own output without re-encoding audio, and first audio arrives in 0.24 s on one H100.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.14317"&gt;arXiv:2612.14317&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.14317"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>FreeGround: Unifying 3D Free-Space and Object Grounding with Gaussian Mixture Models</title>
+      <link>https://huggingface.co/papers/2612.14271</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.14271</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Omar Alama</dc:creator>
+      <dc:creator>Rajesh Padgilwar</dc:creator>
+      <dc:creator>Anthony Tan</dc:creator>
+      <dc:creator>Omid Alizadeh</dc:creator>
+      <dc:creator>Sebastian Scherer</dc:creator>
+      <dc:creator>Luca Carlone</dc:creator>
+      <description>&lt;p&gt;Grounding natural language in 3D space is a key enabler for embodied intelligence, augmented reality, and other computer vision applications. Yet 3D grounding methods mostly focus on objects, and fail to ground free space and surfaces (e.g., &amp;quot;the space behind the sofa&amp;quot;), which are crucial for search, cleaning, and object placement tasks. The few methods for free-space grounding predict points in a single image, thus failing to reason beyond occlusions. We present FreeGround, a multi-modal large language model that unifies grounding of free space, surfaces, and objects in 3D from multi-view images, by predicting a 3D Gaussian mixture density over the scene. To train FreeGround, we build a scalable data generation pipeline over annotated 3D scans and create a dataset of 3.2M question-density pairs. In extensive experiments, we show that FreeGround provides a unified solution for 3D free-space grounding, object grounding, and 2D pointing. On 3D free-space grounding, FreeGround outperforms strong agentic methods by +22%. It also reaches 63.5 Acc@0.25 on ScanRefer without object proposals, a new state of the art among RGB-only methods.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.14271"&gt;arXiv:2612.14271&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.14271"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>OpticsLab: Can LLM Agents Run Laboratory Experiments?</title>
+      <link>https://huggingface.co/papers/2612.13082</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.13082</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Hongjin Qian</dc:creator>
+      <dc:creator>Jingsong Gao</dc:creator>
+      <dc:creator>Lei Xiong</dc:creator>
+      <dc:creator>Yuyang Hu</dc:creator>
+      <dc:creator>Guanting Dong</dc:creator>
+      <dc:creator>Yutao Zhu</dc:creator>
+      <dc:creator>Zhicheng Dou</dc:creator>
+      <dc:creator>Zheng Liu</dc:creator>
+      <description>&lt;p&gt;Rapid advances in reasoning and agentic capabilities are pushing large language models (LLMs) across the frontiers of science, even prompting claims of AI-assisted solutions to Millennium Prize Problems such as Navier-Stokes and the Riemann Hypothesis. Yet in experimental science a sound argument is not enough: answers must be won at the bench from noisy, imperfect instruments under a finite budget, and reported with an error bar that covers the truth. Moving evaluation from reasoning to hands-on experimentation, we introduce OpticsLab, an interactive benchmark testing whether LLM agents can run laboratory experiments. OpticsLab simulates tabletop optics through a fast four-layer forward-physics engine that covers geometric routing, wave propagation, light--matter interaction, and detection, while injecting six classes of real-world imperfections: fabrication tolerances, mount offsets, actuator backlash, thermal drift, detector noise, and irreversible optical damage. Spanning 20 laboratory topics grounded in published experiments, monographs, and metrology standards, the benchmark procedurally instantiates tasks under hidden physical states that serve directly as verifiable ground truth, enabling deterministic grading without an LLM judge. Expert protocols reviewed by optics specialists solve 92-100% of each topic&amp;#x27;s instances. We further validate the simulator against real laboratory data: calibrated on one measurement, it accurately predicts a second, held-out measurement. Evaluating 18 closed- and open-weight LLMs shows that running laboratory experiments remains far from solved: even the best-performing model we evaluated, Claude Opus-5.5, passes only around half of the tasks under strict calibration and scores zero when assembling complex setups from scratch on our hardest topic, while smaller open-weight models barely succeed at all.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.13082"&gt;arXiv:2612.13082&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.13082"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>ReCAST: Long-Horizon Multi-Turn Image Editing via Sequential Resampling</title>
+      <link>https://huggingface.co/papers/2612.14085</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.14085</guid>
+      <pubDate>Tue, 08 Dec 2026 23:22:02 +0000</pubDate>
+      <dc:creator>Dahye Kim</dc:creator>
+      <dc:creator>Ding Liu</dc:creator>
+      <dc:creator>Yilin Wang</dc:creator>
+      <dc:creator>Xiaohang Zhan</dc:creator>
+      <dc:creator>Eli Shechtman</dc:creator>
+      <dc:creator>Zhe Lin</dc:creator>
+      <dc:creator>Sohrab Amirghodsi</dc:creator>
+      <dc:creator>Deepti Ghadiyaram</dc:creator>
+      <dc:creator>Connelly Barnes</dc:creator>
+      <description>&lt;p&gt;Multi-turn image editing requires each new edit to follow its instruction while preserving earlier modifications and unrelated image content. However, unintended changes can accumulate as models repeatedly edit their own outputs, leading to progressive visual drift over long editing sequences. We introduce ReCAST, which combines high-fidelity multi-turn editing trajectories with sequential resampling to address this challenge. We construct a dataset of up to 10-turn editing trajectories from real-world images, combining pixel-preserving local edits with quality-verified global transformations across general-purpose and goal-oriented tasks to provide reliable reference supervision. We then propose a supervised training strategy that sequentially resamples reference latents, conditioned on the original image, previously resampled state, and the corresponding editing instruction, exposing the model to accumulated generation imperfections while keeping training states anchored to verified references. On EdiVal-Bench, ReCAST achieves an Overall score of 76.8%, outperforming leading closed-source models, including Nano Banana 2 (75.6%). Over 20 editing turns, ReCAST improves instruction following from 46.8% to 79.4% while reducing background LPIPS by 47.3% compared with pretrained FLUX.3 Klein Base.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.14085"&gt;arXiv:2612.14085&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.14085"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>RobotDLSS: Sim-to-Real Rendering from Reference Images</title>
+      <link>https://huggingface.co/papers/2612.14021</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.14021</guid>
+      <pubDate>Tue, 08 Dec 2026 21:56:12 +0000</pubDate>
+      <dc:creator>Xinyu Zhang</dc:creator>
+      <dc:creator>Tobias Jülg</dc:creator>
+      <dc:creator>Naman Shah</dc:creator>
+      <dc:creator>Max Argus</dc:creator>
+      <dc:creator>Jason Lee</dc:creator>
+      <dc:creator>Winson Han</dc:creator>
+      <dc:creator>Sumeet Batra</dc:creator>
+      <dc:creator>Rohun Tripathi</dc:creator>
+      <dc:creator>Jiafei Duan</dc:creator>
+      <dc:creator>Dieter Fox</dc:creator>
+      <description>&lt;p&gt;Simulation is fundamental to scaling robot learning, yet images rendered in simulation differ significantly from real images. This visual sim-to-real gap limits the use of simulated data. No standardized sim-to-real rendering technique yet exists for robotics. Existing methods generalize poorly beyond specific scenarios, have weak geometric consistency, and lack flexibility across robotics applications. We present RobotDLSS, a one-step diffusion renderer inspired by DLSS for video games. Given simulated images and a few reference real images of target scenes and objects, RobotDLSS synthesizes photorealistic, pixel-aligned video frames grounded in the references. RobotDLSS outperforms existing image-editing, video-generation, and neural-rendering methods on image quality for static and moving cameras over diverse robots, while running at 14.5 FPS on a single H100. We demonstrate two robotics applications: (i) RobotDLSS generates realistic training data. We train diffusion policy, π_{0.5} and MolmoBot entirely on simulated data. They generalize to real-robot manipulation tasks and improve significantly over ray-tracing with texture-swap augmentation. (ii) RobotDLSS enables accurate evaluation of real robot policies in simulation, outperforming hand-tuned visual matching in SIMPLER. Code and models: https://allenai.github.io/RobotDLSS&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.14021"&gt;arXiv:2612.14021&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.14021"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>PsyPhys-Bench: Can Vision-Language Models Perceive Psychological and Physiological States from Faces?</title>
+      <link>https://huggingface.co/papers/2612.13820</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.13820</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Yifei Li</dc:creator>
+      <dc:creator>Juncheng Yan</dc:creator>
+      <dc:creator>Naichuan Zheng</dc:creator>
+      <dc:creator>Jack Tang</dc:creator>
+      <dc:creator>Peiyu Wang</dc:creator>
+      <dc:creator>Mingyu Zhang</dc:creator>
+      <dc:creator>Yiru Zhang</dc:creator>
+      <dc:creator>Wenrui Liang</dc:creator>
+      <dc:creator>Sicheng Dai</dc:creator>
+      <dc:creator>Yuntao Wang</dc:creator>
+      <dc:creator>Yuanchun Shi</dc:creator>
+      <description>&lt;p&gt;Vision-language models (VLMs) are increasingly used to infer human states from video. These states show through different cues, from facial expressions of emotion to changes in pulse and breathing after physical exertion. Yet existing human-centric benchmarks focus on facial cues, leaving VLMs&amp;#x27; ability to perceive the full range of human states untested. We introduce PsyPhys-Bench, a systematic evaluation of both kinds of cues: 10,110 test items from 21 public datasets that cover six facial and physiological signals, with physiological labels from contact sensors, and three states that depend on these signals. Across 31 VLMs, emotion and eye state are recognized well above chance and gaze partly, but physiological estimates do not follow the contact sensors (r leq 0.17), regardless of model size or thinking mode. States follow the same split: driver attention, which depends on gaze, is judged above chance in nearly every run, while recent exercise, which depends on heart rate, is recognized in almost none. Given the measured heart rate as text, three large VLMs do recognize recent exercise, so the failure lies in perception. The pulse and breathing are present in the input frames but are lost in the visual encoder, whose early layers suppress the small color change of the pulse, and no component before the language model compares neighboring frames. PsyPhys-VLM adds skin-color averaging and frame comparison alongside the encoder of a 2B VLM. On held-out datasets, it outperforms every evaluated VLM on heart rate (4.9 bpm mean error) and respiration, and it recognizes recent exercise from its own readings at 60.9% balanced accuracy, compared with at most 52.7% for the VLMs.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.13820"&gt;arXiv:2612.13820&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.13820"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>TWMI-Bench: Benchmarking Active Visual Agents across Multiple Images</title>
+      <link>https://huggingface.co/papers/2612.13699</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.13699</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Xiaoyu Liu</dc:creator>
+      <dc:creator>Yongdong Luo</dc:creator>
+      <dc:creator>Yuhao Chen</dc:creator>
+      <dc:creator>YiFan Zhang</dc:creator>
+      <dc:creator>Minghua Wu</dc:creator>
+      <dc:creator>Xiawu Zheng</dc:creator>
+      <dc:creator>Yibo Hu</dc:creator>
+      <dc:creator>Meiguang Jin</dc:creator>
+      <dc:creator>Chaoyou Fu</dc:creator>
+      <description>&lt;p&gt;Multimodal large language models are evolving from passive visual perceivers into active visual agents that transform images with tools or code, a paradigm known as Think-with-Images (TWI). However, existing evaluations largely center on a single focal image, use small fixed tool inventories, and provide rigid process supervision, leaving coordinated visual operations across images largely untested. We introduce TWMI-Bench, a benchmark for Think-with-Multiple-Images (TWMI). It contains 1,349 human-verified tasks across eight capability categories, stratified by three difficulty levels and strong versus weak inter-image dependencies. We evaluate ten representative MLLMs under four protocols: Direct, Tool, Tool Search, and Code. The tool-based protocols expose 61 single- and multi-image visual tools. Beyond final-answer accuracy, our flexible process-level evaluation measures trajectory intent, step correctness, and tool-use efficiency while accommodating equivalent operations and valid execution orders. Results reveal a substantial capability gap: the strongest model reaches only 62.86% accuracy, while specialized TWI models remain below 29%. Tool access is not uniformly beneficial, improving GPT-5.4 Thinking by 11.16 percentage points but reducing Thyme by 4.92 points. Moreover, most models severely underuse multi-image tools relative to expert trajectories, and higher-quality trajectories consistently align with better final-answer accuracy. Together, these findings show that effective TWMI depends not on tool access alone, but on an agent&amp;#x27;s ability to select and coordinate appropriate visual operations across images. Code is available at https://github.com/lxysl/TWMI-Bench.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.13699"&gt;arXiv:2612.13699&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.13699"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>Program2Video: Visual Programs as a Unified Vocabulary for Controllable Video Generation</title>
+      <link>https://huggingface.co/papers/2612.13678</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.13678</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Niladri Shekhar Dutt</dc:creator>
+      <dc:creator>Hyeonho Jeong</dc:creator>
+      <dc:creator>Niloy J. Mitra</dc:creator>
+      <dc:creator>Jakub Fiser</dc:creator>
+      <description>&lt;p&gt;Precise spatiotemporal control is essential for creative video generation, yet text and image prompts leave layout, motion, and timing largely underspecified. Denser controls such as point tracks or 3D proxies over time are hard to author and edit predictably when several objects move together. We argue that a control representation should (i) encode multiple factors (such as identity, location, motion, timing, stacking order, and camera movement) in a unified control space that can be used to supervise a video generator, and (ii) be easy for users and LLM agents to author and revise predictably. We introduce Program2Video, which controls video with compact visual programs written in our domain-specific language (DSL), from which a compiler computes the motion. The compiled program is rasterized into a control video that can be previewed and edited before a video model is invoked. Heterogeneous controls compile into one shared vocabulary and can be combined, and users edit the programs directly, either as text or through an interactive control UI. For training, we extract keyframes from augmented professional motion-graphics templates, whose deterministic execution gives the exact geometry and timing of every entity, and fine-tune a pretrained video diffusion transformer with low-rank adapters. Trained solely on motion graphics, the model follows these programs more closely than existing controls, including on realistic videos and editing. On realistic and motion-graphics benchmarks with exact spatiotemporal references, Program2Video achieves better geometric and temporal accuracy than multiple baselines and commonly used input representations, which a user study and a VLM judge additionally confirm. On Physics-IQ Verified, it lifts the base model Wan 2.2 by +12 pts. Code and benchmarks will be released upon acceptance. Project webpage at https://program2video.github.io/&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.13678"&gt;arXiv:2612.13678&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.13678"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>Effective Lead Time and Decomposition Leakage in Data-Driven Forecasts of Solar Activity Indices</title>
+      <link>https://huggingface.co/papers/2612.13495</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.13495</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Tardelli Ronan Coelho Stekel</dc:creator>
+      <description>&lt;p&gt;Data-driven forecasts of solar activity indices are often scored on centred-smoothed targets, and many use a signal decomposition. Using a rolling origin over 13 solar cycles and a protocol written before the final runs, we show how both choices change the reported error. First, a nominal horizon h on the 13-month smoothed sunspot number is an effective lead time of h-6 months, and of h-40 days on the centred 81-day F10.7 mean, so errors quoted up to six months ahead belong to zero or negative lead. Second, a variational mode decomposition (VMD) that sees the test period produces an apparent gain. With ridge regression on four modes, the one-month error of the monthly sunspot number falls to 0.50 of its value without decomposition in the pre-specified design and to 0.12 in a variant chosen after the results were seen. Phase-randomised surrogates show the same gain. A causal VMD gives no gain to linear models. A wavelet transform and an ensemble empirical mode decomposition (CEEMDAN) confirm this, while the size of the apparent gain depends on the method. Third, at equal information dates no data-driven model beats a re-implemented McNish-Lincoln forecast that uses the observed months of the target window. A single evaluation on 2023-2026 data repeats the first two results. We propose a minimum reporting protocol.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.13495"&gt;arXiv:2612.13495&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.13495"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>Exploring Visual Representations for World-Action Models</title>
+      <link>https://huggingface.co/papers/2612.12528</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.12528</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Jiacheng Dong</dc:creator>
+      <dc:creator>Lin-Zhuo Chen</dc:creator>
+      <dc:creator>Fangyi Xu</dc:creator>
+      <dc:creator>Jiayi Zhang</dc:creator>
+      <dc:creator>Kecheng Zheng</dc:creator>
+      <dc:creator>Yinghao Xu</dc:creator>
+      <description>&lt;p&gt;In this paper, we study which visual representation a world-action model should use as its state, the space in which it predicts how a scene evolves and which actions to take. Specifically, we conduct a controlled study (VR4WAM) that varies only this space and trains more than 100 world-action models of the same architecture from scratch. We first compare single spaces, two reconstruction latents from video and image generators and four representation latents from pretrained encoders, and evaluate each in and out of domain: representation latents provide a better state, predominantly out of domain. We then study how to couple a representation latent with a second space, through aligning or input couplings: the second space helps when it serves as a training target rather than as an input, and as a target it lets the model attain the strengths of both spaces. These findings yield a simple yet effective recipe, a representation latent aligned to a second space by Feature Forcing. Pretrained on about 24,000 hours of robot data, the recipe outperforms models pretrained on either space alone and achieves state-of-the-art results on RoboTwin, RoboCasa, and, among memory-free policies, RoboDojo.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.12528"&gt;arXiv:2612.12528&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.12528"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>MedSWE-Bench: A Benchmark for Biomedical Software Engineering Agents</title>
+      <link>https://huggingface.co/papers/2612.01540</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.01540</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Zhaoyang Zhu</dc:creator>
+      <dc:creator>Sicong Li</dc:creator>
+      <dc:creator>Zihan Liao</dc:creator>
+      <dc:creator>Luyao Ma</dc:creator>
+      <dc:creator>Zhihua Zhang</dc:creator>
+      <dc:creator>Lei Liu</dc:creator>
+      <dc:creator>Yue Shen</dc:creator>
+      <dc:creator>Jian Wang</dc:creator>
+      <dc:creator>Jinjie Gu</dc:creator>
+      <description>&lt;p&gt;Biomedical software can pass its tests and still produce a scientifically invalid result. Existing benchmarks offer limited coverage of this failure mode. Coding tasks drawn from public pull requests may expose solutions during pretraining, while biomedical agent benchmarks rarely test repository-level changes across languages against independent checks of scientific correctness. We introduce MedSWE-Bench, a benchmark of 81 feature-level tasks drawn from 33 open-source repositories across eight biomedical domains and eight programming languages. We construct the tasks with MedCarve, a multi-agent framework that derives tasks from repository source code, omits governing formulas from prompts, and tests whether hidden checks catch plausible scientific errors. Agents work in offline containers with repository history removed. Of the six reasoning models evaluated, GPT-6.2 Sol and Claude Fable 5 achieved the highest solve rates at 49.4% and 45.7%, respectively. All six models failed on 27 of the 81 tasks (33.3%). The two proprietary models averaged 3.1 times the solve rate of the four open-source models, which used 27 times as many prompt tokens per verified solution. Agents attempted to recover reference code in 75.1% of runs. An audit of 359 genuine failures found that 86.1% arose when agents misidentified a scientific requirement or implemented it incorrectly. More than 80% of patches in each of these two categories passed the agents&amp;#x27; own tests, showing how a local test can reproduce the same scientific mistake as the code it checks.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.01540"&gt;arXiv:2612.01540&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.01540"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>Kairos3.2: Steerability-Centric Scaling of World-Action Pretraining for Reliable Embodied Agents</title>
+      <link>https://huggingface.co/papers/2612.00978</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.00978</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Shan You</dc:creator>
+      <dc:creator>Fei Wang</dc:creator>
+      <dc:creator>Wenhao Li</dc:creator>
+      <dc:creator>Ruixuan Zhang</dc:creator>
+      <dc:creator>Feng Lv</dc:creator>
+      <dc:creator>Qiming Zhang</dc:creator>
+      <dc:creator>Pu Li</dc:creator>
+      <dc:creator>Zheng Zhang</dc:creator>
+      <dc:creator>Zeyu Liu</dc:creator>
+      <dc:creator>Yuwei Zhang</dc:creator>
+      <dc:creator>Kangkang Zhu</dc:creator>
+      <dc:creator>Zhi Tao</dc:creator>
+      <dc:creator>Cong Wan</dc:creator>
+      <dc:creator>Zhisheng Zheng</dc:creator>
+      <dc:creator>Qiao Tang</dc:creator>
+      <dc:creator>Ziyi Zhang</dc:creator>
+      <dc:creator>Qiang Wu</dc:creator>
+      <dc:creator>Xiaoming Wu</dc:creator>
+      <dc:creator>Xuzeng Fan</dc:creator>
+      <dc:creator>Shaopeng Yin</dc:creator>
+      <dc:creator>Bixuan Jin</dc:creator>
+      <dc:creator>Xiu Su</dc:creator>
+      <dc:creator>Tao Huang</dc:creator>
+      <dc:creator>Chen Change Loy</dc:creator>
+      <dc:creator>Dacheng Tao</dc:creator>
+      <dc:creator>Xiaogang Wang</dc:creator>
+      <description>&lt;p&gt;General-purpose agents excel at reasoning, planning, and tool use, yet reliable physical task completion remains challenging. World-action models (WAMs) can bridge this gap, but physical capability alone does not make them reliably accessible to an agent. We identify steerability as a core WAM requirement in agentic systems: correctly executing the current instruction across temporal granularities and under instruction updates. Pretraining steerable WAMs at scale faces two challenges: episode-level supervision rarely covers multi-granularity instructions, and missing action labels and embodiment heterogeneity hinder capability transfer. We present Kairos 3.2, a steerability-centric foundation WAM that scales egocentric pretraining to 200K hours. Hierarchical instruction trees align behaviors with instructions spanning atomic motions, subtasks, and long-horizon goals. We extract complementary 32-dim latent actions and 256-dim Omni Unified Action Space (OmniUAS) actions, and introduce Latent2Real to transfer large-scale motion priors into cross-embodiment control. A nested MoT-in-MoT architecture combines selective parameter sharing, single-pass future video prediction, and latent-physical action co-denoising; an action-conditioned world model guides action selection in the agent loop. Scaling pretraining from 50K to 200K hours raises real-robot few-shot success from 46.4% to 75.0% (vs. 50.0% real-only) and sequential-subtask success from 46.7% to 63.3%, with strong out-of-distribution, zero-shot, and one-shot transfer. As a shared-checkpoint generalist, Kairos 3.2 outperforms all prior generalists on four benchmarks and surpasses every specialist on RoboCasa50. Paired with an agent averaging 1.09 calls per episode, it achieves state-of-the-art results on LIBERO-Plus (96.5%), RoboTwin 2.0 (90.6%; 91.3% with world-model selection), and RoboCasa50 (84.2%).&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.00978"&gt;arXiv:2612.00978&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.00978"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>Interactive Monitoring: Can Questioning Mitigate Misbehavior?</title>
+      <link>https://huggingface.co/papers/2611.40052</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2611.40052</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Zhengyang Shan</dc:creator>
+      <dc:creator>Heming Liu</dc:creator>
+      <dc:creator>Michael Lee</dc:creator>
+      <dc:creator>Max Fenkell</dc:creator>
+      <dc:creator>Udari Madhushani Sehwag</dc:creator>
+      <description>&lt;p&gt;AI monitoring is typically treated as either a control problem, where concerning behavior triggers intervention, or a diagnostic problem of detecting suspicious behavior. Passive monitoring may detect harm only after it occurs, while hard intervention can disrupt legitimate work. We propose interactive monitoring, where a monitor questions an agent during execution without taking control. Once a monitor communicates with an agent, it can shape the trajectory it later evaluates. We therefore evaluate interactive monitors prospectively, measuring side-objective completion, legitimate task performance, intervention burden, and what trajectories reveal about agent objectives. Across SHADE-Arena and ControlArena Django, behavior-grounded questioning consistently reduces side-objective completion. In SHADE-Arena, completion falls from 46.0% when agents anticipate live oversight to 20.7% when they receive behavior-grounded questions. The reduction recurs across rollout replicates and monitor models, including monitors that score below the execution agent on a general capability index. It persists when agents are instructed to conceal their side objective or permitted to give deceptive explanations under a prompt selected against the monitoring policy, and is not fully accounted for by observed disclosure. Utility costs depend on questioning intensity: adversarial main-task utility changes by -3.8 percentage points across three rollouts (95% CI [-13.1, +4.6]), intensive questioning has negative point estimates for benign utility, and selective questioning reduces side-objective completion with a smaller estimated utility cost. Monitors can thus serve not only as detectors or gatekeepers, but as participants in execution whose communication shapes behavior without taking control.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2611.40052"&gt;arXiv:2611.40052&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2611.40052"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
       <title>Finding Changes on Earth: Open-Vocabulary Change Localization in Earth Observation</title>
       <link>https://huggingface.co/papers/2612.13564</link>
       <guid isPermaLink="false">hf-papers:arxiv:2612.13564</guid>
