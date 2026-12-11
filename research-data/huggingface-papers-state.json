@@ -34,6 +34,23 @@
     "published_at": "2026-12-10T00:00:00+00:00",
     "submitted_at": "2026-12-11T00:00:00+00:00"
   },
+  "2612.17336": {
+    "id": "2612.17336",
+    "title": "Agentic Video Motion Editing with Point Tracks",
+    "summary": "Many video edits change what happens rather than how things look: a pass should reach another player, or a ball should knock down all ten pins. Such motion edits must change the actions and the events they cause while keeping the rest of the video intact. Yet existing instruction-based editors and video generation models struggle with these tasks. We present an agentic framework for text-driven video motion editing. First, a coding agent measures the motion of the source video as point tracks with vision tools and writes code that turns these source tracks into target tracks for the prompt. We then use a track-conditioned video-to-video model to generate the edited video. The target tracks specify where each tracked point moves, so the model follows the edit instead of inferring it from text. The unchanged tracks preserve the rest of the scene. Finally, a fresh session of the agent reviews the result and, if the user approves, revises the tracks. Experiments on edits to actions, interactions, and physical events show that our method improves edit accuracy and preservation compared with open video editors and commercial video generation models. Project page: https://agentic-video-motion-editing.github.io/",
+    "authors": [
+      "Cheng-De Fan",
+      "Mian-Heng Shan",
+      "Ming-Lun Lee",
+      "Kun-Ru Wu",
+      "Yu-Chee Tseng",
+      "Yao-Chih Lee",
+      "Jia-Bin Huang",
+      "Yu-Lun Liu"
+    ],
+    "published_at": "2026-12-10T00:00:00+00:00",
+    "submitted_at": "2026-12-11T00:00:00+00:00"
+  },
   "2612.17335": {
     "id": "2612.17335",
     "title": "Feed-Forward Long Sequence Streaming 3D Gaussian Splatting with Token Memory Retrieval",
@@ -50,6 +67,29 @@
       "Donghwan Shin",
       "Yuki Mitsufuji",
       "Seungryong Kim"
+    ],
+    "published_at": "2026-12-10T00:00:00+00:00",
+    "submitted_at": "2026-12-11T00:00:00+00:00"
+  },
+  "2612.17246": {
+    "id": "2612.17246",
+    "title": "Understanding and Harnessing Latent Knowledge in Large Foundation Models",
+    "summary": "Large foundation models (LFMs) acquire knowledge that they do not always express or use reliably. For example, rephrasing a question can disrupt factual recall, while a model can answer a visual question correctly without using the image. To study this gap, we define latent knowledge as learned information and regularities whose expression or use is limited under specified task and access conditions. We trace its formation and organization, relate it to parametric and implicit knowledge and to dark knowledge in distillation, and compare studies by content, internal carrier, method, and supporting evidence. Behavioral comparisons reveal when answers change, but attributing a change to knowledge access requires accounting for the evidence each condition provides. Probes can recover information absent from an answer, while targeted interventions on components and computational paths test whether the model uses it to reach a decision. When performance improves, we must also ask where the information comes from. A prompt may cue prior knowledge, a supervised readout may learn part of the task, and a donor model may supply an item-specific clue. We therefore assess reuse by asking how recipients perform on new inputs, whether they still need the donor at inference, and which original capabilities they retain. We also review how studies measure accessibility and stability, use internal signals to assess answer reliability and model capabilities, and weigh gains against computational costs. Open questions include how to validate perceptual and action knowledge that is hard to verbalize, distinguish elicitation from new learning, and trace changes across architectures and updates. For scientific discovery, world models, and agents, the question is whether inferred regularities withstand independent tests, guide prediction and action in new settings, and can be revised in light of counterexamples.",
+    "authors": [
+      "Fei Shen",
+      "Linrui Xu",
+      "Chuancheng Shi",
+      "Chenhang Cui",
+      "Yixin Xiang",
+      "Yue Feng",
+      "Shuyi Miao",
+      "Jian Yu",
+      "Xiaohao Liu",
+      "Jinhe Bi",
+      "Pengyang Shao",
+      "Yanpeng Sun",
+      "Xiaobo Xia",
+      "Tat-Seng Chua"
     ],
     "published_at": "2026-12-10T00:00:00+00:00",
     "submitted_at": "2026-12-11T00:00:00+00:00"
@@ -136,6 +176,39 @@
     "published_at": "2026-12-10T00:00:00+00:00",
     "submitted_at": "2026-12-11T00:00:00+00:00"
   },
+  "2612.17162": {
+    "id": "2612.17162",
+    "title": "DONK: Multiplayer World Models with Generative World State",
+    "summary": "Multiplayer world models must synthesize consistent views of a shared environment while preserving the consequences of each player's actions. Existing approaches either leave physical state implicit in visual features or separate its evolution from video generation through an external state model. We present DONK, a multiplayer world model that jointly generates multi-view video and explicit entity states. Shared-state diffusion represents each entity as a token in a shared state row and denoises these tokens together with the video in one network. This formulation couples physical dynamics with visual synthesis, grounds all views in a common world state, and enables state readout and editing throughout a rollout. Shared-state distillation combines flow-map learning with on-policy distribution matching to produce video and state in a single step, and aligns every view with the generated state. On four-player Rocket League, our method achieves state-of-the-art performance, and its one-step model runs in real time while surpassing every compared method in visual quality, control, and cross-view consistency and giving the best one-minute rollouts. Edits of the generated state carry over to all four views, and experiments on Counter-Strike 2 show that the same design transfers to a second multiplayer game.",
+    "authors": [
+      "Guian Fang",
+      "Dongyue Lu",
+      "Shengju Qian",
+      "Xin Wang",
+      "Mike Zheng Shou"
+    ],
+    "published_at": "2026-12-10T00:00:00+00:00",
+    "submitted_at": "2026-12-11T00:00:00+00:00"
+  },
+  "2612.17132": {
+    "id": "2612.17132",
+    "title": "Real-Time VLAs with World Model Foresight",
+    "summary": "The high inference latency of vision-language-action (VLA) policies remains a major obstacle to real-time robot control. Asynchronous action chunking overlaps VLA inference with robot execution, but each new chunk is still planned from a stale visual observation, causing observation-execution misalignment. We propose WM4VLA, a real-time VLA inference framework that mitigates this misalignment by forecasting the execution-time observation. WM4VLA follows an execution-aligned schedule that coordinates ongoing robot execution with sequential world-model forecasting and VLA inference. As the robot executes committed actions, the world model first forecasts the execution-time observation, and the VLA then plans the next chunk from that forecast. Because forecasting precedes VLA inference, every millisecond of world-model latency extends the required forecast horizon, tightly coupling forecasting accuracy and speed. WM4VLA addresses this coupling through two key designs, namely a horizon-conditioned world model that learns action-conditioned dynamics and directly forecasts the observation at the scheduled horizon without generating intermediate frames, and an end-to-end acceleration scheme that reduces latency from 4.18 s to 31.3 ms on a single consumer-grade NVIDIA RTX 4090 GPU. To evaluate WM4VLA, we conduct challenging experiments in simulation on Kinetix and Meta-World, and on a real-world dynamic conveyor-picking task. Our method outperforms real-time asynchronous VLA baselines both without and with policy retraining, demonstrating the feasibility of world-model foresight for high-fidelity real-time control.",
+    "authors": [
+      "Kangye Ji",
+      "Lei Bai",
+      "Huanan Liu",
+      "Ye Li",
+      "Hanyun Cui",
+      "Liuyang Song",
+      "Chenglei Wu",
+      "Hongbo Zhang",
+      "Yuan Meng",
+      "Zhi Wang"
+    ],
+    "published_at": "2026-12-10T00:00:00+00:00",
+    "submitted_at": "2026-12-11T00:00:00+00:00"
+  },
   "2612.17119": {
     "id": "2612.17119",
     "title": "CAFE: Cost-efficient Agentic Explanation of SAE Features via Stagnation-aware Early Stopping",
@@ -216,6 +289,60 @@
     "published_at": "2026-12-10T00:00:00+00:00",
     "submitted_at": "2026-12-11T00:00:00+00:00"
   },
+  "2612.16851": {
+    "id": "2612.16851",
+    "title": "Planopolis: From a Single Layout to a Realistic 3D Urban World",
+    "summary": "Generating realistic 3D urban scenes from top-down layouts remains challenging, as existing approaches struggle to produce detailed geometry while faithfully preserving the input layout. Moreover, realistic appearance generation benefits from semantic guidance that is not readily available for newly generated geometry. We introduce Planopolis, a framework that generates detailed semantic urban meshes directly from semantic and height maps. Building upon a pretrained 3D generative model, we propose Cascaded Semantic Conditioning, which progressively integrates semantic conditioning and decoding across generation stages. Height-aware semantic distribution lifting guides sparse structure generation, while predicted voxel semantics guide shape generation and subsequent face semantic decoding. The resulting semantic meshes provide spatially aligned depth and semantic conditions for video diffusion, enabling realistic appearance generation along camera trajectories with flexible text-driven control. Extensive experiments across diverse urban layouts demonstrate that Planopolis achieves state-of-the-art layout adherence and structural coherence while producing realistic and semantically faithful urban appearances.",
+    "authors": [
+      "Sangoh Kim",
+      "Jinhyeok Choi",
+      "Soojong Jeon",
+      "Youngjin Shin",
+      "Yoonchan Kim",
+      "Namwoo Kim",
+      "Donghyun Yoon",
+      "Yoonjin Yoon",
+      "Seungryong Kim"
+    ],
+    "published_at": "2026-12-10T00:00:00+00:00",
+    "submitted_at": "2026-12-11T00:00:00+00:00"
+  },
+  "2612.16694": {
+    "id": "2612.16694",
+    "title": "Edit What Matters: Context-Aware Sparse Inference for Visual Editing",
+    "summary": "Pretrained image editors process every image token at every denoising step. As a result, a local edit costs as much as a full redraw. We present SLICE (Sparse Localized Inference for Context-Aware Editing), which runs the editor only on the tokens selected for an edit and their context, without retraining the editor or changing the number of steps. A single edit evaluation selects these tokens by comparing the predicted velocity with the velocity that would exactly reconstruct the source image, then discounting differences that would occur without an edit or are not spatially consistent. Since running the editor only on these tokens makes the predictions drift from those of the full editor, SLICE inserts occasional dense evaluations of all image tokens and treats each of them as a measurement of this drift. SLICE reuses the measured drift as a correction for the following sparse steps, and uses the same measurement with calibrated predictors to decide when to refresh the correction and how much source context to keep. On local edits, SLICE achieves 2.24times and 2.35times H100 speedups on Qwen-Image-Edit and FLUX.1 Kontext with competitive editing quality. The spatial savings of SLICE complement temporal caching, and combining the two reaches 4.37times on these edits. Since SLICE needs no retraining, sparse execution alone also applies to a four-step distilled editor and gives a further 1.66times on local edits.",
+    "authors": [
+      "Daneul Kim",
+      "Masato Ishii",
+      "Akio Hayakawa",
+      "Takashi Shibuya",
+      "Jaesik Park",
+      "Yuki Mitsufuji"
+    ],
+    "published_at": "2026-12-10T00:00:00+00:00",
+    "submitted_at": "2026-12-11T00:00:00+00:00"
+  },
+  "2612.16508": {
+    "id": "2612.16508",
+    "title": "Flow Model Post-Training as Representation Distribution Matching",
+    "summary": "Flow models are often post-trained with non-differentiable rewards. Most methods weight samples independently or move a group along one mean direction, ignoring the relations among samples. We propose FlowRDM, a unified framework that formulates flow-model post-training as representation distribution matching (RDM). It matches samples to their reward-weighted distribution in feature space, letting high-reward samples guide updates without reward gradients. In embodied control, it compares actions sampled at the same visited state. Across diverse tasks and base models in visual generation and embodied control, it matches or surpasses state-of-the-art methods. On SD3.5-Medium and FLUX.1-dev, it raises total reward by 59.7% and 14.1% over the respective base models, outperforming DiffusionART and DiffusionNFT on total reward and two reward models excluded from training. Post-trained on simulated videos alone, Cosmos3-Super and Cosmos3-Nano score 67.8 and 63.7 on Physics-IQ Verified. In closed-loop driving, it improves the base policy's distance per at-fault event by 45.5%. In humanoid motion tracking from scratch, it surpasses FPO++ and Gaussian PPO on all seven motions with 33% fewer environment steps.",
+    "authors": [
+      "Lan Feng",
+      "Peter Karkus",
+      "Maximilian Igl",
+      "Yuxiao Chen",
+      "Daniel Dauner",
+      "Alexander Naumann",
+      "Jef Packer",
+      "Wenhao Ding",
+      "Xiangyu Chen",
+      "Alexandre Alahi",
+      "Boris Ivanovic",
+      "Marco Pavone"
+    ],
+    "published_at": "2026-12-10T00:00:00+00:00",
+    "submitted_at": "2026-12-11T00:00:00+00:00"
+  },
   "2612.16496": {
     "id": "2612.16496",
     "title": "Unlocking Compositional Visual Generation via Reinforcement Learning",
@@ -240,6 +367,21 @@
       "Yu-Hsuan Yeh",
       "Yu-Lun Liu",
       "Brian Curless"
+    ],
+    "published_at": "2026-12-10T00:00:00+00:00",
+    "submitted_at": "2026-12-11T00:00:00+00:00"
+  },
+  "2612.16400": {
+    "id": "2612.16400",
+    "title": "B-MEM: Belief-Grounded Procedural Knowledge Use for LLM Agents",
+    "summary": "LLM agents can act more reliably and efficiently by reusing procedural knowledge from past experience or expert demonstrations. This knowledge is distilled into skills and retrieved at inference time to guide task execution. However, directly adding retrieved skills to the context, as in conventional RAG, can lead agents to follow unnecessary or infeasible procedures. We introduce B-MEM, to our knowledge the first framework that grounds skill use in an explicit belief state. B-MEM maintains a natural-language belief about the environment and task progress, inferred from past actions and observations, and uses it to assess each retrieved skill's applicability and utility and to adapt its useful content into execution guidance. As an inference framework, B-MEM achieves the highest success rates among the compared methods on ALFWorld and WebShop while using the fewest environment steps on average. When used to train agents through reinforcement learning, B-MEM achieves state-of-the-art performance, reaching an average success rate of 98.8\\% on ALFWorld and a score of 90.3 on WebShop. Integrated into a production-grade CLI agent, B-MEM also improves performance on SkillsBench with skills retrieved in the wild. These findings suggest that grounding skill adaptation in an explicit belief state enables agents to use skills more reliably.",
+    "authors": [
+      "Minsung Kim",
+      "Nakyeong Yang",
+      "Kang-il Lee",
+      "Seunghyun Yoon",
+      "Minbeom Kim",
+      "Kyomin Jung"
     ],
     "published_at": "2026-12-10T00:00:00+00:00",
     "submitted_at": "2026-12-11T00:00:00+00:00"
@@ -286,6 +428,24 @@
       "Zigeng Chen",
       "Qi Li",
       "Xinchao Wang"
+    ],
+    "published_at": "2026-12-10T00:00:00+00:00",
+    "submitted_at": "2026-12-11T00:00:00+00:00"
+  },
+  "2612.16118": {
+    "id": "2612.16118",
+    "title": "Towards Trustworthy Change Captioning: A Semantic-Guided Framework for Hallucination Suppression in Remote Sensing Images",
+    "summary": "Remote sensing image change captioning (RSICC) aims to describe bi-temporal changes with natural language, but its reliability is often compromised by object hallucination and insufficient direction-aware modeling. Existing methods may generate visually plausible but non-existent entities due to ambiguous overhead imagery, while symmetric change operators provide limited cues for distinguishing appeared from disappeared objects. To address these issues, we propose TrustCC, a reliability-oriented framework that enhances semantic grounding and asymmetric change perception for trustworthy change captioning. Specifically, TrustCC mines scene-level semantic priors from bi-temporal images via a vision-language foundation model (VLM) and grounds them into visual features to alleviate semantic ambiguity. It further introduces a semantic-guided asymmetric change perception operator that decomposes temporal differences into \"addition\" and \"removal\" streams for more explicit transition modeling. A visual-semantic fusion decoder then adaptively integrates cross-modal contexts for caption generation. Crucially, we adapt Caption Hallucination Assessment with Image Relevance (CHAIR) to the RSICC evaluation protocol for reference-based object hallucination assessment, complementing conventional captioning metrics. Extensive experiments on LEVIR-CC and WHU-CDC demonstrate that TrustCC achieves competitive scores of 79.79 and 88.91 on the unified captioning metric S_m^*, while reducing instance-level CHAIR_i to 8.72% and 10.87%, respectively. Code and weights will be available at https://github.com/zxXie-Air/TrustCC after a possible publication.",
+    "authors": [
+      "Zhongxiang Xie",
+      "Shuangxi Miao",
+      "Pinzhou Guan",
+      "Yelu Zeng",
+      "Wei Su",
+      "Jianxi Huang",
+      "Pedram Ghamisi",
+      "Jón Atli Benediktsson",
+      "Jing Yao"
     ],
     "published_at": "2026-12-10T00:00:00+00:00",
     "submitted_at": "2026-12-11T00:00:00+00:00"
@@ -387,6 +547,41 @@
     "published_at": "2026-12-09T00:00:00+00:00",
     "submitted_at": "2026-12-11T00:00:00+00:00"
   },
+  "2612.15277": {
+    "id": "2612.15277",
+    "title": "Steer-S1: Scaling World-Action Models via Steerability Pretraining",
+    "summary": "Robotic manipulation requires both task-level reasoning and precise, efficient action execution. Vision-language models (VLMs) provide strong task understanding and long-horizon reasoning, but using them for direct robot control is costly and imprecise. World-action models (WAMs) and vision-language-action models (VLAs) execute manipulation efficiently through learned action priors, yet struggle to generalize to novel tasks. We introduce Steer-S1, a steerable WAM that combines these strengths by using an external VLM to specify what to do, which object to interact with, and how to move. Steer-S1 translates this guidance into precise actions while retaining the efficiency of learned action priors. We enable this capability through Steerability Pretraining on our 6,500-hour SteerData corpus, which aligns heterogeneous robot demonstrations with subtask instructions, target boxes, and 2D end-effector trajectories. We further propose Guidance Progress Modeling (GPM), which jointly predicts actions and future visual states to capture scene dynamics and progress toward the guided objective. As pretraining data scales, downstream success rises by 55 percentage points with our approach versus 11 points with standard WAM pretraining. In simulation, Steer-S1 achieves 80.1% overall success on RoboTwin 2.0 (+13.8 points in randomized scenes via VLM guidance) and leads on RoboDojo while using over 96% fewer VLM tokens and up to 22times less wall-clock time per episode than direct VLM control. In real-world experiments, it performs fine manipulation independently and achieves over 85% success on complex reasoning and in-context learning tasks with VLM guidance.",
+    "authors": [
+      "Hanyang Yu",
+      "Haitao Lin",
+      "Qijin She",
+      "Wun Lam Yeung",
+      "Yu Liu",
+      "Yutong Wang",
+      "Jingbo Zhang",
+      "Zeyu Huang",
+      "He Zhang",
+      "Zeming Li",
+      "Ping Tan"
+    ],
+    "published_at": "2026-12-09T00:00:00+00:00",
+    "submitted_at": "2026-12-11T00:00:00+00:00"
+  },
+  "2612.15230": {
+    "id": "2612.15230",
+    "title": "Rethinking Search Agents Beyond Weights: Harness Evolution via Recursive Self-Improvement",
+    "summary": "A search agent's open-web capabilities depend not only on model weights but also on its harness, motivating test-time Harness Recursive Self-Improvement (Harness RSI). However, applying existing methods to open-web search presents challenges in verification, attribution, and editing: silent retrieval failures and noisy judge scores undermine verification, coupled layers without a causal ordering complicate failure attribution, and long, noisy execution trajectories make edit effects difficult to predict. We introduce SearchEvo, comprising two components: (1) a seven-layer decomposition that separates three Locked Evaluation Layers (sandbox, zero-cache gateway, and judge) from four causally ordered Evolvable Execution Layers (retrieval tools, evidence memory, loop control, and research planning); and (2) an evolution loop restricted to practice tasks that performs bottom-up diagnosis from judge-independent execution signals, applies ledger-guided single-layer edits, and filters candidates via a three-state acceptance gate. We evaluate SearchEvo on DRACO, ResearchRubrics, BrowseComp, and WideSearch using frozen DeepSeek-V4.1-Flash-1017, Qwen3.8-27B, and Qwen3.5-9B backbones. SearchEvo outperforms six external harnesses across model scales, improving DRACO scores by up to 10.1 points over the strongest external baseline, reducing tool calls by a factor of up to 6.9, and lowering end-to-end cost by up to 57%. Under uncapped evolution, DeepSeek-V4.1-Flash-1017 reaches 82.4 on ResearchRubrics and 88.3% accuracy on the full BrowseComp benchmark. These gains also generalize to unseen tasks. Harnesses evolved solely on the DRACO practice set transfer unchanged to ResearchRubrics, yielding zero-shot gains of up to 15.9 points.",
+    "authors": [
+      "Xikai Liu",
+      "Chunyang Li",
+      "Yingxin Li",
+      "Kaiyu Jiang",
+      "Bin Wen",
+      "Tingting Gao"
+    ],
+    "published_at": "2026-12-09T00:00:00+00:00",
+    "submitted_at": "2026-12-11T00:00:00+00:00"
+  },
   "2612.15170": {
     "id": "2612.15170",
     "title": "When Gates Block Context: Faint Visual Inputs in Multimodal Models",
@@ -462,6 +657,19 @@
     "published_at": "2026-12-09T00:00:00+00:00",
     "submitted_at": "2026-12-11T00:00:00+00:00"
   },
+  "2609.38492": {
+    "id": "2609.38492",
+    "title": "Machine-Checked Computational Group Theory in Lean 4: Operational Schreier-Sims Stabilizer Chains, BSGS Sifting, and Backtrack Ordered Partitions",
+    "summary": "We present gap-lean4-port (Phase 1-2, codebase release v0.2.0), a machine-checked formalization of operational discrete algebra and permutation group algorithms in Lean 4 (v4.28.0) and Mathlib (v4.28.0). While modern proof assistants contain rich abstract algebraic hierarchies, executable algorithms used in computer algebra systems, including Charles Sims' Schreier-Sims stabilizer chains, inverse transversal lookup tables, and partition-backtrack cell refinement, remain largely unformalized in dependent type theory. We formalize the operational core of six GAP modules (lib/stbc.gi, lib/partitio.gi, lib/zmodnze.gi, lib/zmodnz.gi, src/permutat.cc, and the finite simple group Atlas), establishing 100 machine-checked theorems (41 across four GAP library modules, 21 in the permutation kernel, and 38 in the Atlas module) with zero sorry placeholders and zero custom axioms beyond Lean 4's standard foundations (propext, Classical.choice, Quot.sound). Specifically, we verify: (1) stabilizer level structures (StabLevel, StabChain) and incremental transversal extension invariance (extendSchreierPoint_invariant); (2) Schreier sifting (siftOneLevel, siftFull), pointwise base fixation (siftFull_fixes_all_basePoints), and sound-and-complete BSGS membership testing (membershipTestKnownBase_iff_mem); (3) ordered partition refinement (splitCellByPred) with disjointness, membership exactness, and length conservation; (4) cyclotomic residue extensions (ZmodnZepsObj) with exact cardinality n^m (card_eq); (5) constructive Extended Euclidean Bezout inverses (inverseOpExec) over Z/nZ; and (6) array-backed permutations (GapPerm) together with verified factorizations of all 26 sporadic simple groups.",
+    "authors": [
+      "Volkan Dagli",
+      "Zerrin Dagli",
+      "Daghan Dagli",
+      "Volkan Dağlı"
+    ],
+    "published_at": "2026-12-09T00:00:00+00:00",
+    "submitted_at": "2026-12-11T00:00:00+00:00"
+  },
   "2612.13611": {
     "id": "2612.13611",
     "title": "VAGA: Towards Scalable Subtask Supervision for Robot Foundation Models",
@@ -474,6 +682,37 @@
       "Mingze Zhou",
       "Weijia Wu",
       "Kun Kuang"
+    ],
+    "published_at": "2026-12-08T00:00:00+00:00",
+    "submitted_at": "2026-12-11T00:00:00+00:00"
+  },
+  "2612.13194": {
+    "id": "2612.13194",
+    "title": "TokenBrush: Feed-Forward Gaussian Avatar Stylization via Token Modulation",
+    "summary": "As photorealistic 3D Gaussian avatars become easy to obtain, there is a growing demand to present them in diverse artistic styles for games, film and telepresence. Most existing 3D style transfer methods match the low-level features of a single style image, often through time-consuming per-scene optimization, and therefore retexture the input rather than redraw it in the style. We present TokenBrush, a feed-forward model that redraws a 3D Gaussian avatar in a chosen artistic style in a single pass. To restyle an avatar without losing its identity, it uses token modulation: a pretrained 3D Gaussian tokenizer compresses the avatar into discrete content tokens that capture the person's geometry and appearance, and a learned style token modulates every decoder level to decode them into stylized Gaussians. With this design, a single model handles all its learned styles and supports strength control, style mixing and even per-region stylization, all without retraining. To supervise such redrawing, we build a generative data engine that uses image and video editing models to turn real avatars into over two thousand paired, largely view-consistent stylized samples. Compared with recent optimization-based and feed-forward methods, TokenBrush delivers substantially higher style fidelity and better identity preservation overall on unseen people in four artistic styles such as anime and oil painting, both in experiments and in a user study, and is far faster than the optimization-based ones, at under a second per style. Project page: https://visionary-laboratory.github.io/TokenBrush",
+    "authors": [
+      "Wangze Xu",
+      "Yifan Zhan",
+      "Yifei Liu",
+      "Junfeng Lyu",
+      "Xingye Hu",
+      "Imari Sato",
+      "Zhihang Zhong"
+    ],
+    "published_at": "2026-12-08T00:00:00+00:00",
+    "submitted_at": "2026-12-11T00:00:00+00:00"
+  },
+  "2612.07307": {
+    "id": "2612.07307",
+    "title": "GoodCodeBench: Evaluating Repository-Level Maintainability Agents from Real Code Reviews",
+    "summary": "LLMs increasingly write production code, yet most benchmarks only check expected test outputs. Selected on test pass rates, models grow strong at passing tests while code maintainability goes unmeasured. In real pull requests, reviewers ask authors to decouple modules, clean up APIs, simplify logic, or remove duplicate code on branches where tests already pass. We present GoodCodeBench, a benchmark of 100 code-review tasks across 91 GitHub repositories, 13 languages, and 7 offline Docker lanes spanning modularity, API design, duplication, complexity, testability, and readability. In offline containers without later Git history, agents edit code to address the review. Patches that compile and pass existing tests are graded by three LLM judges from distinct model families (given downstream callers and the human merged fix to check completeness while allowing alternative designs) and static complexity and duplication checks. Across 13 models (1,300 runs), 90.2% of patches compile and keep existing tests passing. Yet keeping tests green does not resolve the review: 51.5% of test-passing patches fail maintainability review due to partial migrations, thin wrappers, or silent bugs on untested paths. Only 43.8% of runs earn unanimous three-judge approval, led by Claude Fable 5.2 (72%) and GPT-6.1 Terra (71%), while open-weight Kimi-K3 hits 38% and models keeping tests green on over 95% of tasks score as low as 26%.",
+    "authors": [
+      "Peiyang Liu",
+      "Liang Wang",
+      "Nan Yang",
+      "Furu Wei",
+      "Xi Wang",
+      "Wei Ye"
     ],
     "published_at": "2026-12-08T00:00:00+00:00",
     "submitted_at": "2026-12-11T00:00:00+00:00"
@@ -529,6 +768,117 @@
       "Yuan Liu"
     ],
     "published_at": "2026-12-01T00:00:00+00:00",
+    "submitted_at": "2026-12-11T00:00:00+00:00"
+  },
+  "2611.40844": {
+    "id": "2611.40844",
+    "title": "JARVIS-Bench: Benchmarking Personal Intelligence Agents on Long-Horizon Real-User Daily Traces",
+    "summary": "Personal intelligence agents aim to support users across daily-life tasks by learning their preferences, routines, needs, and emotional states from long-term interaction. They are expected to anticipate user needs, surface help proactively, and infer preferences a user has never explicitly articulated. Existing benchmarks for LLM personalization lack real user data spanning extended periods across various domains in real-world agentic settings, and typically reduce personalization to simplified tasks such as recommendation and fact retrieval. We introduce JARVIS-Bench, a new benchmark for evaluating personal intelligence agents, curated from real users' daily traces and augmented with synthetic trajectory expansions grounded in implicit-preference insights from surveys and structured personas. Specifically, JARVIS-Bench is built from participants who contributed 28 to 44 days of multimodal self-tracking logs, structured personas, and a 100-question implicit-preference survey spanning eight domains. JARVIS-Bench supports four downstream task surfaces: Implicit Preference Reasoning, Proactive Help Prediction, Emotion-Aware Modeling, and Cross-Domain Transfer, all consumed through a single uniform event iterator and evaluation pipeline with long-horizon user memory. We benchmark 54 LLMs from 11 model families (e.g., GPT, Claude, Gemini, Qwen, Grok) across a five-condition input ladder, ranging from no memory to lifelong memory. Results show that memory and model scaling improve personalization, yet current frontier models remain far from robust personal intelligence within the population covered by our dataset.",
+    "authors": [
+      "Weizhi Zhang",
+      "Wei-Chieh Huang",
+      "Yueqing Liang",
+      "Liwei Jiang",
+      "Zhengxiang Wang",
+      "Liangwei Yang",
+      "Zechen Li",
+      "Yuchen Wu",
+      "Haozhen Zhang",
+      "Yu Wang",
+      "Yuanchen Bei",
+      "Yue Zhou",
+      "Siqi Zhu",
+      "Henry Peng Zou",
+      "Jiahong Liu",
+      "Xinni Zhang",
+      "Paul Martin",
+      "Joseph Marvin Imperial",
+      "Yuyang Luo",
+      "Xiongxiao Xu",
+      "Baixiang Huang",
+      "Shanglin Wu",
+      "Lucas Resck",
+      "Yibo Wang",
+      "Yuqing Liu",
+      "Langzhou He",
+      "Chengze Li",
+      "Yuxin Tian",
+      "Kening Zheng",
+      "Enze Ma",
+      "Boi Huynh",
+      "Zheng Hui",
+      "Rui Yang",
+      "Tao Feng",
+      "Jie Yang",
+      "Shanghao Li",
+      "Haoran Wang",
+      "Wooseong Yang",
+      "Hanrong Zhang",
+      "Huanhuan Ma",
+      "Daye Yoon",
+      "Yaozu Wu",
+      "Shikan Lian",
+      "Xiaoqian Ruan",
+      "Fangxin Wang",
+      "Hyeonjeong Park",
+      "Hins Hu",
+      "Wenzhe Fan",
+      "Chen Wang",
+      "Yifan Wang",
+      "Jintao Huang",
+      "Yijun Wang",
+      "Haixin Wang",
+      "Yating Wu",
+      "Cheng Qian",
+      "Yifan Gu",
+      "Dongyuan Li",
+      "Song Wang",
+      "Aylin Caliskan",
+      "Jindong Wang",
+      "Xiao Luo",
+      "Yankai Chen",
+      "Kai Shu",
+      "Xue Liu",
+      "Yuexing Hao",
+      "Xiaomin Li",
+      "Philip S. Yu"
+    ],
+    "published_at": "2026-11-30T00:00:00+00:00",
+    "submitted_at": "2026-12-11T00:00:00+00:00"
+  },
+  "2612.13730": {
+    "id": "2612.13730",
+    "title": "KTransformers-FineTune: Beyond Offload with Layout-Aware and Schedule-Optimized Heterogeneous MoE Fine-Tuning",
+    "summary": "Fine-tuning trillion-parameter Mixture-of-Experts (MoE) models locally is essential for privacy-sensitive adaptation, but existing GPU-CPU offloading systems are bottlenecked by PCIe bandwidth and memory bloat in sparse MoE fine-tuning. We present KTransformers-FineTune (KT-FT), a heterogeneous fine-tuning system that replaces offloading with co-compute, turning the host CPU into an active participant in MoE execution. KT-FT combines a layout-aware memory engine with skew-tolerant scheduling to eliminate repacking overheads, sustain efficient CPU execution, and avoid out-of-memory failures at long context lengths. To further improve utility under tight GPU memory budgets, KT-FT introduces LoRA Experts, which use residual VRAM to accelerate convergence and improve final model quality. Across frontier MoE models, KT-FT delivers 4.0 to 16.1 times the fine-tuning throughput of prior offloading systems and scales to 128K-token contexts without OOMs. It also enables the fine-tuning of the 671B-parameter DeepSeek model with a 2K-token context in BF16 precision using merely 10 GB of GPU VRAM alongside the host CPU. As a drop-in backend for existing fine-tuning stacks, KT-FT has already seen adoption in open-source communities, small- and medium-sized enterprises, and foundation-model teams, making privacy-preserving adaptation of trillion-parameter MoE models practical and cost-effective.",
+    "authors": [
+      "Peilin Li",
+      "Xingxing Hao",
+      "Hongtao Chen",
+      "Weiyu Xie",
+      "Yaowei Zheng",
+      "Bowen Wu",
+      "Yujie Yang",
+      "Huanming Shen",
+      "Qingliang Ou",
+      "Boxin Zhang",
+      "Jingqi Tang",
+      "Ziwei Yuan",
+      "Dongdong Kuang",
+      "Zhangchi Feng",
+      "Jiaheng Dai",
+      "Qianrui Yang",
+      "Jianwei Dong",
+      "Shaoyuan Chen",
+      "Jiahao Wang",
+      "Yaochen Han",
+      "Yuening Zhu",
+      "Jiaqi Liao",
+      "Xianglin Chen",
+      "Zhiyuan Ai",
+      "Yongwei Wu",
+      "Mingxing Zhang"
+    ],
+    "published_at": "2026-08-11T00:00:00+00:00",
     "submitted_at": "2026-12-11T00:00:00+00:00"
   },
   "2612.15489": {
@@ -18619,274 +18969,6 @@
       "Yichen Xiang",
       "Xiande Huang",
       "Rui Huang"
-    ],
-    "published_at": "2026-11-18T00:00:00+00:00",
-    "submitted_at": "2026-11-19T00:00:00+00:00"
-  },
-  "2611.24669": {
-    "id": "2611.24669",
-    "title": "Movie2Game-Bench: Holistic Evaluation of Film-to-Game Adaptation Beyond Playability",
-    "summary": "Adapting a film into a game requires selecting source elements and translating them into player actions, rules, and feedback. We introduce Movie2Game-Bench (M2G-bench), a benchmark for evaluating film-to-game adaptation beyond playability. M2G-bench combines general evaluation, movie-specific evaluation, and playtesting by three GUI model players. The protocol connects source content to gameplay steps and implementation evidence, capturing both content preservation and interactive realization. The benchmark comprises 22 films and 658 source-specific reference items. Evaluating 14 models on the same films with their selected primary harnesses reveals complementary strengths in game quality, adaptation, and player experience. A shared weakness concerns playable sequences: this category has the lowest content-presence mean in all 14 models, averaging 37.9 out of 100 compared with 54.8 for iconic elements. Among judgments of retained emotionaldevelopment content, narrative choices account for 60.0% and scenario operation for 7.2%. These findings identify two linked priorities for film-to-game adaptation: preserving source situations that can support gameplay and connecting retained content to player actions and consequences.",
-    "authors": [
-      "Jialing Xie",
-      "Yifan Zhou",
-      "Yiwen Zhang",
-      "Junjun He"
-    ],
-    "published_at": "2026-11-18T00:00:00+00:00",
-    "submitted_at": "2026-11-19T00:00:00+00:00"
-  },
-  "2611.24654": {
-    "id": "2611.24654",
-    "title": "CurvDelta: Low-Curvature Delta Modeling For Surgical Learning and Unlearning",
-    "summary": "A central challenge in adapting large language models (LLMs) is capability preservation: an adaptation can achieve its target while degrading general capabilities. We introduce CurvDelta, a scalable framework that incorporates the preservation constraint into the parameterization of the model update. By analyzing the local geometry of the preservation constraint around the pre-adaptation model, CurvDelta constructs a low-curvature space in which parameter updates leave the preservation loss nearly invariant. We make its construction practical for LLMs through Kronecker-factored approximate curvature (K-FAC) and a factorized projection. We also introduce CurvLoRA, a low-rank variant within the same preservation geometry, designed for more efficient adaptation. Both methods apply to preservation-constrained adaptation tasks such as capability learning and selective unlearning. We evaluate our methods on mathematical reasoning, code generation, and knowledge unlearning. For mathematical reasoning and code generation, our approaches achieve competitive downstream performance while better preserving general capabilities, offering a favorable acquisition--retention trade-off relative to the baselines. For knowledge unlearning, our main results on TOFU and MUSE show a better balance between targeted forgetting and knowledge retention than the baselines, with retention performance close to the from-scratch retraining reference.",
-    "authors": [
-      "Zeguan Xiao",
-      "Zhuocheng Liang",
-      "Yun Chen",
-      "Yong Wang",
-      "Guanhua Chen",
-      "Pinyan Lu"
-    ],
-    "published_at": "2026-11-18T00:00:00+00:00",
-    "submitted_at": "2026-11-19T00:00:00+00:00"
-  },
-  "2611.24651": {
-    "id": "2611.24651",
-    "title": "Piccolo: Co-Evolving Decision Models and Data through Recursive Self-Improvement",
-    "summary": "We present Piccolo, a family of multimodal decision models (0.8B to 27B) that coevolves model capabilities and training data via Agentic Data Engineering and recursive self-improvement (RSI). The models predict probabilities over candidate answers for general-purpose text and visual judgments, agent harnesses, data workflows, and interactive games. Piccolo-27B tops the Decision Index Vision Full leaderboard with a score of 75.59, while Piccolo-9B and Piccolo-4B achieve 68.35 and 67.46, respectively. All three rank first on the Private benchmark in their respective model-size categories. Research agents analyze model behavior, construct training data, conduct experiments, and use the results to refine subsequent proposals. Semantic slices and a shared research memory connect these actions across the model family's development. With training recipes comprising hundreds of thousands of examples, data selection and feedback-driven refinement are central to the self-improvement process. Our large-scale RSI exploration yields three counter-intuitive insights for decision-model development: (1) Backbone-recipe co-adaptation outweighs raw model recency: earlier backbones can surpass newer generations on visual tasks under identical recipes; (2) Targeted data curation enables 4B-9B models to rival 27B baselines on specialized workflows; and (3) Continuous loss reduction can decouple from and even degrade discrete decision accuracy. Together with the released weights and tools from the Data-Juicer and AgentScope ecosystems, Piccolo provides an actionable blueprint for building frontier decision models and scaling data-driven RSI.",
-    "authors": [
-      "Zhenqing Ling",
-      "Qirui Jiao",
-      "Daoyuan Chen",
-      "Cheng Chen",
-      "Xinji Mai",
-      "Haowen Gao",
-      "Zhuo Zhang",
-      "Xuchen Pan",
-      "Mengsu Ding",
-      "Jiaji Deng",
-      "Yuexiang Xie",
-      "Xiaoming Qin",
-      "Weirui Kuang",
-      "Zhaoyang Liu",
-      "Yaliang Li",
-      "Bolin Ding",
-      "Jingren Zhou"
-    ],
-    "published_at": "2026-11-18T00:00:00+00:00",
-    "submitted_at": "2026-11-19T00:00:00+00:00"
-  },
-  "2611.24576": {
-    "id": "2611.24576",
-    "title": "Late Entry in Looped Language Models",
-    "summary": "Looped language models deepen reasoning at a compact parameter count by iterating a shared layer stack T times per token, turning recurrence depth directly into sequential decoding latency. Conventional early-exit decoding halts after initial passes without cache completion, truncating cached key-value states of past tokens to shallow depth. We study the opposite strategy, late entry, where new tokens skip initial passes and enter directly into the final K < T passes over a deep context cache. Once lightweight fine-tuning resolves hidden-state norm mismatch at the entry boundary, deep cached context substitutes for skipped token-local passes, allowing late entry to outperform matched early exit across model families and pass budgets. To turn this asymmetry into wall-clock speedups without stalling to build deep caches, candidate blocks verify through only the final K passes on the critical path while previously committed tokens complete passes 1 -> T alongside subsequent steps at zero extra serial calls. Projecting these finished T-pass wake states inside the existing output GEMM (Wake verification, governed by logit-margin tolerance tau in [0, inf]) unifies greedy-exact T-pass decoding (tau = 0, matching K = T block decoding within bf16 reduction order), margin-gated verification (tau > 0), and non-rollback lossy late entry (tau = inf) inside a single static CUDA graph. On Ouro-2.6B (T = 4), K = 2 Wake reaches 5.2x greedy-exact speedup at tau = 0 (+26% over K = 4 block decoding on GSM8K) and 6.8x at tau = inf (+16.9 points over trained early exit at matched speed). Scaling test-time recurrence across T in {8, 16, 32, 64} on Huginn-3.5B cuts K = T/4 rollbacks 21.5x with depth, driving greedy-exact (tau = 0) speedups to 6.1x (T = 32) and 8.4x (T = 64, +153% over K = 64 block) and tau = inf speedups to 10.6 to 12.5x.",
-    "authors": [
-      "Ziqi Jin",
-      "Jiaxi Li",
-      "Weiwen Xu",
-      "Aixin Sun"
-    ],
-    "published_at": "2026-11-18T00:00:00+00:00",
-    "submitted_at": "2026-11-19T00:00:00+00:00"
-  },
-  "2611.24408": {
-    "id": "2611.24408",
-    "title": "StrideWorld: Benchmarking Scene Rigidity and Action Consistency in Interactive Video World Model",
-    "summary": "Interactive video world models turn user commands into the exploration of a generated scene, which requires the scene to keep its 3D structure as the camera moves and each action to keep a stable effect. Existing benchmarks mostly evaluate these properties against references fitted to the video under test, either a scene reconstructed from its own frames or a camera trajectory aligned to the command path with a free scale. Such references can absorb gradual scene deformation and changes in pace and route length, so these errors can pass undetected. We therefore introduce StrideWorld, a benchmark whose references are fixed before the motion they judge. It evaluates scene rigidity against the ground-truth geometry of the start view, and action consistency against the stride of each action, the camera motion of one command. The stride is measured on the model's first steps and then used to test the steps that follow, so each model is judged only against its own steps. Its measurements are validated on rendered videos with known camera motion, and its scores agree with human judgments. Across  videos generated by  open models from 140 start views, all models but one deform their scenes as the camera moves, with offsets up to 7.3 times those of a rigid rendering along the same camera path. Most models keep a steady pace when a single action is held. Along composed routes, several models often stall, and most completed routes end away from the positions predicted by each model's own strides. Only the two models that scale commands by the estimated scene depth bring most routes close to these positions. Fine-tuning two models on a few rendered clips removes most of their mid-route stalls. Code, data, and a leaderboard are publicly available at https://github.com/chuangwang123/strideworld.",
-    "authors": [
-      "Chuang Wang",
-      "Rui Nie",
-      "Jie Song",
-      "Junyuan Gao",
-      "Jiahe Song",
-      "Haitao Zhou",
-      "Boyu Zhu",
-      "Xing Li",
-      "Jiang Wu",
-      "Conghui He",
-      "Qian Yu",
-      "Weijia Li"
-    ],
-    "published_at": "2026-11-18T00:00:00+00:00",
-    "submitted_at": "2026-11-19T00:00:00+00:00"
-  },
-  "2611.24362": {
-    "id": "2611.24362",
-    "title": "PIPETTE: Prompt Injection Purple-Teaming for Robust LLM Agents",
-    "summary": "Large language model (LLM) agents routinely interact with untrusted external data, exposing them to indirect prompt injection (IPI) attacks that hijack agents into executing attacker-chosen tasks. To uncover these vulnerabilities at scale, automated red-teaming methods often leverage reinforcement learning (RL) to generate attacks that achieve high attack success rates (ASR). Model developers use the attacks discovered during internal red-teaming to harden agents through adversarial training before deployment, a collaborative offensive-defensive process known in cybersecurity as purple-teaming. However, we show that achieving high ASR during red-teaming does not guarantee robustness gains from subsequent adversarial training. Specifically, we find that two state-of-the-art RL-based red-teaming methods, RL-Hammer and PISmith, suffer from mode collapse, repeatedly discovering similar attack strategies whose additional successes add no additional robustness improvements to adversarial training. To address this gap, we introduce PIPETTE, a unified prompt injection purple-teaming framework that effectively converts red-teaming discoveries into defender robustness improvements. PIPETTE employs a dictionary learning-based reward that encourages broader coverage of attack strategies during red-teaming. It also integrates an on-policy adversarial training pipeline tailored to IPI defense, enabling agents to resist attacks while completing legitimate user tasks. Extensive evaluations across agentic benchmarks (AgentDojo and ASB) demonstrate that PIPETTE produces defenders that achieve near-zero attack success rates on static attacks and can withstand strong adaptive attacks, while maintaining benign task utility close to that of the undefended baseline.",
-    "authors": [
-      "Lipeng He",
-      "Yihan Wang",
-      "Jiawen Zhang",
-      "N. Asokan"
-    ],
-    "published_at": "2026-11-18T00:00:00+00:00",
-    "submitted_at": "2026-11-19T00:00:00+00:00"
-  },
-  "2611.24154": {
-    "id": "2611.24154",
-    "title": "Game2Player: Scaling Gameplay Experience for Visual Agents through Environment-Player Co-Development",
-    "summary": "Games are a rich testbed for visual agents, demanding perception, long-horizon planning, and precise control. However, collecting human gameplay is costly, and learning from gameplay videos requires inferring missing actions. Existing datasets also cover a limited range of games, often without explicit tasks or verifiable outcomes. To address these gaps, we introduce Game2Player, a framework that co-develops game environments and players to collect diverse and verifiable gameplay experience at scale. In the Game2Player loop, a Builder agent adapts existing web games, exposes their internal state, and defines tasks with state-based progress measures and success checks. A Coding Player and a VLM Player then attempt the tasks and report problems to the Builder for repair, so that play serves as both environment validation and training data collection. With Game2Player, we build 568 verified web games with 3,436 tasks, collect 15.7K trajectories (307 hours of gameplay), and hold out 50 games as the benchmark PlayerBench. To evaluate the collected experience as training data, we train VLM agents with progress-weighted SFT, assigning greater weight to steps that advance task progress. Game2Player-9B improves progress from 14.3% to 31.2% on PlayerBench and from 30.0% to 53.1% on the external GameWorld benchmark. More broadly, our work suggests a path for visual agents to scale their gameplay experience by building, verifying, and learning from existing game worlds.",
-    "authors": [
-      "Xirui Jiang",
-      "Yuxi Chen",
-      "Rui Yang",
-      "Feng Luo",
-      "Pengcheng Wang",
-      "Bingxuan Li",
-      "Zihao Zhao",
-      "Yushan Li",
-      "Han Wang",
-      "Manling Li",
-      "Yang Zhang",
-      "Shiyu Chang",
-      "Tong Zhang",
-      "Huan Zhang"
-    ],
-    "published_at": "2026-11-18T00:00:00+00:00",
-    "submitted_at": "2026-11-19T00:00:00+00:00"
-  },
-  "2611.24102": {
-    "id": "2611.24102",
-    "title": "IDEA: Intent-Dominance Evidence Audit for Inference-Time Backdoor Detection in GUI Agents",
-    "summary": "Organizations increasingly deploy downloaded open-weight GUI agents. A backdoored agent passes acceptance tests on clean data and misbehaves only when a visual trigger appears on screen, turning an unvetted checkpoint into a supply-chain risk. However, existing sample-level detectors target image classifiers and CLIP-style encoders, leaving step-level backdoor detection for GUI agents unaddressed. On clean steps, the instruction drives the action; when an unreferenced screen region hijacks the step, the instruction loses control over the decision state or that region dictates it instead. We term this signature intent--evidence dominance inversion and propose IDEA (Intent-Dominance Evidence Audit) to detect backdoor activation at inference time for each step without trigger knowledge or attack data. Specifically, Intent Counterfactual Probing (ICP) measures how far redirected instructions move the decision state, and Region Causal Audit (RCA) quantifies how far ablating a candidate region moves it. A gated conformal score compares both displacements against clean steps at the same distance from the clean manifold, providing a finite-sample false-positive guarantee. Extensive experiments on Qwen2.5-VL-3B across five attack families show that IDEA consistently detects backdoor activation under a controlled false-positive rate and outperforms state-of-the-art detection methods, while localizing the trigger region for every alarm and adding only modest inference overhead.",
-    "authors": [
-      "Zhizhuo Kou",
-      "Sizai Hou",
-      "Jian Yang",
-      "Ge Sun",
-      "Junyu Luo",
-      "Wenkai Zhang",
-      "Sirui Han",
-      "Yike Guo"
-    ],
-    "published_at": "2026-11-18T00:00:00+00:00",
-    "submitted_at": "2026-11-19T00:00:00+00:00"
-  },
-  "2611.24098": {
-    "id": "2611.24098",
-    "title": "RoughCut-Bench: A Benchmark for Automatic Video Rough-Cut with Large Vision-Language Models",
-    "summary": "Video rough-cut is a core stage in media production workflows, organizing raw media materials into an initial video cut. Despite recent advances in large vision-language models (LVLMs) for video-related tasks, automatic rough-cut remains underexplored, without a comprehensive benchmark for evaluation or mature workflows for producing executable cut plans. To address the evaluation gap, we introduce RoughCut-Bench, which covers two practical settings: (1) a visually driven setting over video cases, covering highlight detection and selection, source-video ordering, and adherence to user requirements when provided; and (2) a speech-driven setting over automatic speech recognition (ASR) transcripts, covering filler removal, expression deduplication, and low-value content trimming. Across these settings, the benchmark contains 101 visually driven cases, including 831 raw videos with 1,476 highlight annotations. It also includes 84 speech-driven cases, each consisting of an ASR transcript with annotated cleanup spans. The evaluation compares cut plans with these annotations in both settings and additionally uses a human-aligned agentic evaluator to assess rendered-cut quality in the visual setting. To apply LVLMs to automatic rough-cut, we further propose agentic workflows that guide them to produce structured cut plans from input materials. Experiments show that current LVLMs remain limited in producing expert-aligned cut plans. Our benchmark, code, and prompts are released at https://whalesong-zrs.github.io/RoughCut-Bench-Project-Page.",
-    "authors": [
-      "Ruisi Zhao",
-      "You Li",
-      "Sihan Chen",
-      "Aosong Cheng",
-      "Chixiang Ma",
-      "Sen Pei",
-      "Zhen Yang",
-      "Hehe Fan",
-      "Dongliang He",
-      "Yi Yang"
-    ],
-    "published_at": "2026-11-18T00:00:00+00:00",
-    "submitted_at": "2026-11-19T00:00:00+00:00"
-  },
-  "2611.24075": {
-    "id": "2611.24075",
-    "title": "Recurrent Domain Incremental Adaptation of Time-Series Foundation Models",
-    "summary": "Pretrained Time-Series Foundation Models (TSFMs) provide strong representations for downstream classification tasks. Yet adapting a TSFM under changing operating conditions remains challenging. A model must improve on each newly observed condition without sacrificing conditions it has already learned, often from only a small labeled calibration set and without knowing the operating condition at inference time. We find that this difficulty has an important geometric structure. Under an operating-condition shift, the embedding space of a TSFM does not move uniformly: some local regions change substantially, while others remain nearly unchanged. Consequently, a global adaptation can unnecessarily move embeddings that were already correctly classified. To address this, we propose the novel PACT (Piecewise Adaptation via Chart Transport). PACT partitions the frozen source embedding space into local charts and learns lightweight residual transports for the regions affected by each new condition. An explicit identity path is always retained, and a learned gate softly selects among the identity and accumulated transports for each input. The pretrained TSFM encoder, classifier head, and previously learned transports remain fixed. With only 5% labeled calibration data per arriving condition and no condition identity at test time, PACT maintains an average macro-F1 above 0.95 across a four-condition bearing-fault stream. Under homogeneous tasks and label spaces, similar retention-adaptation behavior is observed across public benchmarks. Code is available at https://github.com/Sachithx/PACT.",
-    "authors": [
-      "Sachith Abeywickrama",
-      "Peiliang Gong",
-      "Emadeldeen Eldele",
-      "Min Wu",
-      "Chau Yuen"
-    ],
-    "published_at": "2026-11-18T00:00:00+00:00",
-    "submitted_at": "2026-11-19T00:00:00+00:00"
-  },
-  "2611.24059": {
-    "id": "2611.24059",
-    "title": "Replay, Don't Resample: Off-Policy Consolidation of Long-Horizon RL Experts",
-    "summary": "Frontier post-training follows a common recipe: train one expert per domain with reinforcement learning (RL), then consolidate the experts into one model via multi-teacher on-policy distillation (MOPD). Such consolidation is expensive: the student samples in every environment again, an expert scores every sampled token, and the student inherits the drift of the final experts. Yet we argue that the experts' RL runs have already produced what consolidation needs: rollouts with their sampling probabilities and rewards, in the order the experts learned from them. We propose multi-expert replay policy distillation (MRPD), which replays these training logs through the student in the experts' order. At each step, the policy gradient is recomputed on these scored trajectories, and the final experts' distributions are distilled at the logged prefixes. Following the experts' own trajectory reduces the training-inference mismatch and keeps the student within the clip range, so the replay is off-policy in origin but quasi-on-policy throughout consolidation. MRPD samples nothing and calls no environment or reward model: the trainer is the sole process, and consolidating the experts costs only about a seventh of the compute used to train them. On three long-horizon agentic domains (reasoning, search and SQL), MRPD yields the best student model, substantially outperforming online RL baselines, and surpassing MOPD from the same experts at a fraction of MOPD's cost. Our analysis on the same logs shows that the replayed trajectories carry most of the gain, and that both the policy gradient and the distillation term add to it. Most interestingly, the order of the logs matters more than their amount or rewards, suggesting that expert training logs are a curriculum, not a data mixture.",
-    "authors": [
-      "Zhenrui Yue",
-      "Gongxiaohui Chen",
-      "Huimin Zeng",
-      "Honglei Zhuang",
-      "Jiashuo Sun",
-      "Zhen Han",
-      "Dong Wang"
-    ],
-    "published_at": "2026-11-18T00:00:00+00:00",
-    "submitted_at": "2026-11-19T00:00:00+00:00"
-  },
-  "2611.23994": {
-    "id": "2611.23994",
-    "title": "WaveView: The Novel View Is in the Noise",
-    "summary": "Generative novel view synthesis (NVS) employs a diffusion model to render a static or dynamic scene from a target camera view. Explicit warp methods complete a reprojection of the source with video diffusion models, and implicit methods encode the camera parameters or 3D cues. Both add inference overhead, and the generated layout often drifts from the ground truth. We present WaveView, which injects the warped source into the phase of the initial noise of a pretrained generator. The Dual-Tree Complex Wavelet Packet Transform (DT-CWPT) allows local and anisotropic phase injection. The generator is thus constrained less in disoccluded regions and along the epipolar line. WaveView keeps the architecture and adds negligible overhead. On the DL3DV benchmark, it outperforms all baselines in every overlap bin. In the hardest bin, it gains 0.84 dB PSNR on the covisible region over MetaView, which shares its generator, while running 2.1 times faster. For dynamic NVS, fine-tuning AnyView with the same noise raises its zero-shot PSNR on AnyViewBench from 11.58 to 12.35 dB.",
-    "authors": [
-      "Kaiwen Wang",
-      "Jan-Hendrik Pauls",
-      "Yinzhe Shen",
-      "Frank Bieder",
-      "Christoph Stiller"
-    ],
-    "published_at": "2026-11-18T00:00:00+00:00",
-    "submitted_at": "2026-11-19T00:00:00+00:00"
-  },
-  "2611.23824": {
-    "id": "2611.23824",
-    "title": "Evidence-Based Credit Assignment for Search-Augmented Language Models",
-    "summary": "Reinforcement learning from terminal answer rewards enables search-augmented language models to interleave reasoning and retrieval without step-level annotations, yet outcome supervision assigns identical credit to every search in a trajectory regardless of whether it retrieved useful information. This limitation is especially severe when all sampled rollouts for a question fail, collapsing group-centered outcome advantages to zero even when trajectories gather markedly different evidence. We present Evidence-based Credit Assignment (ECA), which augments terminal outcome rewards with a training-only auxiliary signal measuring how retrieved documents improve the likelihood of a reference answer. Rather than scoring the full dialogue prefix, ECA queries a frozen snapshot of the current policy under an evidence-only prompt containing solely the question and the deduplicated documents observed so far, isolating the utility of retrieved passages from surface variations in generated thoughts or search queries. Within this framework, we compare two return formulations, ECA-Step (which accumulates step-clipped potential increments) and ECA-Horizon (which preserves the telescoping horizon gain in potential), paired with cross-fold group normalization, novelty gating, and search-local token assignment. Across seven Search QA benchmarks, ECA-Horizon improves strict macro exact match over an outcome-only GRPO baseline by 1.03 and 4.80 percentage points on Qwen2.5-3B- and 7B-Instruct, respectively, outperforming both RLOO and GiGPO. Zero-shot evaluation on MultiHop-RAG further demonstrates strong transfer to multi-hop inference queries.",
-    "authors": [
-      "Wen Wang",
-      "Jindong Wang",
-      "Jiahua Bao",
-      "Tu Yongsiqi",
-      "Yihao Liu",
-      "Junwei He",
-      "Wenkui Fan"
-    ],
-    "published_at": "2026-11-18T00:00:00+00:00",
-    "submitted_at": "2026-11-19T00:00:00+00:00"
-  },
-  "2611.23808": {
-    "id": "2611.23808",
-    "title": "PReMind: When Personal Memory Meets Visual Hazards",
-    "summary": "Personalized vision-language assistants use visual observations and personal memories to provide advice tailored to the user. When the observed scene contains a physical hazard, personal context, such as allergies, medical conditions, or mobility constraints, can change what help is appropriate. Responding appropriately therefore requires recognizing the visible hazard and applying the relevant person's information. We introduce PReMind-Bench, a diagnostic benchmark that evaluates this combination across diverse hazards and personal-memory conditions. It separately measures memory access, grounding, abstention, and hazard response, and assesses joint success on interdependency cases. Existing models often satisfy one requirement while failing the other, and training only for safety or personalization leaves a gap in joint success. We therefore propose PReMind, a two-phase reinforcement learning framework that combines on-demand and forced-call interactions (memory always retrieved) to jointly train grounded memory use and hazard response. At 4B, PReMind raises joint success from 12.9% to 28.6% over its base on the interdependency set and improves hazard adequacy and correct abstention on the main test. Joint-success gains persist under forced-call evaluation and under a second LLM judge across three Phase II seeds; averaged over these seeds, joint success also improves on unseen hazard groups. These findings highlight the need to evaluate and train personal assistants to connect visual evidence with the relevant person's context.",
-    "authors": [
-      "Yeongtak Oh",
-      "Donghyeok Lee",
-      "Joonhee Oh",
-      "Jaewon Jeong",
-      "Sungroh Yoon"
-    ],
-    "published_at": "2026-11-18T00:00:00+00:00",
-    "submitted_at": "2026-11-19T00:00:00+00:00"
-  },
-  "2611.23779": {
-    "id": "2611.23779",
-    "title": "TabBioMed: A Large-Scale Benchmark for Biomedical Tabular Learning",
-    "summary": "Recent advances in machine learning have accelerated biomedical prediction, but evaluation on structured biomedical data remains fragmented, especially for datasets with high dimensionality, large sample size, missingness, and class imbalance. We introduce TabBioMed, a large-scale benchmark of 94 curated public biomedical tabular datasets spanning electronic health records, drug discovery, genomics, transcriptomics, proteomics, metabolomics, single-cell omics, and systems biology. TabBioMed unifies these datasets through a standardized, dataset-aware preprocessing and evaluation framework, enabling reproducible comparison across classification, regression, and multi-target tasks. We benchmark 23 models across classical baselines, gradient-boosted trees, neural tabular architectures, and tabular foundation models. Foundation models deliver the strongest family-level predictive performance. However, their gains are regime-dependent: tree-based models and tuned multilayer perceptrons remain highly competitive, often dominating under inference-time or training-cost constraints. Overall, TabBioMed shows that biomedical tabular learning is strongly context-dependent, with optimal model choice depending on data regime, task type, and computational budget. We release TabBioMed with curated datasets and splits, preprocessing code, baselines, and results, providing a reproducible benchmark for practical model selection and future methods development in biomedical machine learning, available at https://github.com/AI-sandbox/TabBioMed.",
-    "authors": [
-      "Pau Mateo-Bernadó",
-      "Saivenkata Nagavyjayanthi Polapragada",
-      "David Bonet",
-      "Pol Arbiol Rakuljic",
-      "Laia Mogas Pladevall",
-      "Marçal Comajoan Cara",
-      "Jesus Gonzalez-Ferrer",
-      "Jordi Abante",
-      "Daniel Mas Montserrat",
-      "David Haussler",
-      "Alexander G. Ioannidis"
-    ],
-    "published_at": "2026-11-18T00:00:00+00:00",
-    "submitted_at": "2026-11-19T00:00:00+00:00"
-  },
-  "2611.23751": {
-    "id": "2611.23751",
-    "title": "Thinking Fast, Anywhere: One System-1 for the Decision Points of Any Agent Workflow",
-    "summary": "Autonomous LLM agents incur substantial cost and latency by invoking a large model (System-2) at every step, even when many intermediate actions choose among a small set of known candidates. Existing dual-system agents offload such decisions to a lightweight System-1 model, but rely on workflow-specific hooks authored per environment. We present AnyS1, a framework that turns human-authored procedural skills, whose instructions naturally specify where choices arise and which options apply, into a shared, domain-general source of decision points. Offline, AnyS1 mines grounded enumerable decisions across over 1,000 public skills, gathers execution-grounded trajectory states inside isolated containers to construct Any-DP, and trains a single calibrated 4B pointer System-1 with label smoothing. At run time, compiled workflows resolve routine decisions in one forward pass and fall back to System-2 when confidence falls below a calibrated threshold. Across three unseen benchmarks and distinct System-2 model families, AnyS1 preserves task reliability while cutting episode cost by 75-91% and model-call time by 63-92% relative to an uncompiled System-2 agent, and maintains performance under zero-shot threshold transfer.",
-    "authors": [
-      "Rui Li",
-      "Liyang He",
-      "Zheng Zhang",
-      "Zhenya Huang",
-      "Qi Liu"
     ],
     "published_at": "2026-11-18T00:00:00+00:00",
     "submitted_at": "2026-11-19T00:00:00+00:00"
