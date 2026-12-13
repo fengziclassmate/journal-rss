@@ -20,6 +20,16 @@ from journal_rss_aggregator import (
 
 
 class FeedLanguageTests(unittest.TestCase):
+    def test_front_matter_does_not_consume_the_journal_limit(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'feed.xml'
+            items = [FeedItem(source='Journal', title=title, link='https://test/'+guid, guid=guid)
+                     for guid, title in [('toc', 'Table of Contents'), ('paper', 'Review')]]
+            written = write_rss(items, path, feed_title='Journal', feed_link='https://test/feed.xml',
+                                feed_description='Journal', max_items=1)
+            self.assertEqual(written, 1)
+            self.assertEqual(ET.parse(path).findtext('./channel/item/guid'), 'paper')
+
     def test_english_feed_does_not_inherit_chinese_skip_language(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / 'feed.xml'

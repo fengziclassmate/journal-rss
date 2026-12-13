@@ -1396,6 +1396,8 @@ def write_rss(
 ) -> int:
     from journal_dates import describe, append_metadata
     from rss_ops import write_json
+    from rss_read_filter import is_journal_matter
+    items = [item for item in items if not is_journal_matter(item.title)]
     dated = [item for item in items if item.dates]
     if dated:
         state_path = output_path.parent / 'research-data/journal-first-seen.json'

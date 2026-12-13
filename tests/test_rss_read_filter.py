@@ -6,7 +6,7 @@ import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from rss_read_filter import filter_feed, hash_tokens, identity_tokens
+from rss_read_filter import filter_feed, hash_tokens, identity_tokens, is_journal_matter
 from zotero_read_sync import create_database_snapshot, export_read_state
 
 
@@ -51,6 +51,52 @@ class IdentityTests(unittest.TestCase):
 
 
 class FeedFilterTests(unittest.TestCase):
+    def test_journal_labels_are_matched_as_whole_titles(self):
+        for title in (
+            'Editorial Board', 'Editorial Board and Masthead', 'EDITORIAL BOARD &amp; MASTHEAD',
+            'Front Matter', 'Frontmatter', 'Cover Image', 'Table of Contents', 'Author Guidelines',
+            'Acknowledgement to Reviewers', 'Acknowledgments to the Reviewers in 2025',
+            'Editorial Board – Vol. 20, Issue 3', '  Editorial&nbsp;<i>Board</i>  ',
+            '编委会名单', '投稿须知', '审稿人致谢',
+        ):
+            with self.subTest(title=title):
+                self.assertTrue(is_journal_matter(title))
+        for title in (
+            'Editorial', 'Editorial: Introduction to the Special Section on Generative AI in 3-D Vision',
+            'Perspective', 'Review', 'Erratum', 'Corrigendum: Editorial Board', 'Correction to: Cover Image',
+            'Editorial board diversity in geography journals', 'How author guidelines affect reporting',
+            'Learning to generate a table of contents', '编委会构成与研究影响力', '',
+        ):
+            with self.subTest(title=title):
+                self.assertFalse(is_journal_matter(title))
+
+    def test_publication_excludes_matter_with_empty_history_in_all_formats(self):
+        for xml in (RSS, RDF, ATOM):
+            with self.subTest(format=xml[:90]), tempfile.TemporaryDirectory() as directory:
+                path = Path(directory) / 'feed.xml'
+                path.write_text(xml.replace('Read paper', 'Editorial Board'), encoding='utf-8')
+                first = filter_feed(path, set(), b'test')
+                self.assertEqual((first.removed, first.kept), (1, 1))
+                published = path.read_bytes()
+                self.assertIn(b'Unread paper', published)
+                self.assertEqual(filter_feed(path, set(), b'test').removed, 0)
+                self.assertEqual(path.read_bytes(), published)
+
+    def test_only_entry_titles_are_filtered_and_read_suppression_still_applies(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory)/'feed.xml'
+            path.write_text('''<rss><channel><title>Table of Contents</title>
+                <item><title>[测绘学报] 编委会名单</title><category>测绘学报</category></item>
+                <item><title>Editorial</title><description>Editorial Board</description></item>
+                <item><title>Read article</title><guid>example:read</guid></item>
+                </channel></rss>''', encoding='utf-8')
+            hashes = hash_tokens({'guid:example:read'}, b'test')
+            result = filter_feed(path, hashes, b'test')
+            self.assertEqual((result.removed, result.kept), (2, 1))
+            channel = ET.parse(path).find('channel')
+            self.assertEqual(channel.findtext('title'), 'Table of Contents')
+            self.assertEqual(channel.findtext('item/title'), 'Editorial')
+
     def test_filter_removes_suppressed_item_and_keeps_other_items(self):
         key = b"test-key"
         suppressed = hash_tokens(identity_tokens(doi="10.1234/abc"), key)
