@@ -7,6 +7,24 @@ import xml.etree.ElementTree as ET
 import additional_venue_rss as agent
 
 class AdditionalVenueTests(unittest.TestCase):
+    def test_kbs_cached_rebuild_keeps_source_records_and_excludes_board(self):
+        source = next(source for source in agent.SOURCES if source['slug'] == 'kbs')
+        board = dict(id='board', title='Editorial Board', url='https://example.org/board',
+                     authors=[], abstract='', doi='', dates={'publication': '2026'})
+        paper = dict(board, id='paper', title='Editorial board diversity', url='https://example.org/paper')
+        with tempfile.TemporaryDirectory() as folder, patch.object(agent, 'SOURCES', [source]), \
+                patch.object(agent, 'collect_crossref', return_value=[board, paper]):
+            root = Path(folder)
+            agent.run(root)
+            cached = (root/agent.STATE).read_bytes()
+            self.assertIn(b'Editorial Board', cached)
+            feed = root/source['output']
+            self.assertEqual([n.text for n in ET.parse(feed).findall('./channel/item/title')], [paper['title']])
+            published = feed.read_bytes()
+            agent.run(root, cached=True)
+            self.assertEqual(published, feed.read_bytes())
+            self.assertEqual(cached, (root/agent.STATE).read_bytes())
+
     def test_tacl_inline_case_does_not_split_words(self):
         raw=b'''<collection id="2026.tacl"><volume id="1"><meta><year>2026</year></meta><paper id="2"><title><fixed-case>A</fixed-case>gent Memory</title><author><first>Xin</first><last>Li</last></author><abstract>Tool calling</abstract><doi>10.1234/test</doi></paper></volume></collection>'''
         row=agent.parse_tacl(raw)[0]

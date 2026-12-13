@@ -48,6 +48,26 @@ class UnifiedJournalTests(unittest.TestCase):
         self.assertIn('guid:pub', _item_tokens(result[0]))
         self.assertIn('guid:doi:10.1234/a', _item_tokens(result[0]))
 
+    def test_board_labels_are_excluded_before_official_priority_and_history_merge(self):
+        spec = self.spec()
+        with tempfile.TemporaryDirectory() as folder, patch('journal_unified.journal_specs', return_value=[spec]):
+            root = Path(folder)
+            for name, guid, title in [
+                ('official', 'publisher', 'Editorial Board'),
+                ('custom', 'article', 'Research on editorial board diversity'),
+                ('output', 'unified:journal:old', 'Front Matter'),
+            ]:
+                path = root / spec[name]
+                path.parent.mkdir(exist_ok=True)
+                rss = ET.Element('rss')
+                link = 'https://test/history' if name == 'output' else 'https://test/shared'
+                ET.SubElement(rss, 'channel').append(self.item(guid, link, title))
+                ET.ElementTree(rss).write(path)
+            for _ in range(2):
+                build(root)
+                published = ET.parse(root/spec['output']).findall('./channel/item/title')
+                self.assertEqual([node.text for node in published], ['Research on editorial board diversity'])
+
     def test_official_arriving_later_keeps_guid(self):
         state = {}
         custom = self.item('custom', 'https://doi.org/10.1234/a')

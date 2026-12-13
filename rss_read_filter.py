@@ -1,4 +1,4 @@
-"""Remove previously read Zotero items from generated RSS files.
+"""Remove journal front matter and previously read Zotero items from generated RSS files.
 
 The public suppression file contains only HMAC digests. The matching key stays in
 GitHub Actions secrets and on the local Zotero machine.
@@ -33,6 +33,15 @@ ARXIV_RE = re.compile(
     re.IGNORECASE,
 )
 TAG_RE = re.compile(r"<[^>]+>")
+JOURNAL_MATTER = re.compile(
+    r"(?:editorial board(?: members| (?:and|&) masthead)?|masthead"
+    r"|front[ -]?matter|back[ -]?matter|(?:front |back )?cover (?:image|picture)|(?:front|back) cover"
+    r"|table of contents|author guidelines|(?:instructions|guidelines) (?:for|to) authors|guide for authors"
+    r"|acknowledge?ments? to (?:the )?reviewers|reviewer acknowledge?ments?"
+    r"|编委会(?:名单)?|编辑委员会(?:名单)?|封面(?:图片)?|本期目录|投稿须知|作者指南|审稿人致谢|致谢审稿人)"
+    r"(?:[\s,:–—-]+(?:vol(?:ume)?\.? ?\d+|issue ?\d+|no\.? ?\d+|(?:in |for )?(?:19|20)\d{2}))*[.。]?",
+    re.IGNORECASE,
+)
 TRACKING_QUERY_KEYS = {"dgcid", "utm_campaign", "utm_content", "utm_medium", "utm_source", "utm_term"}
 
 ET.register_namespace("atom", ATOM_NS)
@@ -52,6 +61,11 @@ def _plain_text(value: str) -> str:
     value = html.unescape(value or "")
     value = TAG_RE.sub(" ", value)
     return " ".join(unicodedata.normalize("NFKC", value).split()).strip()
+
+
+def is_journal_matter(title: str) -> bool:
+    # Only a complete publication label qualifies. Papers can discuss editorial boards.
+    return JOURNAL_MATTER.fullmatch(_plain_text(title)) is not None
 
 
 def _doi(value: str) -> str:
@@ -249,8 +263,13 @@ def filter_feed(path: Path, suppressed: set[str], key: bytes) -> FilterResult:
     parent, entries = _feed_entries(tree.getroot(), path)
     removed = 0
     for item in entries:
+        title = " ".join(_child_values(item, "title"))
+        if title.startswith("["):
+            # The combined Chinese feed adds its journal name to each title.
+            for source in _child_values(item, "category"):
+                title = title.removeprefix(f"[{source}] ")
         tokens = {token for token in _item_tokens(item) if not token.startswith('title:')}
-        if hash_tokens(tokens, key) & suppressed:
+        if is_journal_matter(title) or hash_tokens(tokens, key) & suppressed:
             parent.remove(item)
             removed += 1
     kept = len(entries) - removed

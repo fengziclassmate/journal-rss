@@ -16,6 +16,7 @@ from journal_dates import append_metadata, crossref_dates, describe
 from official_feed_proxy import fetch_bytes
 from rss_health import record
 from rss_ops import write_feed, write_json
+from rss_read_filter import is_journal_matter
 
 BASE='https://fengziclassmate.github.io/journal-rss/'
 SOURCES=[
@@ -170,6 +171,8 @@ def build_feed(source,rows,root):
                       ('description','Complete source records since 2025, without topic filtering. Official main research tracks are used for conferences; publication precision is preserved.')]:
         ET.SubElement(channel,key).text=value
     for ident,row in sorted(rows.items(),key=lambda pair:(pair[1]['dates'].get('publication',''),pair[1]['first_seen']),reverse=True):
+        if is_journal_matter(row['title']):
+            continue
         node=ET.SubElement(channel,'item')
         ET.SubElement(node,'title').text=row['title']
         ET.SubElement(node,'link').text=row['url']

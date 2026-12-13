@@ -15,7 +15,7 @@ from journal_rss_aggregator import (
 )
 from rss_ops import write_feed, write_json, write_changed
 from journal_dates import NS as DATE_NS, append_metadata, describe
-from rss_read_filter import ATOM_NS, DC_NS, RDF_NS, _feed_entries, _item_tokens, _local_name
+from rss_read_filter import ATOM_NS, DC_NS, RDF_NS, _feed_entries, _item_tokens, _local_name, is_journal_matter
 
 BASE = 'https://fengziclassmate.github.io/journal-rss/'
 STATE = 'research-data/journal-unified-identities.json'
@@ -50,7 +50,8 @@ def journal_specs(root=Path('.')):
 def entries(path):
     if not path.exists():
         return []
-    return _feed_entries(ET.parse(path).getroot(), path)[1]
+    nodes = _feed_entries(ET.parse(path).getroot(), path)[1]
+    return [node for node in nodes if not is_journal_matter(child_text(node, 'title'))]
 
 
 def normalize(node, source):
