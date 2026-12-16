@@ -102,6 +102,119 @@
     "published_at": "2026-12-15T00:00:00+00:00",
     "submitted_at": "2026-12-16T00:00:00+00:00"
   },
+  "2612.24625": {
+    "id": "2612.24625",
+    "title": "CertMem: Towards Reliable Long-Term Memory for LLM Agents via Certain Answers",
+    "summary": "Long-term memory has emerged as a critical component of LLM agents that work with users and with each other over weeks of interaction. However, existing agent memories rely on an implicit assumption that every conflict among remembered facts has a single winner: they let the model pick one version, overwrite older entries with newer ones, or resolve conflicts at read time into one value. We show that this assumption breaks whenever the evidence only partially orders the versions (a fact recorded late, an unverified report, an undated statement) or when a fact depends on another that has since changed; the memory then returns a confident but unsupported answer. To address this issue, we propose CertMem, a memory that answers with certain answers, a notion from the theory of inconsistent databases. Specifically, CertMem stores what an LLM extracts from each session as versions under key constraints, dependency rules and deletions, orders them by a partial priority derived from source and valid time, and returns a value only if it holds in every preferred repair of the memory; otherwise it reports that the answer is not determined and why. Certain answers over this memory are sound, independent of the order in which facts are written, and computable in polynomial time for rooted path queries. Extensive experiments on three benchmarks, two agent harnesses and three LLM backbones show that CertMem cuts wrong answers by a wide margin under dependency changes, deletions and partially ordered evidence, matches the strongest baselines on standard conflicts, and reads several times fewer tokens per question than full-context reading. Code and data are available at https://github.com/EonHao/CertMem.",
+    "authors": [
+      "Enhao Huang",
+      "Kaichun Hu",
+      "Yiming Li",
+      "Mengze Hong",
+      "Di Jiang",
+      "Wangze Ni",
+      "Zhan Qin",
+      "Kui Ren"
+    ],
+    "published_at": "2026-12-15T00:00:00+00:00",
+    "submitted_at": "2026-12-16T00:00:00+00:00"
+  },
+  "2612.24502": {
+    "id": "2612.24502",
+    "title": "TileStream: A Codec-Guided Omni Model for Offline and Streaming Video Understanding",
+    "summary": "Offline video understanding and streaming interaction require broad temporal coverage, but dense frame tokenization makes long videos costly to process. Codec-based methods exploit video predictability to reduce tokens, yet patch selection omits spatial regions and motion/residual interfaces introduce dedicated encoders and alignment stages. We present TileStream, a codec-based omni VLM for both offline video QA and streaming audio-visual interaction. TileStream interleaves visual tiles, aligned audio, and text in causal one-second windows, so one model handles offline QA and incremental streaming, and its language model decides when to respond and at what output rate. To keep this video input efficient, its tokenizer uses codec bitcost to set the spatial granularity of RGB observations: predictable neighboring regions are merged into coarse tiles, while regions with higher coding cost retain finer granularity. This preserves full spatial coverage of every sampled frame and reuses the pretrained RGB vision encoder, allowing a single post-training stage on approximately 10.2B tokens to adapt Qwen3.5-9B to both settings. Across six benchmarks, TileStream uses 2.5--3.5 fewer visual tokens than dense input, and for a 256-frame prefix its time to first token falls from 10.50,s to 3.51,s. It achieves 63.08 on OVO-Bench and 57.51 on StreamingBench, outperforming codec-based models by over 9 points and matching its base model on OVO-Bench (+0.46), while improving StreamingBench by 9.28 points and Video-MME-v2 accuracy by 4.28 points.",
+    "authors": [
+      "Kaichen Zhang",
+      "Wei Liu",
+      "Wei Huang",
+      "Peixian Chen",
+      "Weibo Gu",
+      "Xing Sun",
+      "Xiaojuan Qi"
+    ],
+    "published_at": "2026-12-15T00:00:00+00:00",
+    "submitted_at": "2026-12-16T00:00:00+00:00"
+  },
+  "2612.24482": {
+    "id": "2612.24482",
+    "title": "Rethinking Semantic Segmentation Strategies for Earth Observation Foundation Models",
+    "summary": "Foundation models are increasingly used as pretrained backbones for dense prediction tasks in Earth observation, such as segmentation, where downstream adaptation is commonly performed by attaching large hierarchical decoders, such as UPerNet, to backbone features. While often effective, this design inherits assumptions from classical segmentation pipelines, namely that the extracted features are already well-suited to the downstream task. In this work, we show that this is not always the case across diverse Earth observation semantic segmentation tasks. We therefore revisit the downstream adaptation stage of foundation models for Earth observation segmentation and investigate whether such heavy decoder architectures are necessary. We propose a lightweight adaptation framework that augments the backbone with a detail-oriented input encoding module and an efficient segmentation head that integrates these features with pretrained foundation model representations. Compared with commonly used decoder-based approaches, the proposed design requires significantly fewer additional parameters while maintaining strong computational efficiency. Extensive experiments across seven optical and multispectral Earth observation segmentation datasets and multiple backbone architectures show that the proposed approach consistently outperforms standard UPerNet-based fine-tuning while requiring substantially less memory and compute. These results suggest that effective adaptation of foundation models for Earth observation should prioritize efficient feature upsampling and detail-oriented input encoding over increasingly complex decoder architectures. Code: https://github.com/wolfilip/FMRefineSeg.",
+    "authors": [
+      "Filip Wolf",
+      "Blaž Rolih",
+      "Luka Čehovin Zajc"
+    ],
+    "published_at": "2026-12-15T00:00:00+00:00",
+    "submitted_at": "2026-12-16T00:00:00+00:00"
+  },
+  "2612.24280": {
+    "id": "2612.24280",
+    "title": "More Agents, More Echo: Why LLM Multi-Agent Systems Overlook What Only One Agent Knows",
+    "summary": "When the facts that favor the right answer are spread across agents while the facts they all share point elsewhere, LLM multi-agent systems follow the shared facts, and adding agents makes them worse. Social psychology knows this failure of human groups as the hidden-profile trap. Viewing the decision as truth discovery over the agents' messages, we trace the failure to echo, a dependence among sources that the system creates itself: agents spend their messages on what recipients already hold, and each added agent repeats every shared fact once more, so shared facts gain weight as the system grows; scripted confederates confirm that repeating shared facts lowers accuracy while repeating a hidden fact raises it. Existing remedies decide what to say from the sender's side, without seeing who holds what. We introduce a back-channel that makes holdings visible, so that each fact reaches the decision once: agents broadcast 8-byte fingerprints of their facts and relay only what some recipient lacks. It needs no training and plugs into any protocol, textual or latent. Across four models, it raises accuracy from 30.0% to 93.8% with Gemma, above all ten baselines, and from 20.7% to 96.6% with Qwen3.6-Plus, using fewer tokens; with 17 Gemma agents, it stays above 91% while the default falls to 10.2%. The trap and the remedy carry over to orchestrator-worker systems, latent communication and real web documents. Code and data are available at https://github.com/EonHao/AgentEcho.",
+    "authors": [
+      "Enhao Huang",
+      "Nanjun Zhou",
+      "Yiming Li",
+      "Mengze Hong",
+      "Benying Tan",
+      "Zhan Qin",
+      "Kui Ren"
+    ],
+    "published_at": "2026-12-15T00:00:00+00:00",
+    "submitted_at": "2026-12-16T00:00:00+00:00"
+  },
+  "2612.24271": {
+    "id": "2612.24271",
+    "title": "From States to Transitions: Revisiting Representation Alignment in World-Action Models",
+    "summary": "World-Action Models (WAMs) adapt pretrained video generators for robot manipulation, but pixel-level future prediction entangles action-induced visual changes with scene appearances unrelated to the action, making control brittle under visual distribution shifts. Aligning policies with future static representation, such as semantic or geometric features, offers an alternative source of supervision, but these representations may still retain irrelevant background information. We propose DRAWAM, which disentangles physical dynamics from visual appearance through Dynamic Representation Alignment. DRAWAM uses learnable action queries to predict latent action targets provided by a pretrained Unified Latent Action Model (UniLAM). UniLAM integrates semantic and geometric transitions into a single latent action space for alignment, providing the policy with comprehensive and robust dynamic guidance. Experiments show that DRAWAM achieves strong in-distribution performance on the standard LIBERO benchmark and robust zero-shot OOD generalization on LIBERO-Plus and real-world robot deployments. In particular, DRAWAM attains an 83.7% average success rate on LIBERO-Plus, improving over the Fast-WAM-Joint baseline by 9.7%. Code will be released.",
+    "authors": [
+      "Zhihao Xie",
+      "Yuanhao Wang",
+      "Jingxin Wang",
+      "Yuxin Cheng",
+      "Ziyang Ye",
+      "Haobo Li",
+      "Yanzhe Wu",
+      "Boyao Han",
+      "Evelyn Zhang",
+      "Junchao Huang",
+      "Junfeng Wu",
+      "Xinting Hu",
+      "Li Jiang"
+    ],
+    "published_at": "2026-12-15T00:00:00+00:00",
+    "submitted_at": "2026-12-16T00:00:00+00:00"
+  },
+  "2612.24195": {
+    "id": "2612.24195",
+    "title": "UniBody: One Decoder Is Enough for Label-Free Acceleration of SAM 3D Body",
+    "summary": "Whole-body 3D human mesh recovery pipelines such as SAM~3D~Body have set a strong standard for accurate 3D reconstruction from a single image. Their accelerated successors have aimed at speeding up this reconstruction without sacrificing accuracy. However, they remain architecturally bottlenecked: by decoupling body and hand estimation, these methods encode two high-resolution hand crops per person, decode them separately, and then combine their outputs through heuristic functions. This per-person branching limits not only the throughput, but also the scaling to multi-person scenes. We present UniBody, a unified, single-decoder design that discards the separate hand decoder and heuristic fusion, feeding tokens from one body crop and two low-resolution hand crops directly into the body decoder. UniBody is distilled from Fast SAM~3D~Body on unlabeled images and reads around a third of the vision tokens, while outperforming or matching its teacher within a small pre-defined margin on all metrics and benchmarks. We demonstrate that single-decoder unification enables aggressive token reductions: UniBody runs 1.8times faster than Fast SAM~3D~Body for one person and 3.1times for 16 (8.9times and 7.5times faster than SAM~3D~Body). It also needs 2.3times less GPU energy per frame than its teacher for one person and 3.3times for 16, exceeding the corresponding speedups, and it processes four people for about the energy that its teacher spends on one. No baseline we evaluate is both more energy-efficient and more accurate.",
+    "authors": [
+      "Dara Varam",
+      "Taraneh Aminosharieh Najafi",
+      "David Atienza"
+    ],
+    "published_at": "2026-12-15T00:00:00+00:00",
+    "submitted_at": "2026-12-16T00:00:00+00:00"
+  },
+  "2612.23625": {
+    "id": "2612.23625",
+    "title": "Finding scientific opportunities for artificial intelligence",
+    "summary": "Artificial intelligence (AI) has advanced science largely by addressing predefined tasks, yet identifying where AI could further advance scientific knowledge remains challenging. We developed AI Science Navigator to identify research opportunities in the scientific literature. Across 24,349 question records in 24 fields, most research plans prioritized establishing conditions for learning and validation. Among 5,261 records that met our AI readiness criteria and showed limited AI progress, 47.2% showed substantial progress when all scientific methods were considered. Most literature-supported proposals for AI addressed specific scientific subgoals. Task-specific evidence assembled by AI Science Navigator improved ratings of model-generated research plans. Studies of four questions selected from its candidate list yielded measurable performance gains. Our approach makes scientific target selection a systematic, evidence-informed step in AI-driven discovery.",
+    "authors": [
+      "Zhongxiang Sun",
+      "Jiahao Zhao",
+      "Haolang Lu",
+      "Jiayuan Ding",
+      "Qi Li",
+      "Liang Pang",
+      "Kun Wang",
+      "Jun Xu",
+      "Ji-Rong Wen"
+    ],
+    "published_at": "2026-12-15T00:00:00+00:00",
+    "submitted_at": "2026-12-16T00:00:00+00:00"
+  },
   "2612.11004": {
     "id": "2612.11004",
     "title": "AV-DuplexBench: Benchmarking Interaction Dynamics in Full-Duplex Audio-Visual Dialogue",
@@ -181,6 +294,30 @@
     "published_at": "2026-12-14T00:00:00+00:00",
     "submitted_at": "2026-12-16T00:00:00+00:00"
   },
+  "2612.21921": {
+    "id": "2612.21921",
+    "title": "Fish Audio Automatic Turn Detection Technical Report",
+    "summary": "Natural spoken interaction with a voice agent requires knowing when to speak, wait, and yield the floor based on semantics, prosody, and conversational context. To enable this, we introduce Fish Audio Automatic Turn Detection (ATD), an open-weight multilingual streaming turn detector built to drop cleanly into modular voice-agent pipelines. Across multiple languages, ATD triggers revocable speculative reply drafting after semantically complete utterances and waits through brief mid-sentence pauses. During assistant playback, it separates backchannels such as \"mm-hmm\" from true barge-ins while filtering out third-party voices and background sounds. ATD combines a causal audio encoder with a 4B-parameter hybrid language-model backbone. It streams the user's audio in 320 ms chunks alongside a binary assistant-state token, predicting a turn token per chunk in a single forward pass. On one NVIDIA H200, our internal multi-session serving engine reaches 7.5 ms median per-chunk latency for a single session and 53.3 ms 99th-percentile latency across 640 concurrent real-time sessions under sustained load. We release ATD's model weights on Hugging Face (https://huggingface.co/fishaudio/realtime1-mini-atd). Readers can also explore and build voice agents at https://fish.ai.",
+    "authors": [
+      "Yifan Cheng",
+      "Shijia Liao",
+      "Jiahua Liu",
+      "Qingzheng Wang",
+      "Chang Zeng",
+      "Haoyang Zhang",
+      "Xiangyu Zhang",
+      "Xin Chen",
+      "Zeyuan Cui",
+      "Tianyi Guan",
+      "Shidong Li",
+      "Tianyu Li",
+      "Songting Liu",
+      "Gangin Park",
+      "Xuehao Yang"
+    ],
+    "published_at": "2026-12-14T00:00:00+00:00",
+    "submitted_at": "2026-12-16T00:00:00+00:00"
+  },
   "2612.21700": {
     "id": "2612.21700",
     "title": "Connecting the Dots: Turning Video Collections into Illustrated Learning Reports",
@@ -251,6 +388,59 @@
     "published_at": "2026-12-13T00:00:00+00:00",
     "submitted_at": "2026-12-16T00:00:00+00:00"
   },
+  "2612.20218": {
+    "id": "2612.20218",
+    "title": "EgoShift: Bounding the Action-Only Shortcut in Egocentric Spatial Updating for Vision-Language Models",
+    "summary": "Robots and augmented-reality systems must track objects as their cameras move. A model may name an object correctly yet place it in the wrong direction after the camera turns. Recent benchmarks test this ability. They report one pooled accuracy per model, and guard against guessing with balanced answers, human references and text-only controls. By that measure the strongest models look close to solving the task. We show that a pooled score hides a failure those guards do not catch. These benchmarks ask where an object will be after a stated camera turn, and that turn alone rules out some answers. A model can therefore score well from the turn and never use the image. We call this an action-only shortcut. We present EgoShift, a benchmark of 12,786 questions in simulated indoor scenes. A model must match an object across two views, say where it lies after a stated turn, and judge whether it is visible, out of view, or hidden. Our main contribution is a test for the shortcut. The camera geometry determines which answers each turn can produce. We compute the highest score the shortcut can reach, then build every turn to sit exactly there. The test catches what the usual guards miss. An earlier version of our data looked balanced, yet a system that saw only the stated turn scored 72.3%. Across 36 systems, accuracy does not fall as the turn grows larger. At 90^circ and 180^circ no frontier configuration scores above 50%, and most give the same answer they give with no image. Trained annotators score far higher. A benchmark whose questions state an action should report accuracy per action. A pooled number reports progress that has not happened. The benchmark, model responses and audit code are public at https://github.com/UTSA-VIRLab/EgoShift.",
+    "authors": [
+      "Faisal Ahmed",
+      "John Quarles",
+      "Kevin Desai"
+    ],
+    "published_at": "2026-12-12T00:00:00+00:00",
+    "submitted_at": "2026-12-16T00:00:00+00:00"
+  },
+  "2612.20089": {
+    "id": "2612.20089",
+    "title": "Visual Reasoning in Foundation Models: A Unified Decision-Theoretic Framework, Empirical Analysis, and Research Roadmap",
+    "summary": "When a model misreads a plot, should it inspect the legend at higher resolution or spend more time reasoning about the curves? The answer depends on which evidence the model has retained and how it uses that evidence. We survey visual reasoning as compute-constrained active perceptual inference, a sequence of decisions about what to observe, what to retain, and when to answer. This perspective connects five areas of research across multimodal training, latent reasoning, agentic vision, video understanding, and inference efficiency. We analyze how training signals can favor shortcuts, when latent states lose visual information, what bounded memory can preserve for future queries, and when another reasoning step can reduce accuracy. Our survey draws on 48 selected foundational works, 991 preprints indexed from May to November 2026, and 127 open-source repositories. Across 20 benchmarks, we distinguish tests of text-only performance from comparisons that change the visual evidence while keeping the question fixed. We propose measuring whether predictions respond correctly to changes in visual evidence and comparing methods under matched compute budgets. We close with six testable research questions for 2026-2028 and beyond, including when adaptive allocation of compute outperforms a tuned fixed policy. The corpus and analysis tools are available at https://github.com/isLinXu/awesome-visual-reasoning.",
+    "authors": [
+      "Xu Lin",
+      "Zhifeng Shen",
+      "Weifu Fu",
+      "Jinlong Peng",
+      "Zixu Wang",
+      "Zehai Niu",
+      "Yanfei Zhang",
+      "Ming Ma",
+      "Ruilin Yao",
+      "Haoran Xu",
+      "Zixiang Wang",
+      "Chonghan Liu",
+      "Yunhang Shen",
+      "Xiawu Zheng",
+      "Yong Liu"
+    ],
+    "published_at": "2026-12-12T00:00:00+00:00",
+    "submitted_at": "2026-12-16T00:00:00+00:00"
+  },
+  "2612.18018": {
+    "id": "2612.18018",
+    "title": "No More Engine Support Required: Turning Any PyTorch Model into Fast LLM Inference",
+    "summary": "Efficient inference is essential to both developing and deploying large language models (LLMs). However, existing inference engines rely on model-specific implementations that struggle to keep pace with rapidly evolving model architectures, leaving many models without efficient inference support even when their definitions and trained weights are available. This calls for ad hoc inference: the ability to run efficient inference on demand without developing a dedicated inference implementation for each model.\n  We present InferGen, a compiler and runtime for model-agnostic ad hoc inference. By analyzing operator semantics and dependencies, InferGen automatically transforms the forward computation used for training into incremental execution, derives state management semantics, and lowers the resulting program to existing inference engines including vLLM, SGLang, and HuggingFace Transformers, as well as a standalone native runtime. InferGen requires no modifications to the original model implementation. Across nine diverse models, InferGen generates efficient inference implementations in under 30 seconds. For models without native engine support, InferGen improves throughput by up to 789.1x over compiled full-prefix execution. For models already supported by vLLM, InferGen achieves 1.00x native vLLM throughput on geometric average; the same compiled plans also transfer to SGLang and Transformers, tracking native Qwen3-8B within 1% and reaching 1.09x-1.18x native SGLang throughput on hybrid LFM2-2.6B.",
+    "authors": [
+      "Ting Sun",
+      "Yixuan Qiu",
+      "Yanru Li",
+      "Quzhe Huang",
+      "Miaolei Zhang",
+      "Guangrong He",
+      "Xupeng Miao",
+      "ChonLam Lao"
+    ],
+    "published_at": "2026-12-11T00:00:00+00:00",
+    "submitted_at": "2026-12-16T00:00:00+00:00"
+  },
   "2612.15996": {
     "id": "2612.15996",
     "title": "Edge-Expert VLA: Efficient Multi-View Integration for Vision-Language-Action Models",
@@ -270,6 +460,23 @@
       "Stefano Ambrogio"
     ],
     "published_at": "2026-12-10T00:00:00+00:00",
+    "submitted_at": "2026-12-16T00:00:00+00:00"
+  },
+  "2612.15111": {
+    "id": "2612.15111",
+    "title": "AGX Cave: A Physics-Based Learning Framework for Autonomous Heavy Machinery and Mobile Robots",
+    "summary": "Robot learning for machines operating in complex physical environments requires simulation of coupled dynamics, contact, and material deformation. Integrating such models into learning environments, however, demands expertise in both computational physics and robotics. AGX Cave is a framework that connects physics-based simulation with configurable robot-learning environments. Built on AGX Dynamics and OpenPLX, it separates reusable physical models and robot assets from scene composition, task definitions, and learning workflows. The framework supports articulated machines interacting with objects and deformable terrain, as illustrated through RL and imitation learning in applications ranging from robotic manipulation and locomotion to forestry, space robotics, and excavation. In simulation, excavation experiments show how soil properties affect learned bucket-filling behaviour and rock-capturing success. For repeated truck loading, a high-level policy selects among independently trained RL policies to solve a long-horizon task in which each scoop reshapes the pile for the next. For humanoid locomotion, training on yielding ground produces a gait better adapted to changes in support as the foot deforms the ground. AGX Cave thus provides a common framework for investigating robot learning in settings where physical interactions are central to the task.\n  AGX Cave is open source on GitHub: https://github.com/Algoryx/agxcave",
+    "authors": [
+      "Karam Daaboul",
+      "Viktor Wiberg",
+      "Erik Wallin",
+      "Daniel Lindmark",
+      "Anna Johansson",
+      "Nikolaos Iakovidis",
+      "Gerhard Neumann",
+      "Martin Servin"
+    ],
+    "published_at": "2026-12-09T00:00:00+00:00",
     "submitted_at": "2026-12-16T00:00:00+00:00"
   },
   "2612.13532": {
@@ -304,6 +511,24 @@
       "Jeff Lei Liang"
     ],
     "published_at": "2026-12-08T00:00:00+00:00",
+    "submitted_at": "2026-12-16T00:00:00+00:00"
+  },
+  "2612.07945": {
+    "id": "2612.07945",
+    "title": "CutTex: Sharp Heat Kernel Textures via Learnable Cuts and Heights",
+    "summary": "Heat Kernel Textures (HKTex) represents mesh appearance directly on the surface using learnable anisotropic heat kernels, avoiding UV seams and parameterization distortion. However, their approximately elliptical footprints and gradually decaying responses leak color across sharp boundaries, resulting in blur and artifacts. HKTex uses signed color residuals to compensate for this leakage, but doing so can trigger chains of compensatory updates among overlapping kernels, propagating errors into surrounding regions; clamping out-of-range RGB values further blocks gradients. We introduce CutTex, which learns a cut line for each kernel to cut away unwanted color influence and capture sharp transitions in text, barcodes, and high-contrast graphics. Instead of signed color residuals, CutTex blends directly learned RGB colors in [0,1]. To retain flexible control over this blend, we introduce learnable virtual heights: higher kernels suppress lower kernels' color contributions, providing layer-like control without changing geometry. We adapt HKTex's optimization to the augmented kernels and store cut parameters only for kernels that use them, limiting storage overhead. Experiments demonstrate improved reconstruction quality on both objects with sharp texture boundaries and general textured objects. Our code is publicly available at https://github.com/lhyfst/CutTex.",
+    "authors": [
+      "Heyuan Li",
+      "Xiaoning Huang",
+      "Shujian Yu",
+      "Fan Yang",
+      "Xiao Cao",
+      "Haolin Liu",
+      "Chunchao Guo",
+      "Yuda Qiu",
+      "Xiaoguang Han"
+    ],
+    "published_at": "2026-12-04T00:00:00+00:00",
     "submitted_at": "2026-12-16T00:00:00+00:00"
   },
   "2612.22942": {
@@ -18855,244 +19080,6 @@
       "Yu Qiao"
     ],
     "published_at": "2026-11-23T00:00:00+00:00",
-    "submitted_at": "2026-11-24T00:00:00+00:00"
-  },
-  "2611.30207": {
-    "id": "2611.30207",
-    "title": "What Makes Good Data for Training Coding Agents? A Systematic Study on SWE-Gym",
-    "summary": "Reinforcement learning (RL) trains coding agents on software tasks whose hidden tests decide the reward, yet task collections check these tests only against the reference fix. We ask what makes a task good training data, focusing on the correctness of its reward labels. We audit SWE-Gym with two LLM families, and a suspected error counts only if execution reproduces it. We find that unsolved often means mislabelled: 74% of the tasks that a 9B base model never solves have a test that rejects correct fixes (a false negative), versus 20% of those it sometimes solves. We repair or remove such tasks, and the audited tasks that remain train better policies. At equal size and matched difficulty, models trained on them score 2.4 and 2.7 points higher on held-out tasks from SWE-bench Verified and SWE-bench Pro than models trained on the original tasks, whereas simply dropping the never-solved tasks shows no such gain. We further find that wrong patches that pass (false positives) make up about a quarter of all passing patches, and that new tests that catch a quarter of them do not change held-out scores detectably. A pass rate shows whether a task yields reward, not whether that reward is right, so the reward labels themselves must be checked. To this end, we release SWE-Gym-Verified with its 1,087 audited tasks, every verdict with its executed evidence, our training sets, and the full audit pipeline.",
-    "authors": [
-      "Yikai Zhang",
-      "Mai Xu",
-      "Yunbei Zhang",
-      "Qirui Jin",
-      "Kenan Li",
-      "Yuwen Jia",
-      "Jinwei Yao",
-      "Xiangyu Zhang",
-      "Jielun Tan",
-      "Jin Pan",
-      "Zijian Jin",
-      "Xiao Sun"
-    ],
-    "published_at": "2026-11-23T00:00:00+00:00",
-    "submitted_at": "2026-11-24T00:00:00+00:00"
-  },
-  "2611.30157": {
-    "id": "2611.30157",
-    "title": "UUBench: Understanding the Unspoken toward Full-Duplex Multimodal Interaction",
-    "summary": "Effective real-time, full-duplex multimodal interaction requires systems to understand not only what users say, but also the communicative needs conveyed through prosody, facial expressions, gestures, and context, and to generate audiovisual responses that appropriately address those needs. Existing evaluations offer limited insight into whether systems translate an understanding of such unspoken needs into effective responses. We introduce UUBench, a benchmark for assessing how well multimodal interactive systems Understand the Unspoken intent and address users' implicit communicative needs. The inherent subjectivity of implicit intent inference poses a key challenge for evaluation. To address this, we introduce Process-Oriented Scoring, which grounds the assessment of intent fulfillment in observable auditory and visual cues, such as prosody and gestures. Rather than relying solely on a single overall score, it evaluates how well a response addresses the communicative needs conveyed by each applicable primitive dimension. We aggregate the dimension-level scores according to each dimension's relevance to the annotated evidence. Beyond intent fulfillment, Outcome-Oriented Scoring evaluates the naturalness, appropriateness, and human-likeness of the reply itself under audio-only, visual-only, and audiovisual conditions. To make these judgments traceable to observable evidence, we propose a Fact-Grounded Scoring JEV module, which uses structured, timestamped audiovisual observations of the user and the digital human's reply to assess one dimension or criterion at a time. UUBench provides a foundation for assessing whether multimodal interactive systems respond effectively to meaning beyond literal wording, supporting progress toward context-aware, real-time, full-duplex interaction.",
-    "authors": [
-      "Ye Pan",
-      "Chenfei Liao",
-      "Bin Ren",
-      "Hanqian Li",
-      "Haocong He",
-      "Jialei Chen",
-      "Jinlin He",
-      "Kunyu Peng",
-      "Mengyu Jin",
-      "Shijie Li",
-      "Wenqian Cui",
-      "Yuanqi Yao",
-      "Yuqian Fu",
-      "Kailong Ruan",
-      "Yuan Gao",
-      "Wei Wang",
-      "Xuming Hu",
-      "Irwin King",
-      "Nicu Sebe",
-      "Xu Zheng"
-    ],
-    "published_at": "2026-11-23T00:00:00+00:00",
-    "submitted_at": "2026-11-24T00:00:00+00:00"
-  },
-  "2611.30075": {
-    "id": "2611.30075",
-    "title": "Context-Grounded Skill Internalization for Vision-Language Agents",
-    "summary": "Skill internalization offers a way for agents to learn useful behaviors from skills and use them without explicit guidance in context at inference time. A common approach is to generate demonstration trajectories with the skill in context and then fine-tune the same model on its own trajectories with the skill removed. However, this leads to the problem that the model may learn to reference the removed skill, which we named as context misalignment (CoMi). In this work, we first analyze agent behaviors related to CoMi under this common pipeline. Across ALFWorld, WebShop, and ARC-AGI-1, skill-removed fine-tuning consistently results in CoMi: 12.2-46.0% of test trajectories reference the removed skill. To address this problem, we develop Context-Grounded Skill Internalization (CGSI). CGSI uses a sentence detector to identify unsupported references and then masks or rewrites the selected sentences before fine-tuning. Experimental results demonstrate the effectiveness of CGSI and reveal two key findings. (i) Compared with directly fine-tuning with the skill removed, CGSI reduces CoMi at test time by 72.5-94.6% while preserving task success. (ii) Compared with existing reinforcement learning-based skill-internalization baselines, CGSI achieves comparable performance with substantially less training time. CGSI also significantly reduces processing costs compared with large-scale trajectory auditing and correction.",
-    "authors": [
-      "Jinlin Liu",
-      "Yumeng He",
-      "Qihan Huang",
-      "Kevin Qinghong Lin",
-      "Han Peng"
-    ],
-    "published_at": "2026-11-23T00:00:00+00:00",
-    "submitted_at": "2026-11-24T00:00:00+00:00"
-  },
-  "2611.30013": {
-    "id": "2611.30013",
-    "title": "3AGameFactory-Motion: Agentic Rigging and Reliable Complex Motion Generation for Diverse 3D Assets",
-    "summary": "Animating arbitrary 3D assets from instructions requires both structural inference and motion control, yet existing motion benchmarks mostly cover conventional human or animal skeletons with simple instructions. We introduce DivDynBench, which evaluates rigging and motion generation across six morphology categories, with instructions requiring multi-phase part coordination and explicit timing, angle, repetition, and trajectory constraints. With large language models, we systematically compare three common paradigms: specialized motion generation, video generation followed by motion recovery, and direct agent-driven generation. We analyze their control capabilities, cross-morphology adaptability, and generation costs. Guided by this comparison, we propose an Agentic Motion Framework in which an agent writes compact parametric skeleton and motion programs, and a deterministic executor performs rigging, kinematic solving, and geometric correction. Compact parameter control reduces generation overhead and improves rigging reliability and motion-control accuracy, providing practical guidance for deploying complex 3D motion generation.",
-    "authors": [
-      "Bohan Zeng",
-      "Kaixin Zhu",
-      "Yifan Yang",
-      "Dongge Yu",
-      "Zihao Wu",
-      "Yifan Dai",
-      "Zhou Liu",
-      "Junbo Niu",
-      "Xiaochen Ma",
-      "Shiran Ge",
-      "Zimo Meng",
-      "Junzhu Liang",
-      "Huanyao Zhang",
-      "Jinhang Liu",
-      "Tianqi Xiao",
-      "Jinhao Zhang",
-      "Tianyi Bai",
-      "Zhixiong Zeng",
-      "Penghao Zhao",
-      "Yuanbo Peng",
-      "Key Zhang",
-      "Wentao Zhang"
-    ],
-    "published_at": "2026-11-23T00:00:00+00:00",
-    "submitted_at": "2026-11-24T00:00:00+00:00"
-  },
-  "2611.30011": {
-    "id": "2611.30011",
-    "title": "MORSE: Optimizing Streaming Memory Design via Open-World Auto-Research",
-    "summary": "A streaming video system must decide in a single pass what evidence to retain under bounded frame storage, before it knows which details a future question will require. Recent recursive self-improvement methods automate the design of the harness that stores and retrieves this evidence. They revise the harness in response to failures, but the editor must still devise each repair from its prior knowledge and a predefined set of tools. A failure that recurs across videos, however, may point to a problem that prior work has already addressed. We introduce MORSE (Memory Optimization with Recursive Self-Evolvement), an open-world auto-research framework that uses recurring failures to guide an online search for solutions. Its editor groups failures in training traces by cause, then searches papers, model cards, and code for methods it can adapt or pretrained perception models it can use. When the editor introduces a new perceptual capability, it can also revise how the harness stores and retrieves the resulting evidence for a frozen video-language model. On held-out validation streams, MORSE first selects revisions that improve answer quality, then seeks faster revisions that preserve those gains within a specified tolerance. Across three streaming video benchmarks, MORSE consistently achieves the highest answer accuracy within each frozen-backbone comparison. On OVO-Bench, our Qwen3-VL-8B harness answers queries in 0.30 seconds on average while achieving 75.1% accuracy, 3.1 percentage points ahead of the next-best evaluated harness using the same frozen backbone.",
-    "authors": [
-      "Ce Zhang",
-      "Jianshu Zhang",
-      "Jinxi He",
-      "Xiyuan Yang",
-      "Pan Wang",
-      "Han Liu",
-      "Katia Sycara",
-      "Yaqi Xie"
-    ],
-    "published_at": "2026-11-23T00:00:00+00:00",
-    "submitted_at": "2026-11-24T00:00:00+00:00"
-  },
-  "2611.29897": {
-    "id": "2611.29897",
-    "title": "Motion Mamba 2.0: Autoregressive Diffusion Mamba for Long-Horizon Humanoid Control",
-    "summary": "Long-horizon, real-time controllable motion generation is essential for interactive animation and humanoid robotics, where an agent must respond to changing instructions and spatial goals while moving. Existing autoregressive diffusion methods generate motion incrementally, but bounded attention caches limit access to distant history, while repeated denoising introduces substantial inference overhead. We present Motion Mamba 2.0, a Mamba-based root-body diffusion architecture that integrates local attention, resumable recurrent states, and persistent content memory (PCM) for long-horizon controllable motion generation. PCM transforms compressed motion history from Mamba recurrent states, together with state changes and text-conditioned features, into dynamically updated content slots accessible to local attention. To enable efficient inference, we further develop an execution scheme tailored to this architecture, combining CUDA Graph replay, fused kernels, and execution-flow simplification while preserving the canonical history update. Evaluations on retargeted HiPHI demonstrate accurate terminal control over rollouts of up to 39.52 s, while short-horizon comparisons on BONES Seed and retargeted HumanML3D show that the model also retains strong spatial control and text-motion matching. On an RTX 4090, the optimized execution reduces median complete-window latency from 1685.35 to 276.14 ms, achieving a median paired speedup of 6.138times while preserving identical outputs and committed states in the tested rollouts. Moreover, we conduct extensive real-world evaluation on the Unitree G1, demonstrating sequential text-guided action composition, expressive motion, and interactive locomotion through keyboard and mouse control.",
-    "authors": [
-      "Yue Huang",
-      "Tianshan Zhang",
-      "Zeyu Zhang",
-      "Jayeon Kang",
-      "Akide Liu",
-      "Sungjoon Choi",
-      "Dacheng Tao",
-      "Hao Tang"
-    ],
-    "published_at": "2026-11-23T00:00:00+00:00",
-    "submitted_at": "2026-11-24T00:00:00+00:00"
-  },
-  "2611.27689": {
-    "id": "2611.27689",
-    "title": "Embodied-Harness: Towards Recursive Self-Improvement for Robotic Manipulation",
-    "summary": "Vision-language model (VLM)-based agents offer a promising approach to robotic manipulation, yet remain limited by inadequate memory organization, uncertain failure attribution, and limited reuse of execution experience. We propose Embodied-Harness, a dual-agent framework that improves manipulation by refining the execution harness without updating model parameters. The Actor interacts with the environment through a robot-control interface, while the Reflector converts execution evidence into reusable operational guidance. Hierarchical Memory Architecture maintains short-term execution context and long-term experiential knowledge to support execution and reflection. Evidence-based Experience Reflection grounds failure diagnosis in observed interactions, while Recursive Harness Self-Improvement refines operational guidance across successive attempts. Experiments on RoboTwin 2.0, RoboSPA, and RMBench demonstrate the effectiveness of Embodied-Harness in generalization under environmental variations, spatial reasoning, long-horizon planning, and memory-dependent manipulation. Our method achieves success rates of 82.4%, 76.7%, and 94.4% on the three benchmarks, respectively. Real-world evaluation further yields an average success rate of 96.7% across three manipulation tasks. These results highlight the potential of Embodied-Harness to improve robotic manipulation through experience-driven harness self-improvement.",
-    "authors": [
-      "Zhenxuan Fan",
-      "Zhuoya Wang",
-      "Yuqian Yuan",
-      "Wenqiao Zhang",
-      "Juncheng Li",
-      "Jun Xiao",
-      "Siliang Tang",
-      "Yueting Zhuang"
-    ],
-    "published_at": "2026-11-23T00:00:00+00:00",
-    "submitted_at": "2026-11-24T00:00:00+00:00"
-  },
-  "2611.27494": {
-    "id": "2611.27494",
-    "title": "Typhoon OCR 2: From Thai Document Transcription to Multilingual, Multi-Task OCR",
-    "summary": "Typhoon OCR 1.5 focused on reading Thai documents. However, in real-world workflows, users often need to extract specific information or preserve the structure of an entire page for further processing. Typhoon OCR 2 handles both tasks in a single model, with prompt-driven extraction and structured full-page parsing. Full-page parsing covers Thai, English, and Chinese. We release compact 2B and 0.8B models adapted from open document parsers through supervised fine-tuning on curated Thai and public multilingual data, followed by Group Relative Policy Optimization (GRPO) with task rewards and a rule penalizing unfinished responses. Among evaluated open models, Typhoon OCR 2 2B scores highest on Thai MDPBench (80.7 versus 68.9 for Typhoon OCR 1.5) and on ThaiOCRBench (59.91 versus 40.45), which covers recognition, extraction, and document understanding. The 2B model remains close to its base on English olmOCR-bench (84.7 versus 84.4) and on OmniDocBench, which evaluates English and Chinese together (90.97 versus 91.03). On MDPBench, GRPO reduces the mean share of pages with repetition loops for the 2B model from 3.2% to 0.7%, with a smaller and statistically uncertain score gain for the 0.8B model. We release the model weights, Python package, and evaluation suite.",
-    "authors": [
-      "Surapon Nonesung",
-      "Natapong Nitarach",
-      "Sittipong Sripaisarnmongkol",
-      "Kunat Pipatanakul",
-      "Warit Sirichotedumrong"
-    ],
-    "published_at": "2026-11-23T00:00:00+00:00",
-    "submitted_at": "2026-11-24T00:00:00+00:00"
-  },
-  "2611.26216": {
-    "id": "2611.26216",
-    "title": "Frontier models need only one text to unmask its human or AI author",
-    "summary": "Given a single text and a simple zero-shot prompt (no web access, tools, candidate lists, or writing samples), frontier models can answer \"who wrote this?\" at three increasingly specific levels: (1) whether an AI or human wrote it, (2) if an AI, which lab, and (3) if a human, often exactly who. The latest models (Claude Fable 5.2, GPT-6.1 Sol, Gemini 4 Carbon) match trained detectors like Pangram while also explaining their predictions in natural language, and Opus 5.5 names the correct lab for 98% of texts generated by models from Anthropic, OpenAI, and Google. Most strikingly, Fable 5.2 correctly names the author of 55% of 15K anonymous ICML 2020 reviews that were never made public, and identifies the username behind 69% of comments from active Redditors (with >500 posts over the last year). Accuracy depends on exposure to an author's writing in pretraining data and on reasoning effort, and simply asking a model how familiar it is with someone predicts whether it can identify their writing. For anyone who has published enough writing online, frontier models present a greater threat to anonymity than commonly assumed, and defenses are limited.",
-    "authors": [
-      "Atrey Desai",
-      "Deniz Bölöni-Turgut",
-      "Ty Brassington",
-      "Minjoon Choi",
-      "Jenna Russell",
-      "Rishanth Rajendhran",
-      "Bradley Emi",
-      "Hila Gonen",
-      "Hal Daumé III",
-      "John Wieting",
-      "Marzena Karpinska",
-      "Mohit Iyyer"
-    ],
-    "published_at": "2026-11-23T00:00:00+00:00",
-    "submitted_at": "2026-11-24T00:00:00+00:00"
-  },
-  "2611.29723": {
-    "id": "2611.29723",
-    "title": "ApexID: Hierarchical Learning for Multi-Species Animal Re-Identification",
-    "summary": "Animal re-identification (Re-ID) must distinguish individuals across species and capture conditions. We introduce ApexID, a hierarchical SphereFace2-based loss that integrates global identity discrimination with balanced animal-category supervision. Using 132,533 images curated from 19 public datasets, we evaluate three model families and four objectives on four external datasets with observation-aware retrieval protocols. ApexID achieves a dataset-averaged Rank-1 accuracy of 64.89% with ConvNeXt-Small and an mAP of 32.54% with MIEW-ID, outperforming their pretrained reference models. On elephants, a category absent from animal Re-ID training, our ConvNeXt-Small variant achieves the highest retrieval performance among the fourteen evaluated configurations. Scores vary by backbone and dataset, and open-set evaluation reveals remaining discovery challenges. These findings support hierarchical category-identity learning to improve transfer to unseen datasets and species.",
-    "authors": [
-      "Seifeldin Elkerdany",
-      "Mohamed ElBassat",
-      "Gamal Abouelhamd",
-      "Assem Elkady",
-      "Jana Ghoneim",
-      "Matin Mahmood",
-      "Abigail Allen Martin",
-      "Gerard de Melo",
-      "Antonio Rueda-Toicen"
-    ],
-    "published_at": "2026-11-22T00:00:00+00:00",
-    "submitted_at": "2026-11-24T00:00:00+00:00"
-  },
-  "2611.29619": {
-    "id": "2611.29619",
-    "title": "Wactorz: Self-Writing LLM Agents That Discover, Repair, and Migrate at the Edge",
-    "summary": "Most LLM agent frameworks build a crew that runs a task and exits. Physical environments (e.g., homes, labs, factory floors) need agents that stay up for months, survive their own bugs, and run on whatever hardware is already next to the sensors. We present Wactorz, an open-source runtime in which LLM-generated agents are long-lived, supervised actors: a planner turns a chat request into Python, compiles it into a new actor at runtime, and a supervisor restarts that actor alone, with its state intact, when it crashes. All coordination rides on MQTT, so agents can be spawned on, and live-migrated between, edge nodes such as a Raspberry Pi, and every internal event is a topic external systems can subscribe to. The recorded demo builds a camera-to-lamp automation from one chat request, adds a second agent that is auto-wired to the first by topic and carries a deliberate division-by-zero, watches that agent repair its own code without losing its count, then deploys a fresh Raspberry Pi node and live-migrates the agent onto it, in under four minutes of wall-clock time and \\$0.13 of model usage. This extended version adds what the two-page demonstration paper could not: the Wiring view of the topic graph, Wactorz as a library for hand-written agents, how trained models are stored, sent to nodes and replaced, the security model, and the system's limitations.",
-    "authors": [
-      "Panagiotis Kasnesis",
-      "Lazaros Toumanidis",
-      "Amalia Contiero Syropoulou",
-      "Christos Chatzigeorgiou"
-    ],
-    "published_at": "2026-11-22T00:00:00+00:00",
-    "submitted_at": "2026-11-24T00:00:00+00:00"
-  },
-  "2611.29590": {
-    "id": "2611.29590",
-    "title": "KernelShift: Benchmarking Kernel Optimization Across Evolving Hardware",
-    "summary": "Efficient AI computation depends on hardware that evolves over time, shifting the strategies needed to implement performant code. For CPU kernels, a key evolving factor is the set of available architectural extensions, which expose specialized hardware instructions that change the techniques used to optimize kernels. We study how effectively coding agents use these new, potentially unfamiliar extensions to write fast code. We introduce KernelShift, a benchmarking pipeline and a set of environments for evaluating coding agents in kernel optimization across evolving CPU architectures. Its agent-assisted, human-verified pipeline turns code repositories into benchmark instances, and its environments let agents optimize code with feedback from the target hardware. Using this pipeline, we construct 99 kernels from real-world, actively developed repositories (ncnn, llama.cpp, Arm SIMD Loops, and KleidiAI), including inference workloads derived from real model executions. KernelShift supports incorporating new kernels and hardware configurations as libraries and processors evolve. We evaluate agents with proprietary and open-weight models across progressively newer architectural extensions (Arm Neon, SVE, SVE2, and SME2), examining how performance changes as hardware evolves. On established extensions, agents beat the auto-vectorized compiler everywhere (2.4-19.8x) and exceed general-purpose libraries such as ncnn (getting up to 2.74x over its Neon kernels), but fall behind Arm's hand-tuned KleidiAI kernels (0.70x). In end-to-end inference of two LLMs, agent-written kernels achieve a 1.3-1.6x prefill speedup over llama.cpp's fast path. However, current agents do not yet reliably adapt to new extensions that require unfamiliar programming models, such as SME2's matrix tiles.",
-    "authors": [
-      "Shuaiwei Huang",
-      "Weihua Du",
-      "Allen Wu",
-      "Ivan Fox",
-      "Manupa Karunaratne",
-      "Yiming Yang",
-      "Sean Welleck"
-    ],
-    "published_at": "2026-11-22T00:00:00+00:00",
-    "submitted_at": "2026-11-24T00:00:00+00:00"
-  },
-  "2611.29473": {
-    "id": "2611.29473",
-    "title": "The norm axiom and factor hyperfields",
-    "summary": "Touchard and the author asked whether every valued hyperfield, in Krasner's sense with the norm axiom, is of the form H_ρ(K): a valued field K read up to relative error ρ. The question turns on the norm axiom. If a valued hyperfield is a quotient K^times/Tcup{0} of a field, the norm axiom forces T=1+m_ρ for a valuation on K. This completes the proof of a published proposition, and it makes the question equivalent to asking whether every Krasner valued hyperfield is such a quotient. For value group Z we prove directly that it is. Without the norm axiom the answer is negative. Layering a hyperfield over a non-trivial ordered abelian group gives a factor hyperfield exactly when the hyperfield itself is one, so Massouros's hyperfields yield hyperfields with a non-trivial valuation, satisfying all the other axioms, that are not factor hyperfields. The general question remains open.",
-    "authors": [
-      "Alessandro Linzi"
-    ],
-    "published_at": "2026-11-22T00:00:00+00:00",
     "submitted_at": "2026-11-24T00:00:00+00:00"
   }
 }
