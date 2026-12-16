@@ -18,6 +18,17 @@
       <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
     </item>
     <item>
+      <title>Operator Language Model: a world model of PDEs with the precision of numerical solvers</title>
+      <link>https://huggingface.co/papers/2612.22806</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.22806</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Juan Diego Toscano</dc:creator>
+      <dc:creator>Qile Jiang</dc:creator>
+      <dc:creator>George Em Karniadakis</dc:creator>
+      <description>&lt;p&gt;Partial differential equations (PDEs) express the laws of nature, which reach us in many forms: written descriptions, sparse measurements, and example solutions. Obtaining PDE solutions from these forms requires experts or large language models (LLMs) to write dedicated code for every problem, a costly and error-prone process. Here we introduce the operator language model (OLM), a world model of PDEs that obtains solutions across 30 families of equations directly from written descriptions, sparse measurements, or a few examples. Trained under a joint-embedding predictive architecture (JEPA), OLM learns an operator latent space that organizes itself by the characteristics of the equations without any labels. Since this space identifies the governing equation of each problem, OLM operates as a predictor-corrector: it returns a fast prediction, which a classical solver then corrects by imposing the identified equation, lowering the error from a few percent to as low as 10^{-11}. This scheme can be read as a Bayesian update, in which the operator latent space is the prior over PDEs and the solver gives the posterior. As a result, OLM reaches solver precision at a small fraction of the time and cost of frontier LLM agents, identifies the equation even when it changes in time, recovers coupled fields that were never observed, and reconstructs experimental flows, from the wake of a cylinder to the motion of cerebrospinal fluid in the brain of a living mouse. These results suggest that AI for the physical world should embed its equations rather than only describe them, combining the reliability of numerical solvers with the accessibility of written descriptions and measurements.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.22806"&gt;arXiv:2612.22806&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.22806"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
       <title>Direct Text-Driven Humanoid Control as Motion Diffusion</title>
       <link>https://huggingface.co/papers/2612.22772</link>
       <guid isPermaLink="false">hf-papers:arxiv:2612.22772</guid>
@@ -570,6 +581,15 @@
       <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
     </item>
     <item>
+      <title>Stochastic Rounding Enables End-to-End Low-Precision Asynchronous RL</title>
+      <link>https://huggingface.co/papers/2612.18291</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.18291</guid>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Lejs Behric</dc:creator>
+      <description>&lt;p&gt;Large language models are increasingly trained and deployed in lower-precision formats such as 4-bit and 8-bit floating point. Yet most public recipes for reinforcement-learning (RL) post-training convert such a model to 16-bit or train adapters on its frozen quantised weights. We show that a model released in a low-precision format can be post-trained with RL end to end in that format: the rollout engines and the trainer&amp;#x27;s forward and backward passes use the low-precision weights, and the result is a model in the release format. The obstacle is a mismatch between the trainer&amp;#x27;s full-precision master weights and the low-precision weights that are served. The usual training-inference diagnostics do not see this mismatch, and it becomes decisive at low precision. Under round-to-nearest, the usual choice, the small updates of RL post-training are lost at 4 bits: the master weights learn, but the served 4-bit weights never change. Stochastic rounding is a simple fix that existing RL frameworks can adopt by changing a single step, the rounding at each weight sync. We train Inkling 2 Mini, a 26B-parameter model released by Thinking Machines in NVFP4 and MXFP8, on agentic terminal tasks with widely used default settings and no hyperparameter tuning. Low-precision RL with stochastic rounding matches 16-bit training on held-out tasks, and its rollout engines hold 2.75x less weight memory and decode about twice as fast. Standard 16-bit recipes have the same problem in a milder form. Stochastic rounding keeps the served model much closer to the trained master weights than round-to-nearest does: measured by KL divergence from the masters, a round-to-nearest copy remains 60-75% as far from them as the untrained model, a stochastically rounded copy only 20-25%. Rounding the same trained weights stochastically rather than to nearest delivers 2-3x the held-out gain, in 16-bit and in the release format.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.18291"&gt;arXiv:2612.18291&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.18291"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
       <title>Continual Facial Deepfake Detection Using Relative Representations</title>
       <link>https://huggingface.co/papers/2612.18270</link>
       <guid isPermaLink="false">hf-papers:arxiv:2612.18270</guid>
@@ -771,6 +791,18 @@
       <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
     </item>
     <item>
+      <title>MinCPSD: Distillation of a Black-Box Model into a Thinking Model with Minimal Contrastive On-Policy Self-Distillation</title>
+      <link>https://huggingface.co/papers/2612.17933</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.17933</guid>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Jiahui Li</dc:creator>
+      <dc:creator>Chenxu Zhang</dc:creator>
+      <dc:creator>Jin Lu</dc:creator>
+      <dc:creator>Fei Dou</dc:creator>
+      <description>&lt;p&gt;The strongest reasoning models are served as black boxes that expose neither token probabilities nor their chains of thought, so distilling them usually means fine-tuning a student on text it did not generate. For a student that already thinks step by step, off-policy imitation disrupts its reasoning process, whereas on-policy self-distillation (OPSD) conditions on a full solution that lies far from the student&amp;#x27;s own failed attempt. We propose MinCPSD, which turns the black-box teacher into a trajectory-level diagnostician. Reading a failed student chain, the teacher locates where reasoning derails (the earliest wrong step for a calculation error, or the earliest commitment to a dead-end approach for an approach error) and writes a few sentences of non-spoiling guidance. A frozen copy of the student conditioned on this guidance, calibrated against a same-problem placebo note to strip prompt-induced shifts, serves as the self-teacher on unguided rollouts. On AIME and HMMT problems where Qwen3-4B with thinking fails all four unforced runs, one round raises pass@4 from 2 (via forced answering) to 13 of 41 (6 to 14 for Qwen3-8B), while SFT collapses and full-solution OPSD reaches 5 and 11 of 41; further rounds reach up to 17 and 20 of 41, and MinCPSD leads in three of four LiveCodeBench settings. Code: https://github.com/jimmylihui/MinCPSD&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.17933"&gt;arXiv:2612.17933&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.17933"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
       <title>PhysHow: Grounding Procedural Knowledge into Physical Experience</title>
       <link>https://huggingface.co/papers/2612.17324</link>
       <guid isPermaLink="false">hf-papers:arxiv:2612.17324</guid>
@@ -815,6 +847,32 @@
       <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
     </item>
     <item>
+      <title>Coarse-to-Sparse Diffusion for Efficient Image and Video Generation</title>
+      <link>https://huggingface.co/papers/2612.10446</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.10446</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Howard Xiao</dc:creator>
+      <dc:creator>Weiwei Wu</dc:creator>
+      <dc:creator>Gordon Wetzstein</dc:creator>
+      <description>&lt;p&gt;Diffusion models have been widely used for visual content generation, but self-attention in diffusion transformers scales quadratically with the number of generated tokens, making it substantially more costly to scale to higher resolutions and longer videos. The power-law spectra of images and videos suggest that diffusion models resolve coarse low-frequency structure early in denoising, with attention increasingly localized as high-frequency details emerge. We propose Coarse-to-Sparse (C2S) Diffusion, a principled framework that accelerates diffusion models by progressively increasing resolution and localizing attention during denoising. To this end, we use the model&amp;#x27;s power spectrum to determine spatiotemporal coarse and sparse schedules with only two hyperparameters. C2S accelerates pre-trained diffusion models training-free by up to 12.8x on images, 7.6x on videos, and 86.6x with few-step distillation, generating faster than one base-model denoising step while maintaining high generation quality. It also accelerates world-action models while maintaining success rate, improves quality and efficiency with post-training, and supports pre-training with an order of magnitude less compute.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.10446"&gt;arXiv:2612.10446&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.10446"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>How Far Can We Compress? On the Limits of KV Caching for Vision-and-Language Navigation</title>
+      <link>https://huggingface.co/papers/2612.06975</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.06975</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Wenhan Jiang</dc:creator>
+      <dc:creator>Jiabao Wu</dc:creator>
+      <dc:creator>Linrui Xu</dc:creator>
+      <dc:creator>Lizheng Zu</dc:creator>
+      <dc:creator>Yue Zeng</dc:creator>
+      <dc:creator>Yanshan Li</dc:creator>
+      <dc:creator>Pan Zhou</dc:creator>
+      <description>&lt;p&gt;Compressing the visual key-value (KV) cache of vision-and-language navigation (VLN) agents involves two decisions: which entries to retain and at what precision to store them. Hybrid methods typically derive both decisions from a single attention-based importance ranking, which assumes that entries worth retaining also deserve higher precision. We find that an entry can be costly to delete yet tolerate low-precision storage. A local analysis explains this mismatch: attention measures how strongly an entry is used, but deletion and quantization alter the entry in different ways. In controlled offline experiments on NaVILA, NaVid, and StreamVLN, matching measured rankings to operations lowers reference-action NLL by 2%-11% compared with reusing the measured deletion ranking, at the same operation counts and bytes. Used as an oracle, these rankings lower NLL by 16%-38% compared with the strongest of five adapted scoring rules, leaving headroom for operation-aware signals. Building on this finding, we introduce OpKV, a training-free method in which attention scores guide deletion and an attention-output reconstruction loss, computed with queries the model has already produced, guides precision allocation. Across 18,372 closed-loop episode executions on R2R-CE and RxR-CE, OpKV retains 95.67%-101.97% of the uncompressed agents&amp;#x27; navigation success rate on all three frameworks at a nominal visual-KV compression of approximately 18x. These results identify operation-specific signals, beyond a shared attention ranking, as a complementary axis for KV-cache compression.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.06975"&gt;arXiv:2612.06975&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.06975"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
       <title>Flux Learns to Write</title>
       <link>https://huggingface.co/papers/2612.06439</link>
       <guid isPermaLink="false">hf-papers:arxiv:2612.06439</guid>
@@ -830,6 +888,21 @@
       <dc:creator>Xiaochen Zhao</dc:creator>
       <dc:creator>Ismini Lourentzou</dc:creator>
       <description>&lt;p&gt;Multimodal Diffusion Transformers (MM-DiTs) jointly attend to image and text tokens, introducing image-to-text feedback and implicit visually grounded semantics, making them promising for unified understanding and generation. However, existing approaches largely expose this capability only through pixel-level grounding and editing, while their reliance on full-sequence text denoising limits coherent long-range reasoning over jointly grounded visual and textual information. Moreover, weak cross-modal coupling limits visual feedback to textual reasoning, leading to semantic misalignment. We propose UniFlux, which adapts a pretrained MM-DiT for multimodal understanding using block-wise discrete flow matching, for long and coherent multimodal reasoning while preserving its generation prior. We further introduce X-GRPO, a cross-modal reinforcement-learning objective that couples separately normalized text- and image-side advantages through positive-gated multiplicative credit, assigning positive rollout credit only when both reasoning quality and image-regeneration fidelity exceed their respective group baselines. Across eleven understanding and generation benchmarks, UniFlux achieves strong performance, with leading results on multiple benchmarks among the evaluated unified models.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.06439"&gt;arXiv:2612.06439&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.06439"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>Agent Memory Scaling Laws for Verified Trainium Kernel Generation</title>
+      <link>https://huggingface.co/papers/2612.04978</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.04978</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Simran Kaur</dc:creator>
+      <dc:creator>Evan Becker</dc:creator>
+      <dc:creator>Benjamin Bowman</dc:creator>
+      <dc:creator>Aditya Golatkar</dc:creator>
+      <dc:creator>Alessandro Achille</dc:creator>
+      <dc:creator>Wei Xia</dc:creator>
+      <dc:creator>Stefano Soatto</dc:creator>
+      <description>&lt;p&gt;Coding agents, while powerful, exhibit the tendency to produce voluminous code artifacts that lead to a lack of trust and reliability. Formal verification methods mitigate this by enforcing that the agent&amp;#x27;s code satisfy a set of predetermined &amp;quot;contracts&amp;quot;, where the code must pass a proof-of-correctness check to be admissible. In the limit, any language model with full support will produce a verified solution given unbounded time. Thus, time-to-solution is the principal metric that distinguishes the quality of agents in the verified setting. We study how this search cost, measured in output tokens, scales with the size of an in-context curriculum and depends on its composition. Our testbed is iterative Trainium kernel generation, using a formal verifier on Rust representations and fixed acceptance checks. Across held-out targets, task-relevant curricula exhibit an approximate power law between curriculum size and log-speedup over the measured range, and outperform generic verified code. According to the theory of stochastic dynamical systems, the power-law exponent provides an empirical estimate of the growth rate of algorithmic mutual information between curriculum and target task as the curriculum grows. Curated curricula reach about a 2.9x output-token speedup over no curriculum; the lowest measured solve cost is 52% lower, including curriculum prefill. To select examples before running the search, we evaluate a score based on how they change the likelihood of the unfinished target program, which strongly predicts downstream speedup. Curriculum also improves solve rates for weaker agents and yields faster executable kernels at a fixed search budget.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.04978"&gt;arXiv:2612.04978&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.04978"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
       <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
     </item>
     <item>

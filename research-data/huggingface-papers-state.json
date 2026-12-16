@@ -12,6 +12,18 @@
     "published_at": "2026-12-14T00:00:00+00:00",
     "submitted_at": "2026-12-15T00:00:00+00:00"
   },
+  "2612.22806": {
+    "id": "2612.22806",
+    "title": "Operator Language Model: a world model of PDEs with the precision of numerical solvers",
+    "summary": "Partial differential equations (PDEs) express the laws of nature, which reach us in many forms: written descriptions, sparse measurements, and example solutions. Obtaining PDE solutions from these forms requires experts or large language models (LLMs) to write dedicated code for every problem, a costly and error-prone process. Here we introduce the operator language model (OLM), a world model of PDEs that obtains solutions across 30 families of equations directly from written descriptions, sparse measurements, or a few examples. Trained under a joint-embedding predictive architecture (JEPA), OLM learns an operator latent space that organizes itself by the characteristics of the equations without any labels. Since this space identifies the governing equation of each problem, OLM operates as a predictor-corrector: it returns a fast prediction, which a classical solver then corrects by imposing the identified equation, lowering the error from a few percent to as low as 10^{-11}. This scheme can be read as a Bayesian update, in which the operator latent space is the prior over PDEs and the solver gives the posterior. As a result, OLM reaches solver precision at a small fraction of the time and cost of frontier LLM agents, identifies the equation even when it changes in time, recovers coupled fields that were never observed, and reconstructs experimental flows, from the wake of a cylinder to the motion of cerebrospinal fluid in the brain of a living mouse. These results suggest that AI for the physical world should embed its equations rather than only describe them, combining the reliability of numerical solvers with the accessibility of written descriptions and measurements.",
+    "authors": [
+      "Juan Diego Toscano",
+      "Qile Jiang",
+      "George Em Karniadakis"
+    ],
+    "published_at": "2026-12-14T00:00:00+00:00",
+    "submitted_at": "2026-12-15T00:00:00+00:00"
+  },
   "2612.22772": {
     "id": "2612.22772",
     "title": "Direct Text-Driven Humanoid Control as Motion Diffusion",
@@ -594,6 +606,16 @@
     "published_at": "2026-12-11T00:00:00+00:00",
     "submitted_at": "2026-12-15T00:00:00+00:00"
   },
+  "2612.18291": {
+    "id": "2612.18291",
+    "title": "Stochastic Rounding Enables End-to-End Low-Precision Asynchronous RL",
+    "summary": "Large language models are increasingly trained and deployed in lower-precision formats such as 4-bit and 8-bit floating point. Yet most public recipes for reinforcement-learning (RL) post-training convert such a model to 16-bit or train adapters on its frozen quantised weights. We show that a model released in a low-precision format can be post-trained with RL end to end in that format: the rollout engines and the trainer's forward and backward passes use the low-precision weights, and the result is a model in the release format. The obstacle is a mismatch between the trainer's full-precision master weights and the low-precision weights that are served. The usual training-inference diagnostics do not see this mismatch, and it becomes decisive at low precision. Under round-to-nearest, the usual choice, the small updates of RL post-training are lost at 4 bits: the master weights learn, but the served 4-bit weights never change. Stochastic rounding is a simple fix that existing RL frameworks can adopt by changing a single step, the rounding at each weight sync. We train Inkling 2 Mini, a 26B-parameter model released by Thinking Machines in NVFP4 and MXFP8, on agentic terminal tasks with widely used default settings and no hyperparameter tuning. Low-precision RL with stochastic rounding matches 16-bit training on held-out tasks, and its rollout engines hold 2.75x less weight memory and decode about twice as fast. Standard 16-bit recipes have the same problem in a milder form. Stochastic rounding keeps the served model much closer to the trained master weights than round-to-nearest does: measured by KL divergence from the masters, a round-to-nearest copy remains 60-75% as far from them as the untrained model, a stochastically rounded copy only 20-25%. Rounding the same trained weights stochastically rather than to nearest delivers 2-3x the held-out gain, in 16-bit and in the release format.",
+    "authors": [
+      "Lejs Behric"
+    ],
+    "published_at": "2026-12-11T00:00:00+00:00",
+    "submitted_at": "2026-12-15T00:00:00+00:00"
+  },
   "2612.18270": {
     "id": "2612.18270",
     "title": "Continual Facial Deepfake Detection Using Relative Representations",
@@ -798,6 +820,19 @@
     "published_at": "2026-12-11T00:00:00+00:00",
     "submitted_at": "2026-12-15T00:00:00+00:00"
   },
+  "2612.17933": {
+    "id": "2612.17933",
+    "title": "MinCPSD: Distillation of a Black-Box Model into a Thinking Model with Minimal Contrastive On-Policy Self-Distillation",
+    "summary": "The strongest reasoning models are served as black boxes that expose neither token probabilities nor their chains of thought, so distilling them usually means fine-tuning a student on text it did not generate. For a student that already thinks step by step, off-policy imitation disrupts its reasoning process, whereas on-policy self-distillation (OPSD) conditions on a full solution that lies far from the student's own failed attempt. We propose MinCPSD, which turns the black-box teacher into a trajectory-level diagnostician. Reading a failed student chain, the teacher locates where reasoning derails (the earliest wrong step for a calculation error, or the earliest commitment to a dead-end approach for an approach error) and writes a few sentences of non-spoiling guidance. A frozen copy of the student conditioned on this guidance, calibrated against a same-problem placebo note to strip prompt-induced shifts, serves as the self-teacher on unguided rollouts. On AIME and HMMT problems where Qwen3-4B with thinking fails all four unforced runs, one round raises pass@4 from 2 (via forced answering) to 13 of 41 (6 to 14 for Qwen3-8B), while SFT collapses and full-solution OPSD reaches 5 and 11 of 41; further rounds reach up to 17 and 20 of 41, and MinCPSD leads in three of four LiveCodeBench settings. Code: https://github.com/jimmylihui/MinCPSD",
+    "authors": [
+      "Jiahui Li",
+      "Chenxu Zhang",
+      "Jin Lu",
+      "Fei Dou"
+    ],
+    "published_at": "2026-12-11T00:00:00+00:00",
+    "submitted_at": "2026-12-15T00:00:00+00:00"
+  },
   "2612.17324": {
     "id": "2612.17324",
     "title": "PhysHow: Grounding Procedural Knowledge into Physical Experience",
@@ -844,6 +879,34 @@
     "published_at": "2026-12-10T00:00:00+00:00",
     "submitted_at": "2026-12-15T00:00:00+00:00"
   },
+  "2612.10446": {
+    "id": "2612.10446",
+    "title": "Coarse-to-Sparse Diffusion for Efficient Image and Video Generation",
+    "summary": "Diffusion models have been widely used for visual content generation, but self-attention in diffusion transformers scales quadratically with the number of generated tokens, making it substantially more costly to scale to higher resolutions and longer videos. The power-law spectra of images and videos suggest that diffusion models resolve coarse low-frequency structure early in denoising, with attention increasingly localized as high-frequency details emerge. We propose Coarse-to-Sparse (C2S) Diffusion, a principled framework that accelerates diffusion models by progressively increasing resolution and localizing attention during denoising. To this end, we use the model's power spectrum to determine spatiotemporal coarse and sparse schedules with only two hyperparameters. C2S accelerates pre-trained diffusion models training-free by up to 12.8x on images, 7.6x on videos, and 86.6x with few-step distillation, generating faster than one base-model denoising step while maintaining high generation quality. It also accelerates world-action models while maintaining success rate, improves quality and efficiency with post-training, and supports pre-training with an order of magnitude less compute.",
+    "authors": [
+      "Howard Xiao",
+      "Weiwei Wu",
+      "Gordon Wetzstein"
+    ],
+    "published_at": "2026-12-07T00:00:00+00:00",
+    "submitted_at": "2026-12-15T00:00:00+00:00"
+  },
+  "2612.06975": {
+    "id": "2612.06975",
+    "title": "How Far Can We Compress? On the Limits of KV Caching for Vision-and-Language Navigation",
+    "summary": "Compressing the visual key-value (KV) cache of vision-and-language navigation (VLN) agents involves two decisions: which entries to retain and at what precision to store them. Hybrid methods typically derive both decisions from a single attention-based importance ranking, which assumes that entries worth retaining also deserve higher precision. We find that an entry can be costly to delete yet tolerate low-precision storage. A local analysis explains this mismatch: attention measures how strongly an entry is used, but deletion and quantization alter the entry in different ways. In controlled offline experiments on NaVILA, NaVid, and StreamVLN, matching measured rankings to operations lowers reference-action NLL by 2%-11% compared with reusing the measured deletion ranking, at the same operation counts and bytes. Used as an oracle, these rankings lower NLL by 16%-38% compared with the strongest of five adapted scoring rules, leaving headroom for operation-aware signals. Building on this finding, we introduce OpKV, a training-free method in which attention scores guide deletion and an attention-output reconstruction loss, computed with queries the model has already produced, guides precision allocation. Across 18,372 closed-loop episode executions on R2R-CE and RxR-CE, OpKV retains 95.67%-101.97% of the uncompressed agents' navigation success rate on all three frameworks at a nominal visual-KV compression of approximately 18x. These results identify operation-specific signals, beyond a shared attention ranking, as a complementary axis for KV-cache compression.",
+    "authors": [
+      "Wenhan Jiang",
+      "Jiabao Wu",
+      "Linrui Xu",
+      "Lizheng Zu",
+      "Yue Zeng",
+      "Yanshan Li",
+      "Pan Zhou"
+    ],
+    "published_at": "2026-12-04T00:00:00+00:00",
+    "submitted_at": "2026-12-15T00:00:00+00:00"
+  },
   "2612.06439": {
     "id": "2612.06439",
     "title": "Flux Learns to Write",
@@ -859,6 +922,22 @@
       "Inderjit S Dhillon",
       "Xiaochen Zhao",
       "Ismini Lourentzou"
+    ],
+    "published_at": "2026-12-03T00:00:00+00:00",
+    "submitted_at": "2026-12-15T00:00:00+00:00"
+  },
+  "2612.04978": {
+    "id": "2612.04978",
+    "title": "Agent Memory Scaling Laws for Verified Trainium Kernel Generation",
+    "summary": "Coding agents, while powerful, exhibit the tendency to produce voluminous code artifacts that lead to a lack of trust and reliability. Formal verification methods mitigate this by enforcing that the agent's code satisfy a set of predetermined \"contracts\", where the code must pass a proof-of-correctness check to be admissible. In the limit, any language model with full support will produce a verified solution given unbounded time. Thus, time-to-solution is the principal metric that distinguishes the quality of agents in the verified setting. We study how this search cost, measured in output tokens, scales with the size of an in-context curriculum and depends on its composition. Our testbed is iterative Trainium kernel generation, using a formal verifier on Rust representations and fixed acceptance checks. Across held-out targets, task-relevant curricula exhibit an approximate power law between curriculum size and log-speedup over the measured range, and outperform generic verified code. According to the theory of stochastic dynamical systems, the power-law exponent provides an empirical estimate of the growth rate of algorithmic mutual information between curriculum and target task as the curriculum grows. Curated curricula reach about a 2.9x output-token speedup over no curriculum; the lowest measured solve cost is 52% lower, including curriculum prefill. To select examples before running the search, we evaluate a score based on how they change the likelihood of the unfinished target program, which strongly predicts downstream speedup. Curriculum also improves solve rates for weaker agents and yields faster executable kernels at a fixed search budget.",
+    "authors": [
+      "Simran Kaur",
+      "Evan Becker",
+      "Benjamin Bowman",
+      "Aditya Golatkar",
+      "Alessandro Achille",
+      "Wei Xia",
+      "Stefano Soatto"
     ],
     "published_at": "2026-12-03T00:00:00+00:00",
     "submitted_at": "2026-12-15T00:00:00+00:00"
@@ -5076,6 +5155,20 @@
     "published_at": "2026-11-22T00:00:00+00:00",
     "submitted_at": "2026-12-09T00:00:00+00:00"
   },
+  "2612.11691": {
+    "id": "2612.11691",
+    "title": "What Verified RL Cannot See",
+    "summary": "Reasoning models first imitate demonstrations and are then trained by reinforcement learning (RL) on their own samples with a verified reward. Because the reward pays only true answers, the second stage is trusted to correct the first. We show that its reward reaches only what the model samples. A group-relative learner takes no gradient from a training prompt's reward until a group of the prompt's rollouts is mixed, some rewarded and some not. We prove that until then the run is identical in distribution to one with no verifier on that prompt, whether the verifier's key is true or wrong, and that an answer of probability p that other prompts do not move takes of order 1/p visits to recover, against log(1/p) for imitation; importance weights on a fixed model's verified outputs keep that order, and per-token ratios shorten it only to 1/varepsilon at a token of probability varepsilon that every verified output needs. This gate protects and traps. Tracing a weak teacher's natural errors through randomized pairs of label files, we find that selection transfers a wrong answer to held-out variants only when the base model produces it within 16 samples (+7.6 against -0.5 points in one round of rejection sampling) or a rollout gives it (+10.6 against +0.6 points over 450 RL steps), and four public RL checkpoints take up the wrong keys of their training file only where their base model already gave them. Yet after distillation on wrong demonstrations, RL on true answers leaves the student 12.4 points behind a randomized control on those prompts (three seeds) and 7.1 to 12.7 points below the base model where the base model always solved them.",
+    "authors": [
+      "Liang Yue",
+      "Lekai Chen",
+      "Eric A. Vance",
+      "Alvaro Velasquez",
+      "Ashutosh Trivedi"
+    ],
+    "published_at": "2026-12-14T00:00:00+00:00",
+    "submitted_at": "2026-12-08T00:00:00+00:00"
+  },
   "2612.11715": {
     "id": "2612.11715",
     "title": "LoopViM: Looped Visual Memory Transformer",
@@ -5140,20 +5233,6 @@
       "Shaofeng Zhang",
       "Ying Shan",
       "Yanyong Zhang"
-    ],
-    "published_at": "2026-12-07T00:00:00+00:00",
-    "submitted_at": "2026-12-08T00:00:00+00:00"
-  },
-  "2612.11691": {
-    "id": "2612.11691",
-    "title": "Imitation Imports a Teacher's Mistakes; Selection Entrenches the Student's Own",
-    "summary": "When one model learns from another, what crosses between them? Correct answers cannot say, because an imported answer looks like one the student already knew. A teacher's mistakes can: each is a tracer with a known owner. We follow teachers' natural mistakes through three routes of post-training (distilling the teacher's reasoning, fine-tuning on the student's own samples that reach the teacher's answers, and reinforcement learning rewarded by those answers) and test each mistake on new versions of its training problem, against a randomized twin whose label is correct. One quantity organizes the results: the probability p with which the student already gives a label. We prove that imitation pulls a label with weight 1-p, hardest where the student never gives it, while every learner that selects among the student's own samples pulls with a weight that vanishes at p=0. Distillation therefore imports mistakes the student never made. Selection cannot import. It entrenches the mistakes a student shares with its teacher, by blocking the correction the rest of the data would deliver, while accuracy holds or rises. Auditing the labels a student partly agrees with removes 79% of the extra wrong labels it keeps on training problems, against 21% for auditing where it disagrees, and cuts +5.0 points more on new problems under RL. Across GSM8K, MATH and code, distillation imports without a sample, while selection acts only on what the student samples.",
-    "authors": [
-      "Liang Yue",
-      "Lekai Chen",
-      "Alvaro Velasquez",
-      "Eric A. Vance",
-      "Ashutosh Trivedi"
     ],
     "published_at": "2026-12-07T00:00:00+00:00",
     "submitted_at": "2026-12-08T00:00:00+00:00"
@@ -18970,99 +19049,6 @@
       "Xin Eric Wang"
     ],
     "published_at": "2026-11-20T00:00:00+00:00",
-    "submitted_at": "2026-11-24T00:00:00+00:00"
-  },
-  "2611.27319": {
-    "id": "2611.27319",
-    "title": "SAVIOR: Sample-efficient Adaptation of Vision-Language Models for OCR Representation",
-    "summary": "Optical Character Recognition (OCR) pipelines and vision-language models exhibit high accuracy on standard OCR and document-understanding benchmarks, yet they systematically underperform on document patterns that are operationally critical in financial workflows. These patterns include vertical or rotated text, logo-embedded vendor names, fine-print regulatory clauses, degraded scans, and complex multi-column layouts. While underrepresented in public datasets, they constitute a substantial portion of real-world failure cases. We introduce SAVIOR, a sample-efficient data curation methodology that targets such high-impact failure scenarios to adapt vision-language models for robust financial OCR. We further propose PaIRS, a structure-aware evaluation metric that measures layout fidelity by comparing pairwise spatial relationships between tokens. Fine-tuning Qwen2.5-VL-Instruct with SAVIOR-Train achieves a word recall of 0.93. When the resulting layout-aware OCR output is used as context for document question answering, it attains an F1 score of 0.89, outperforming both open- and closed-source models such as GPT-4o, Mistral-OCR, PaddleOCR-VL, and DeepSeek-OCR.",
-    "authors": [
-      "Akshata A Bhat",
-      "Sharath Naganna",
-      "Saiful Haq",
-      "Prashant Khatri",
-      "Krishna Chaitanya Reddy Tamataam",
-      "Neha Arun",
-      "Niyati Chhaya",
-      "Pushpak Bhattacharyya"
-    ],
-    "published_at": "2026-11-20T00:00:00+00:00",
-    "submitted_at": "2026-11-24T00:00:00+00:00"
-  },
-  "2611.28158": {
-    "id": "2611.28158",
-    "title": "Measuring and Teaching Language Model Agents to Act on Delayed Consequences",
-    "summary": "Language model agents are increasingly asked to run ongoing multi-day operations rather than finish isolated single-turn tasks. In daily operations, today's choices reshape later observations and cash constraints because empty shelves hide lost walk-in demand, short-shipped customers quietly shrink future orders weeks later, and emergency buying drains working capital. We introduce SMB Bench, a calibrated 90-day wholesale simulator with 18 causally paired tasks and an 859-run frontier trace dataset, to ask what experience and learning signal make an agent better at noticing, attributing, and acting on the delayed consequences of its own decisions in unseen businesses. Across 16 frontier models, only 3 outperform a fixed buying rule; models often record a relevant diagnosis in their notes without changing later purchases in time, showing that diagnosing a problem, changing behavior, and improving a business are separate achievements. To study how experience improves those failures in an open model (Qwen3.8-27B), we used training-business records to identify operational rules and archived frontier quarters as starting states to continue from rather than transcripts to copy. On an unseen test business under identical evaluation instructions, the trained policy followed customer-protection commitments more consistently and reduced severe-loss quarters, while the additional profit benefit remained uncertain. Carrying those commitments through the quarter exposed the cost of fulfilling them, as early-quarter stocking habits left the buyer relying on emergency supply and a deteriorating supplier. The results separate recognizing a delayed effect, acting on it consistently, and coordinating surrounding decisions so that the response improves profit. SMB Bench connects these observations to a learning method by turning archived decisions and their consequences into reusable training experience.",
-    "authors": [
-      "Shardul Bansal",
-      "Seth Schilbe",
-      "Jarrod Barnes"
-    ],
-    "published_at": "2026-11-19T00:00:00+00:00",
-    "submitted_at": "2026-11-24T00:00:00+00:00"
-  },
-  "2611.26863": {
-    "id": "2611.26863",
-    "title": "LLMs Memorize Their Own Hallucinations During Post-Training",
-    "summary": "Reasoning domains have shaped the post-training recipes of frontier models even though they are trained and deployed in domains beyond math and code. In this paper, we study the consequences of directly adopting reasoning-centric training recipes, e.g., the use of outcome-based rewards for reinforcement learning (RL), injection of \"cognitive\" behaviors such as proposing and backtracking from hypotheses in reasoning chains, etc., for knowledge tasks. We hypothesize that these decisions, while useful for reasoning, inadvertently encourage models to memorize hallucinations they themselves generate in their long reasoning chains when trained on knowledge tasks. To study this, we train models with standard post-training, extract their self-generated hallucinations during RL, and track memorization throughout the rest of training. Our experiments on six open models across two model families and two architectures confirm our hypothesis. We find that models' recall of hallucinations reinforced during training increases by 4.83% on average, compared to just 0.17% for self-hallucinations that receive no training signal. In fact, models even memorize false facts that they immediately retract in their reasoning; a backtracking template inherited from reasoning-centric training that has no benefit for knowledge recall. Furthermore, we find that memorization is strongest on the hardest training questions, and rewarding a hallucination makes the model less likely to abstain from it later (by 7.23% on average). Overall, our work identifies and systematically studies a previously unexamined pathway through which models learn hallucinations during training.",
-    "authors": [
-      "Anirudh Atmakuru",
-      "Tanya Goyal"
-    ],
-    "published_at": "2026-11-19T00:00:00+00:00",
-    "submitted_at": "2026-11-24T00:00:00+00:00"
-  },
-  "2611.26745": {
-    "id": "2611.26745",
-    "title": "MomentMem: Memorizing Key Moments for Robot Manipulation",
-    "summary": "Robotic manipulation often requires remembering visual information that is no longer observable, such as the original location of an object. Existing approaches typically rely on full observation histories, which become redundant over long horizons, or text summaries, which may omit precise visual details. We study visual moment memory, the ability to retain such details from key moments for subsequent manipulation. To support this study, we introduce VMBench, a suite of long-horizon manipulation tasks requiring memory of spatial locations, visual appearances, and their associations. We further propose MomentMem, a hierarchical architecture in which a VLM-based memorizer selects keyframes and an executor predicts actions conditioned on the selected memories. This separation enables us to evaluate memory selection alongside closed-loop task success and to study memorizer generalization independently of the executor. On VMBench, MomentMem achieves 49.9% average success, outperforming the strongest evaluated baseline by 31.7 percentage points. Moreover, we find that the memorizer transfers well to unseen appearances zero-shot. It can also adapt to an unseen task with only a few memory annotations, reaching 43.7% success, close to the 44.3% obtained with full memory supervision. Further experiments show competitive performance on RMBench and improvements in real-robot manipulation. These results highlight the value of retaining sparse visual evidence for memory-dependent manipulation. Our code is available at https://github.com/PKU-VaLuE-Lab/MomentMem.",
-    "authors": [
-      "Guangyu Zhao",
-      "Yongchang Zhang",
-      "Ruizhang Jiang",
-      "Zhihong Yu",
-      "Yuhao Zhang",
-      "Tao Wu",
-      "Qimin Zhou",
-      "Kunsong Shi",
-      "Haoran Wen",
-      "Zeyu Zhang",
-      "Yin Li",
-      "Kun Zhan",
-      "Yiwu Zhong"
-    ],
-    "published_at": "2026-11-19T00:00:00+00:00",
-    "submitted_at": "2026-11-24T00:00:00+00:00"
-  },
-  "2611.26516": {
-    "id": "2611.26516",
-    "title": "Plan4D: Generative Plannable 4D Worlds",
-    "summary": "Most world models for future prediction prioritize aestetic quality of generated videos, but offer only weak physical grounding and limited geometric consistency over time, due to the lack of explicit 4D modeling. In this paper, we introduce plan4d, a possible next milestone towards building a generative plannable 4D world model that predicts future RGB videos together with dense 4D geometry, including depth, cameras, point clouds, and scene flow from an observed scene context and text-specified actions. Since training data with paired actions and dense 4D annotations is inherently scarce, plan4d leverages the complementary priors of foundational video generators and 3D reconstructors. Specifically, we propose a model-stitching architecture that couples Depth Anything 3 with LongCat-Video and augments it with an auxiliary DPT head for scene-flow prediction. The resulting model allows us to plan and generate complex, long-horizon, and fine-grained actions in a dynamic 3D scenes, while substantially improving both visual fidelity and geometric accuracy of the generated future videos. Extensive experiments on both synthetic and real-world datasets demonstrate that plan4d achieves state-of-the-art performance in generative 4D modeling of environmental reactions. Project Page: https://fogradio.github.io/plan4d-project",
-    "authors": [
-      "Hangwei Zhang",
-      "Rujing Dang",
-      "Ruimin Lin",
-      "Jiahong Wu",
-      "Xiangxiang Chu",
-      "Chuanxia Zheng"
-    ],
-    "published_at": "2026-11-19T00:00:00+00:00",
-    "submitted_at": "2026-11-24T00:00:00+00:00"
-  },
-  "2611.26389": {
-    "id": "2611.26389",
-    "title": "ViDecide: Teaching Video Diffusion Models to Reason and Plan Step by Step",
-    "summary": "Current leading video generation models can synthesize highly realistic videos, while still frequently violating physical and logical constraints in multi-step reasoning and planning, even after training with large-scale reasoning data or existing diffusion RL methods. We attribute these failures to the conventional video training paradigm, which treats a solution as a fixed-length clip rather than a chain of decisions. We present ViDecide, a decision-centric framework that trains video diffusion models to predict state transitions causally and decide when to stop, with a decision-focused training schedule. We further propose Corrective Fine-tuning (CFT), which corrects failed decisions by mapping their noise to the model's own successful continuations, achieving stable improvement without policy-gradient optimization. Across abstract games, planning tasks, and a new benchmark of multi-step robot planning, ViDecide achieves an average strict success rate of 83.8%, far above 23.3% for standard fine-tuning and 67.8% for the strongest prior method, and generalizes to larger puzzles and unseen layouts. Our framework therefore unlocks greater potential for video generation models as reliable reasoners and planners in the visual world. Project page: https://kevin-thu.github.io/ViDecide.",
-    "authors": [
-      "Kaiwen Zhang",
-      "Yiming Gao",
-      "Zeqi Xiao",
-      "Xintao Wang",
-      "Pengfei Wan",
-      "Kun Gai",
-      "Xingang Pan"
-    ],
-    "published_at": "2026-11-19T00:00:00+00:00",
     "submitted_at": "2026-11-24T00:00:00+00:00"
   }
 }
