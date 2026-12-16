@@ -10,6 +10,42 @@
     "published_at": "2026-12-15T00:00:00+00:00",
     "submitted_at": "2026-12-16T00:00:00+00:00"
   },
+  "2612.25075": {
+    "id": "2612.25075",
+    "title": "Theta: A Foundation Model of Neural Networks",
+    "summary": "Today's neural networks learn from text, images, or code. We introduce Theta, a foundation model that learns from neural networks themselves by encoding and decoding their weights directly. Theta is a family of transformer autoencoders (200M, 1B, and 3B parameters), each pretrained without labels on 170B weight tokens from 50,000 open-weight models, which we curate from a pool of more than 3.2 million models on Hugging Face. It compresses the weights of an arbitrary network 2x into a smooth, differentiable latent space and decodes latents back into functional weights. Although Theta is only pretrained with a reconstruction objective, it shows several capabilities out of the box: (i) Embedding, (ii) Reconstruction and refinement, and (iii) Latent optimization. Larger Theta models are better on most tasks, and at equal compute a larger model helps more than more training tokens.",
+    "authors": [
+      "Boris Knyazev",
+      "Urban Lutz",
+      "Damian Falk",
+      "David Jin",
+      "Aron Asefaw",
+      "Léo Meynent",
+      "Moritz Grävinghoff",
+      "Tobias Ettling",
+      "Konstantinos Tzevelekakis",
+      "Rico Städeli",
+      "Damian Borth"
+    ],
+    "published_at": "2026-12-15T00:00:00+00:00",
+    "submitted_at": "2026-12-16T00:00:00+00:00"
+  },
+  "2612.25016": {
+    "id": "2612.25016",
+    "title": "IDEdit: IDentity-Preserving Post-Training for Faithful Video Editing",
+    "summary": "Instruction-based video editing requires executing the desired transformation while preserving the underlying content, structure, and motion of the source video. However, existing evaluation and reward signals struggle to distinguish intended edits from unintended changes. Vision-language models often overlook subtle spatial and temporal distortions, while pixel-based metrics penalize legitimate appearance transformations. To address these limitations, we introduce IDEdit, a task-aware, 4D-informed preservation score that explicitly evaluates regional appearance preservation and spatiotemporal structural consistency. By leveraging spatial masking, monocular depth estimation, and optical flow, IDEdit provides preservation signals that remain reliable under substantial appearance transformations. Moreover, beyond evaluation, we leverage these signals to improve video editing through preservation-guided data curation and reinforcement fine-tuning (RFT), where our 4D preservation score serves as a reward alongside instruction-following feedback. Across roughly 2,000 edited videos, IDEdit achieves the highest preservation failure detection AUROC among automatic metrics (0.835 overall), while showing stronger alignment with human preservation judgments across local and global edits. At the same training budget of 200K video pairs, filtering with IDEdit raises Kiwi-Edit's FiVE-Bench editing accuracy from 42.4% to 58.2% and reduces perceptual error in unedited regions. As an RFT reward, IDEdit nearly halves structure distance relative to base Kiwi-Edit (85.48 to 43.57). Human evaluators also favor the resulting edits for preservation, with a net preference margin of 35.8 percentage points over the base model.",
+    "authors": [
+      "Yidong Huang",
+      "Subhojyoti Mukherjee",
+      "Krishna Kumar Singh",
+      "Trung Bui",
+      "Branislav Kveton",
+      "Yong Jae Lee",
+      "Mohit Bansal"
+    ],
+    "published_at": "2026-12-15T00:00:00+00:00",
+    "submitted_at": "2026-12-16T00:00:00+00:00"
+  },
   "2612.24999": {
     "id": "2612.24999",
     "title": "Hierarchical Policy Learning for Dexterous Manipulation: Status and Future",
@@ -572,6 +608,20 @@
       "Xiaoguang Han"
     ],
     "published_at": "2026-12-04T00:00:00+00:00",
+    "submitted_at": "2026-12-16T00:00:00+00:00"
+  },
+  "2612.22969": {
+    "id": "2612.22969",
+    "title": "SkillRefiner: Offline Skill Refinement from Historical Agent Traces",
+    "summary": "Skills capture procedural knowledge that helps agents solve complex tasks. Existing skill-refinement methods improve these instructions by generating new rollouts with candidate skills, which can be costly or impractical when environments are not replayable or supervision arrives only after deployment. We introduce SkillRefiner, an offline method that refines deployed agent skills from historical execution traces and observed outcomes. SkillRefiner summarizes long trajectories, clusters recurring behaviors and failure modes, and derives targeted edits from each cluster. Successful clusters reinforce effective behavior, while failure clusters produce guardrails and procedural corrections that are checked against supporting evidence. We evaluate SkillRefiner on spreadsheet manipulation, mathematical reasoning, and production pull-request review. SkillRefiner improves over both LLM- and human-authored skills across all settings while using 1.4-42x fewer refinement tokens than competing refinement methods.",
+    "authors": [
+      "Anirudh Khatry",
+      "Calvin Smith",
+      "Greg Durrett",
+      "Isil Dillig",
+      "Graham Neubig"
+    ],
+    "published_at": "2026-09-30T00:00:00+00:00",
     "submitted_at": "2026-12-16T00:00:00+00:00"
   },
   "2612.22942": {
@@ -18983,53 +19033,6 @@
       "Zhiqi Shen",
       "Hongsheng Li",
       "Xingang Pan"
-    ],
-    "published_at": "2026-11-23T00:00:00+00:00",
-    "submitted_at": "2026-11-24T00:00:00+00:00"
-  },
-  "2611.30581": {
-    "id": "2611.30581",
-    "title": "A Pipeline-Parallel System for Depth-Recurrent Models",
-    "summary": "Depth-recurrent (Looped) models raise effective depth by applying a shared stack of blocks several times. Scaling them usually requires pipeline parallelism, but commonly used interleaved 1F1B is drawn for an acyclic stage graph in which each micro-batch enters each stage once. Once that stack is split across stages, the same stage is visited several times on one micro-batch and later stages feed earlier ones: native 1F1B has no slot for the extra visit, cannot rank a first iteration against a second, and its neighbour-only send/receive order has no back edge to the first stage, so the arrangement stalls or fires out of order. We present Loop-PP, which rebuilds both the timetable and the communication for this cyclic layout. It schedules different iterations of the same stage separately, specializes a 1F1B skeleton into a globally consistent order over those visits, and emits a static instruction stream per rank that separates posting from waiting so communication overlaps local compute. Loop-PP is bit-identical to a single-stage reference. On 8B-60B MoE models, it lowers peak memory by as much as 32.8\\%, and with compute budget fixed, the best observed throughput rises by 12.7\\%.",
-    "authors": [
-      "Yunjia Xi",
-      "Jiarui Qin",
-      "Di Yin",
-      "Xing Sun"
-    ],
-    "published_at": "2026-11-23T00:00:00+00:00",
-    "submitted_at": "2026-11-24T00:00:00+00:00"
-  },
-  "2611.30573": {
-    "id": "2611.30573",
-    "title": "Write, Evolve, Read: Streaming Cameras into a Persistent World State for 4D Occupancy Forecasting",
-    "summary": "4D occupancy forecasting predicts the 3D semantic occupancy of a driving scene seconds ahead. Over a few seconds, the scene changes little while the vehicle moves, so most of the space ahead has already been seen. Sorting the future into unchanged, changed, and unseen space, we find that current camera-based world models fall short on the unchanged part: they fail to hold on to what they have already seen, rather than to forecast what will change. We therefore make what the model has seen its state. PersistWorld streams camera frames into a persistent 3D world state anchored in the scene, writing each frame once instead of rebuilding the state from past frames. The state is learned end to end with the forecast, and an evolver predicts it at any queried time along the ego trajectory. On Occ3D-nuScenes, PersistWorld raises the IoU of the best camera-based world model by 19 points at 1-3 s and by 18 to 24 points up to 8 s, while running more than twice as fast. Code and models: https://github.com/wangzian828/PersistWorld. Project page: https://wangzian828.github.io/PersistWorld",
-    "authors": [
-      "ZiAn Wang",
-      "Tianyi Wang",
-      "Zhihao Chen",
-      "Manni Cui",
-      "Junkai Chen",
-      "ZhiJin Chen",
-      "Ruiqi Liu",
-      "Junfei Wu",
-      "Huanyu Zhang",
-      "Shu Wu"
-    ],
-    "published_at": "2026-11-23T00:00:00+00:00",
-    "submitted_at": "2026-11-24T00:00:00+00:00"
-  },
-  "2611.30495": {
-    "id": "2611.30495",
-    "title": "DexDuet: Learning Contact-Preserving Bimanual Dexterity from Human Demonstrations",
-    "summary": "Human demonstrations provide a rich source of bimanual dexterous skills, yet transferring them to robot hands remains challenging. Existing methods primarily optimize object trajectory tracking, often overlooking how human hands interact with the object. Even with accurate tracking, robots may contact incorrect object parts or slide their fingers, resulting in unstable manipulation. We present DexDuet, a framework that learns contact-preserving bimanual dexterity from a single human demonstration. DexDuet employs two interaction rewards to preserve human hand-object configurations and contacts. To enable coordinated manipulation, we factorize the bimanual policy into two weight-sharing per-hand policies that condition on each other's states. We further propose assisted reference-state initialization (A-RSI), an adaptive curriculum that adjusts object assistance and training starts across demonstration segments to overcome difficult manipulation phases. Across four benchmarks spanning three simulators and five robot embodiments, DexDuet improves object-tracking ADD-AUC by 11 to 41 points over the corresponding baselines while consistently achieving better contact preservation. Notably, among 122 paired runs with comparable object-tracking accuracy, DexDuet preserves the human's contacts better in 117 cases. Code and videos are available at https://rcl-robotics.github.io/Dexduet.io/",
-    "authors": [
-      "Haoran Zhang",
-      "Haokai Ding",
-      "Han Zhou",
-      "Zuxing Lu",
-      "Heng Zhang",
-      "Xingxing Zuo"
     ],
     "published_at": "2026-11-23T00:00:00+00:00",
     "submitted_at": "2026-11-24T00:00:00+00:00"
