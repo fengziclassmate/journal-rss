@@ -6,6 +6,16 @@
     <description>Papers featured on Hugging Face Daily Papers, without topic filtering.</description>
     <language>en</language>
     <item>
+      <title>Estimating LLM Serving Latency Near and Beyond the Training Data</title>
+      <link>https://huggingface.co/papers/2612.25078</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.25078</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Yasmin Moslem</dc:creator>
+      <dc:creator>John D. Kelleher</dc:creator>
+      <description>&lt;p&gt;Choosing hardware for serving a large language model (LLM) requires latency estimates for GPUs and models that have not been measured. In this work, we investigate how the error of such estimates changes when the GPU, the model, or the deployment&amp;#x27;s configuration differs from the training data, and how much one measured run on the target GPU improves them. We predict time per output token (TPOT) with a roofline bound computed from public specifications and with learned corrections to it. We hold out GPUs, GPU families, models, and attention designs from 3,286 runs of the public InferenceX benchmark. We then test the methods blind on five batches of our own measurements on eleven GPUs, released as ServeRoofline-Bench. Near the training data, the learned methods have median TPOT errors of 11.7 to 12.4%, against 68.5% for the bound. On our runs, corrections trained on InferenceX alone overestimate latency on about nine runs in ten. Most InferenceX runs serve large models on four or eight GPUs and stay far below the bound, while most of ours use one or two GPUs and come close to it. Adding 530 of our runs to the InferenceX training data reduces the correction&amp;#x27;s median error from 63.0% to 11.5% on three GPUs absent from all training data, with models that are in our training runs. Scored on held-out InferenceX runs, the same addition significantly lowers the error at three of the six hold-out levels and raises it by 2.7 points at one. With one short run on the target GPU, rescaling the bound gives a median error below 7% in every blind test on NVIDIA GPUs, and 21.7 to 23.3% on AMD MI350X. On our NVIDIA runs, a correction trained on similar runs has a lower median error than the bound alone in every blind test where it was scored. We also release ServeRoofline, a tool that estimates TPOT before a deployment is measured, with or without one run on the target GPU.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.25078"&gt;arXiv:2612.25078&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.25078"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
       <title>Hierarchical Policy Learning for Dexterous Manipulation: Status and Future</title>
       <link>https://huggingface.co/papers/2612.24999</link>
       <guid isPermaLink="false">hf-papers:arxiv:2612.24999</guid>
@@ -481,6 +491,23 @@
       <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
     </item>
     <item>
+      <title>WildTrack3D: Metric 3D Tracking in the Wild</title>
+      <link>https://huggingface.co/papers/2612.12963</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.12963</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Weikai Huang</dc:creator>
+      <dc:creator>Jieyu Zhang</dc:creator>
+      <dc:creator>Sijun Li</dc:creator>
+      <dc:creator>Bowen Wen</dc:creator>
+      <dc:creator>Baicheng Wu</dc:creator>
+      <dc:creator>Gehao Zhang</dc:creator>
+      <dc:creator>Bharath Hariharan</dc:creator>
+      <dc:creator>Zhongzheng Ren</dc:creator>
+      <dc:creator>Ranjay Krishna</dc:creator>
+      <description>&lt;p&gt;To understand the physical world, vision models must reason about objects not just as they appear in individual 2D frames, but as they persist and evolve through 3D space and time. Although it is possible today to track 3D objects by combining 2D tracking methods with single-frame 3D detection, independently estimating geometry in each frame fails to exploit information accumulated across observations. We introduce WildTrack3D, a model for promptable in-the-wild 3D object tracking that maintains both object identity and geometric information over time. WildTrack3D combines a promptable video tracker with a depth-anchored 3D prediction head and an object-centric 3D memory of earlier frames, which keeps the predicted boxes consistent over time. To support training across diverse objects and motion patterns, we introduce WildTrack3D-2M, a collection of 238K videos and 2.29M object tracks from fourteen sources, including four newly constructed datasets. WildTrack3D substantially outperforms the strongest baseline, a promptable 2D tracker whose masks are lifted to 3D boxes with depth in every frame, achieving 37.4 vs. 26.6 3D AUC with depth input on evaluation datasets drawn from training domains and 49.0 vs. 30.5 on datasets excluded from video training. We will release our code, models, and the newly constructed datasets.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.12963"&gt;arXiv:2612.12963&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.12963"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
       <title>Poisson-Kernel Attention Initialization for Sparse MoE Pretraining</title>
       <link>https://huggingface.co/papers/2612.12933</link>
       <guid isPermaLink="false">hf-papers:arxiv:2612.12933</guid>
@@ -491,6 +518,19 @@
       <dc:creator>Guanghe Cao</dc:creator>
       <dc:creator>Jeff Lei Liang</dc:creator>
       <description>&lt;p&gt;Sparse Mixture-of-Experts (MoE) architectures substantially improve language model scaling, but routed experts in shallow layers are observed to stop updating and shrink early in pretraining as expert sparsity grows under AdamW. We address this issue with a simple, hyperparameter-free multi-scale attention initialization based on the Poisson kernel. Given standard rotary attention, our method initializes rotary query-key biases via RoPE&amp;#x27;s frequency hierarchy into local-to-global lookback windows across heads, and rescales each head&amp;#x27;s output projection to match the initial variance of uniform attention. On a 5B-parameter MoE activating 8 of 512 routed experts per token, our initialization reaches the 20k-step validation loss of standard, local-convolution, and auxiliary-loss baselines using 39%, 26%, and 18% fewer tokens, respectively. It also activates attention across all layers and keeps shallow experts actively learning without altering the model architecture or training objective. This approach is motivated by our finding that in bias-free rotary attention, purely positional scoring starts at a zero-gradient saddle point that deeper layers escape first. Once deeper layers monopolize local context, earlier attention layers stay idle and pass only single-token inputs to shallow experts, starving them of learnable signal.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.12933"&gt;arXiv:2612.12933&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.12933"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>State-Aware Adaptive Task Synthesis for Goal-Oriented Multimodal Planning</title>
+      <link>https://huggingface.co/papers/2612.12715</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.12715</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Barry Menglong Yao</dc:creator>
+      <dc:creator>Zaishuo Xia</dc:creator>
+      <dc:creator>Dechen Gao</dc:creator>
+      <dc:creator>Gang Cheng</dc:creator>
+      <dc:creator>Lifu Huang</dc:creator>
+      <description>&lt;p&gt;Goal-oriented multimodal planning aims to predict actions that carry the world from its current state to a desired goal state, where states and actions are represented as video, images or text. However, continuously improving such planners remains challenging: existing approaches rely on either costly simulation environments that suffer from sim-to-real gaps or fixed annotated video datasets that cannot adapt to a planner&amp;#x27;s evolving weaknesses. We propose STAMP, a two-stage proposer-planner co-evolution framework that adaptively synthesizes training tasks to address these limitations. In Stage 1, we optimize the proposer&amp;#x27;s task distribution using two complementary rewards: a difficulty-anchor reward that prioritizes feasible tasks near the planner&amp;#x27;s current capability, and a state-aware reward that identifies tasks whose difficulty stems from insufficient understanding of the underlying world state. In Stage 2, we sample targeted tasks from the adapted distribution and train the planner using a Thought-Action-State format that explicitly models action reasoning and state transitions. By alternating these stages, STAMP progressively adapts its training distribution to the planner&amp;#x27;s evolving capabilities. We evaluate STAMP on five datasets spanning three domains: video-based goal-oriented planning, visual puzzle solving, and embodied robot manipulation. Without directly training the planner on annotated benchmark videos, STAMP consistently outperforms untargeted task synthesis and achieves competitive or superior performance against strong baselines. Ablation studies further demonstrate the contributions of the proposed components and the benefits of iterative co-evolution. These results establish adaptive, state-aware task synthesis as a promising direction for continually improving multimodal planning beyond fixed annotated training datasets.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.12715"&gt;arXiv:2612.12715&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.12715"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
       <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
     </item>
     <item>
