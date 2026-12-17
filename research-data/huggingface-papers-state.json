@@ -1,4 +1,47 @@
 {
+  "2612.25599": {
+    "id": "2612.25599",
+    "title": "Do Loops Count as Reasoning Steps? On the Nature of Recurrence in Pretrained Looped Language Models",
+    "summary": "Looped language models scale test-time computation by repeatedly applying a shared block of Transformer layers. What does each loop compute in a pretrained language model? We examine the next-token predictions and hidden states of open-weight models after each loop and intervene on the hidden states. We find that loops do not generally correspond one-to-one to reasoning steps. A later loop refines an existing prediction far more often than it changes it: in every model it keeps the top-ranked token and raises its probability for 42\\% to 68\\% of generated tokens and replaces it for 3\\% to 22\\%. Gains in reasoning accuracy saturate near the default loop count, and the most likely next token stabilizes whether the hidden state converges, drifts, or cycles. Late loops still build representations for later tokens, which non-looped models build in their early layers. In our experiments, extending a chain of thought (CoT) raises reasoning accuracy more than adding loops at matched compute. Recurrence remains effective when reasoning length is constrained, and it allows the model to generate fewer tokens without losing accuracy. As predictions stabilize early, speculative decoding from early loops reduces latency, and cross-loop KV sharing increases throughput under a memory limit.",
+    "authors": [
+      "Siqi Zhu",
+      "Zhanyang Jin",
+      "Suozhi Huang",
+      "Jiaxuan You"
+    ],
+    "published_at": "2026-12-15T23:06:26+00:00",
+    "submitted_at": "2026-12-17T00:00:00+00:00"
+  },
+  "2612.19947": {
+    "id": "2612.19947",
+    "title": "Knowing When to Stop: Risk-Controlled Internal Stopping for Vision-Language-Action Policies",
+    "summary": "A robot policy can solve a task and then undo its own work. Standard manipulation benchmarks hide this failure by ending an episode as soon as the simulator detects success. We disable this automatic termination and evaluate four pretrained vision-language-action (VLA) policies across 90 tasks. On Meta-World MT50, SmolVLA reaches the goal in 52.6% of episodes but retains it in only 26.8% at the standard horizon. On LIBERO, the gap between goal attainment and retention reaches 12.0-15.1 percentage points (pp) for pi0.5, pi0, and OpenVLA-OFT at twice the standard horizon. Success lasting fewer than 10 consecutive steps accounts for only 1-6% of these regressions. We introduce risk-controlled internal stopping for frozen VLAs. A lightweight head reuses hidden states computed during action generation to predict whether the goal will remain satisfied after a 30-step physical hold. It requires no extra Transformer forward pass and runs in under 0.1 ms on CPU. We calibrate the stopping rule with Learn-then-Test at a 5% risk budget. In live closed-loop trials at the standard Meta-World horizon, conservative calibration raises post-hold success from 26.5% to 35.6%, rescuing 92 episodes at the cost of one premature-stop failure and reducing rollout time by 20.3%. Calibrating for counterfactual harm raises success to 39.8% and reduces rollout time by 32.2%. On LIBERO, stopping improves retention by 0.9-3.5 pp and cuts rollout time by 29.9-35.8% across all three policies at the standard horizon. Under conservative calibration on Meta-World, training on hold outcomes outperforms an otherwise identical instantaneous-success classifier by 2.9-4.9 pp. On unseen tasks, retention improves by 3.9-5.1 pp across all four policy-benchmark pairs. On seen LIBERO tasks, 28 paired comparisons detect no significant retention difference between frozen-policy stopping and LoRA stop fine-tuning.",
+    "authors": [
+      "Zerui Yang",
+      "Quan Xue",
+      "Weikang Guo",
+      "Haolin Ruan",
+      "Chaorui Zhang",
+      "Xiyuan Wang",
+      "Xueyan Niu",
+      "Guangcheng Song",
+      "Weixi Zhang",
+      "Wei Han",
+      "Bo Bai"
+    ],
+    "published_at": "2026-12-12T00:00:00+00:00",
+    "submitted_at": "2026-12-17T00:00:00+00:00"
+  },
+  "2612.25095": {
+    "id": "2612.25095",
+    "title": "Concession Aversion: Why Skeptical Language Model Personas Reject True Claims",
+    "summary": "A skeptical persona can evade a true claim even when a linear readout predicts the truth label from its model's prompt state. We call the failure to acknowledge a correct viewer Concession Aversion. On Russian claims, both a persona-prompted Gemma-4-31B base model and its low-rank adaptation (LoRA) refuted 59/60 myths but affirmed only 34/60 truths. A tagless checking instruction gave correct spoken stance on 120/120 Russian items for both, and on 119/120 and 120/120 English items for the base and adapter. On the BF16 base, replacing the last prompt position at every layer with the state from the checked version of the same claim yielded correct spoken stance on 120/120 Russian and 118/120 English items. In a separate experiment, three flagship models prescribed weight edits from a trained adapter's spectral profile. The highest automatic strict score was 203/240, compared with 200 for a fixed ablation, 196 for base, 194 for the full adapter and 193 for a random mask. No tested weight-edit contrast passed Holm correction. A separate item-specific audit found factual errors in 222 of 3,505 stance-positive legacy replies. Three blinded flagship judges agreed more closely on stance than on explanation factuality (Fleiss' κ=0.937 and 0.513). Checking also shifted the persona's vocabulary, while judges rated checked replies as more natural than neutral stock on this sample.",
+    "authors": [
+      "Petr Shipitsin"
+    ],
+    "published_at": "2026-12-08T00:00:00+00:00",
+    "submitted_at": "2026-12-17T00:00:00+00:00"
+  },
   "2612.25078": {
     "id": "2612.25078",
     "title": "Estimating LLM Serving Latency Near and Beyond the Training Data",
@@ -78,6 +121,25 @@
       "Zhaoxiang Zhang",
       "Bin Zhao",
       "Weinan Zhang"
+    ],
+    "published_at": "2026-12-15T00:00:00+00:00",
+    "submitted_at": "2026-12-16T00:00:00+00:00"
+  },
+  "2612.24939": {
+    "id": "2612.24939",
+    "title": "RehearseBot: Specification-Grounded Rehearsal in Physical Sandboxes for Agentic Manipulation",
+    "summary": "Coding agents iterate rapidly by testing programs in cheap, resettable sandboxes. On a robot, trial and error in the real scene can be costly and irreversible. We introduce RehearseBot, a multi-agent framework that reconstructs observed scenes into physical sandboxes, environments isolated from the real world in which a robot rehearses a program, predicts its outcome, and receives feedback before acting. A shared formal task specification unifies task-relevant modeling, deterministic checks of task conditions and safety constraints during rehearsal, and vision-corroborated progress assessment; fast-slow synchronization updates object poses and asynchronously refines physics to curb drift; and repairs that work become skills for later episodes. We evaluate RehearseBot on eight long-horizon tasks and twelve safety tasks across three simulated benchmarks. On the long-horizon tasks, it achieves 75% task success versus 40% for the strongest baseline, while requiring 27% fewer robot executions per completed subtask than a no-sandbox variant. Formal task specifications improve rehearsal feedback and task success over natural-language specifications in these experiments. On ManiGuard, RehearseBot achieves 68.3% safe success versus 11.7% for the best fine-tuned policy.",
+    "authors": [
+      "Jixin Yan",
+      "Simon Sinong Zhan",
+      "Yiyan Peng",
+      "Feishi Wang",
+      "Changhe Chen",
+      "Xiangyu Shi",
+      "Philip Wang",
+      "Ruohan Zhang",
+      "Manling Li",
+      "Qi Zhu"
     ],
     "published_at": "2026-12-15T00:00:00+00:00",
     "submitted_at": "2026-12-16T00:00:00+00:00"
@@ -319,6 +381,22 @@
     "published_at": "2026-12-14T00:00:00+00:00",
     "submitted_at": "2026-12-16T00:00:00+00:00"
   },
+  "2612.22634": {
+    "id": "2612.22634",
+    "title": "AS1Bench: Evaluating System-One Decisions Across the Agent Lifecycle",
+    "summary": "Agentic systems make numerous local decisions throughout execution, such as skill selection, memory relevance, rubric grading, response verification, and safety checks. The rise of System-One decision models opens new opportunities for agents in both efficiency and effectiveness, but an agent-native benchmark spanning this entire lifecycle is missing. We present AS1Bench, a benchmark organized around the agent lifecycle with a common interface. The benchmark contains 15,696 text items across 8 domains and 80 tasks, with each item typed as categorical selection, binary judgment, or ordinal scoring. The tasks are adapted from established benchmarks, generated from programmatic rules, or extracted from agent trajectories and open-environment rollouts. For dataset quality control, we use two frontier language models to verify items through unanimous agreement, enforcing three-way agreement with reference labels where available. We evaluate 18 open-weight and proprietary decision models, with aggregate accuracy ranging from 44.3% to 76.2% with substantial headroom across both open and proprietary systems. Seventeen of the 18 decision models score lower on agent-native items than on adapted items, with the gap concentrated in long-trajectory completion verification. Multi-step failure localization and execution reflection triggering also remain key bottlenecks. At four matched parameter scales from 2B to 27B, the strongest dedicated decision model exceeds the corresponding direct-output Qwen3.5 judge by 6.0-8.3 percentage points. We release the benchmark, predictions, and scoring code to support evaluation of System-One models for agents.",
+    "authors": [
+      "Zifei Shan",
+      "Yao Zhou",
+      "Haolin Yan",
+      "Dahai Peng",
+      "Lifan Zhao",
+      "Jizhan Fang",
+      "Qian Chen"
+    ],
+    "published_at": "2026-12-14T00:00:00+00:00",
+    "submitted_at": "2026-12-16T00:00:00+00:00"
+  },
   "2612.22573": {
     "id": "2612.22573",
     "title": "360°-JEPA: Latent Prediction Is All You Need",
@@ -471,6 +549,23 @@
     "published_at": "2026-12-12T00:00:00+00:00",
     "submitted_at": "2026-12-16T00:00:00+00:00"
   },
+  "2612.19799": {
+    "id": "2612.19799",
+    "title": "FullDexArt: Full-Body Dexterous Manipulation of Articulated Objects",
+    "summary": "Synthesizing human-object interactions with articulated objects is a challenging task due to the need to coordinate whole-body motion with dexterous manipulation of moving object parts. We present FullDexArt, a pipeline for full-body dexterous manipulation of articulated objects in furnished scenes. Our approach combines an analytical grasp search, guided by an articulation-aware affordance field and a learned wrist comfort model, with learned body pose and motion priors and a deformable hand model simulation for realistic forces and contacts during manipulation. On ParaHome, our pipeline almost triples simulation replay success, achieving 87% compared to 30% with the best baseline. Using our pipeline, we generate a synthetic dataset FullDexArt-Synth with 6.8 hours of interactions spanning 2566 objects across 36 categories and show that it is useful as training data on downstream tasks. Finally, we demonstrate that our grasp synthesis can be adapted to real-world robot grasp planning",
+    "authors": [
+      "Denys Iliash",
+      "Weikun Peng",
+      "Qirui Wu",
+      "Sicheng He",
+      "Unnat Jain",
+      "Rao Fu",
+      "Manolis Savva",
+      "Angel X. Chang"
+    ],
+    "published_at": "2026-12-12T00:00:00+00:00",
+    "submitted_at": "2026-12-16T00:00:00+00:00"
+  },
   "2612.18018": {
     "id": "2612.18018",
     "title": "No More Engine Support Required: Turning Any PyTorch Model into Fast LLM Inference",
@@ -484,6 +579,26 @@
       "Guangrong He",
       "Xupeng Miao",
       "ChonLam Lao"
+    ],
+    "published_at": "2026-12-11T00:00:00+00:00",
+    "submitted_at": "2026-12-16T00:00:00+00:00"
+  },
+  "2612.14252": {
+    "id": "2612.14252",
+    "title": "Follow the BEEP: Belief over Entities for Embodied Spatial Perception",
+    "summary": "We introduce BEEP (Belief over Entities for Embodied Spatial Perception), a spatial model that predicts the state of a scene as a belief over its entities directly from RGB views. Given a query that specifies sets of objects, rooms or cameras, BEEP estimates metric 3D attribute distributions of every matching entity, such as the position, size and orientation of an object, including entities that the views show only in part or not at all. A frozen vision-language model (VLM) agent uses this belief as its single interface for spatial reasoning and active exploration, and the distribution spreads quantify estimation uncertainty, telling it where to look and when to stop. Trained on 3D annotations alone, BEEP leads twelve of thirteen benchmarks of passive spatial question answering, 3D grounding from unposed RGB, and active embodied question answering and goal navigation, including our new BEEP-Bench, and improves on the best prior method by 8.1 points on ReVSI, 5.5 on Multi3DRefer and 24.9 on BEEP-Bench.",
+    "authors": [
+      "Daniel Wang",
+      "Lan Wang",
+      "Yu-Jhe Li",
+      "Ayush Jain",
+      "Phillip Lee",
+      "Ruxiao Duan",
+      "Patrick Rim",
+      "Jui-Hsin Lai",
+      "Leonidas Guibas",
+      "Alex Wong",
+      "Ming-Hsuan Yang"
     ],
     "published_at": "2026-12-11T00:00:00+00:00",
     "submitted_at": "2026-12-16T00:00:00+00:00"
@@ -18905,134 +19020,6 @@
       "Jinglin He",
       "Zhonghua Wu",
       "Chen Change Loy"
-    ],
-    "published_at": "2026-11-23T00:00:00+00:00",
-    "submitted_at": "2026-11-24T00:00:00+00:00"
-  },
-  "2611.30813": {
-    "id": "2611.30813",
-    "title": "HIVE-Bench: Evaluating Patch-Level Visual Representations for Egocentric Robot Manipulation",
-    "summary": "Pretrained vision is a common start for robot learning, but most comparisons still score one pooled vector from a third-person image. Bimanual policies instead read dense patch tokens from cameras on the robot. We introduce HIVE-Bench: one shared flow-matching policy reads 20 encoders from seven families on 24 egocentric bimanual tasks, across adaptation, task sharing, and sweeps of data, model size, and layer. Keeping the patches matters. Averaging each view to one token removes most of the success, adaptation helps every pair we test, and one shared policy keeps most of the success of separate policies at a fraction of the updates. The same tokens are then scored with statistics, state and object readouts, published vision scores, and an inverse-dynamics readout. That readout of the commanded motion is one of the strongest measurements available before a policy is trained. Recognition, depth, and correspondence do not transfer reliably. Fine-tuning can improve the action readout even when other measurements move the other way, and no statistic is stable enough to replace a rollout before any deployment.",
-    "authors": [
-      "Qiwei Liang",
-      "Zhengtu Liang",
-      "Minghao Lai",
-      "Yikeng Chen",
-      "Yiming Wang",
-      "Boyang Cai",
-      "Yuetong Fang",
-      "Taowen Wang",
-      "Baiqiao Yin",
-      "Tianxing Chen",
-      "Yue Chen",
-      "Jiaming Liang",
-      "Guangyu Chen",
-      "Shaolong Zhu",
-      "Daolin Ma",
-      "Renjing Xu"
-    ],
-    "published_at": "2026-11-23T00:00:00+00:00",
-    "submitted_at": "2026-11-24T00:00:00+00:00"
-  },
-  "2611.30771": {
-    "id": "2611.30771",
-    "title": "GameDojo: Benchmarking Real-Time Interactive Agents in Video Games",
-    "summary": "Interactive intelligence requires agents to act on observations and adapt to the consequences of actions. Studying these abilities calls for diverse, challenging tasks under controlled conditions. We introduce GameDojo, a controllable interactive gameplay benchmark of 120 boss encounters across 20 games for evaluating model capabilities, learning algorithms, and agent harnesses. Coding agents reconstruct the environments and write gameplay scripts, producing GameDojo-Data with 600 hours of gameplay trajectories. Experiments reveal substantial challenges for frontier models, especially in real-time interaction. Training on GameDojo-Data brings GameDojo-4B to frontier performance, with the strongest real-time performance. We also find joint training improves individual tasks, and learned policies transfer across bosses. Together, these findings establish GameDojo as a challenging and valuable interactive gameplay benchmark for the community. Our project page is at https://gamedojo-benchmark.github.io/ , and our code is at https://github.com/THUSI-Lab/GameDojo .",
-    "authors": [
-      "Kuan Zhang",
-      "Zhihao Yang",
-      "Yukun Chen",
-      "Xingyilang Yin",
-      "Mingyu Ouyang",
-      "Yue Su",
-      "Xiangnan Wu",
-      "Jiaming Li",
-      "Longze Chen",
-      "Run Luo",
-      "Zirong Chen",
-      "Lu Wang",
-      "Yiming Li"
-    ],
-    "published_at": "2026-11-23T00:00:00+00:00",
-    "submitted_at": "2026-11-24T00:00:00+00:00"
-  },
-  "2611.30737": {
-    "id": "2611.30737",
-    "title": "CCFinance: Reconstructing Financial News Samples from Web Archives",
-    "summary": "Proprietary news archives assign stories to firms, so reproducing a financial study often requires access to both the articles and the vendor's assignments. CCFinance lets researchers reconstruct firm coverage under different selection rules by recording which version of a story was captured, which issuers it names and how often each appears. From 14.8 million English-language records in Fine News, derived from public Common Crawl News, we identify 5.22 million distinct, consistently dated articles with issuer links. Exact reconstruction requires the restricted snapshot and derived artifacts. We compare GLiNER and Stanza on 250 model-labeled article leads and assess issuer links and story focus against blinded model judgments. Estimated precision among 475 accepted links is 96.8%. Among held-out articles with a detected company, requiring three mentions raises subject precision from 31.9% to 66.1%. Across the 2017-2025 panel, the same rule reduces the number of issuer-years with at least 50 qualifying stories from 13,918 to 8,641. Three reimplementations examine volatility tracking, bank networks and overnight returns. In the network study, bank pairs appearing together rose from 177 to 242 across publishers between January and April 2020, but fell from 50 to 35 within Reuters.",
-    "authors": [
-      "Marcus Gawronsky"
-    ],
-    "published_at": "2026-11-23T00:00:00+00:00",
-    "submitted_at": "2026-11-24T00:00:00+00:00"
-  },
-  "2611.30662": {
-    "id": "2611.30662",
-    "title": "WeMM-Ecom: Advancing Multimodal Content Understanding for WeChat E-Commerce",
-    "summary": "We present WeMM-Ecom, a family of multimodal large language models that deliver frontier e-commerce capabilities while achieving state-of-the-art general-purpose performance at their respective scales. The family spans five sizes, from a 0.8B dense model to a 35B mixture-of-experts model with 3B active parameters. Our training pipeline begins with two-stage continued pre-training that progressively raises the proportion of e-commerce data within a diverse multimodal data mixture, followed by hybrid-thinking post-training that combines on-policy distillation and reinforcement learning to support both non-thinking and thinking modes. For evaluation, we construct a comprehensive suite of 28 e-commerce benchmarks (23 in-house and five open-source) covering eight business scenarios and complement it with 64 public general-purpose benchmarks. On the e-commerce suite, WeMM-Ecom-35B-A3B surpasses substantially larger open-source flagship models, including Qwen3.8-Flash-Next, HY4, and DeepSeek-V4.1-Flash. On the general-purpose suite, every WeMM-Ecom model surpasses its similarly sized Qwen3.5 counterpart, with the lightweight variants (e.g., WeMM-Ecom-2B) showing clear advantages over leading lightweight models such as Qwen3.5-2B, MiniCPM-V-4.7-1B, and LFM3-VL-2B. Beyond benchmarks, WeMM-Ecom now powers hundreds of production use cases in WeChat, including catalog management, multimodal product search, and livestream commerce, serving billion-scale requests per day. We publicly release all model weights and detail our data curation, training recipe, and benchmark construction to facilitate future work on domain-specialized multimodal models. We have released the model weights and code to facilitate future research at https://github.com/Tencent/WeMM-Ecom.",
-    "authors": [
-      "Binhui Xie",
-      "Jinmin Li",
-      "Haomiao Tang",
-      "Guangting Wang",
-      "Song Jin",
-      "Jianwei Zhu",
-      "Fengyun Rao",
-      "Jing Lyu"
-    ],
-    "published_at": "2026-11-23T00:00:00+00:00",
-    "submitted_at": "2026-11-24T00:00:00+00:00"
-  },
-  "2611.30637": {
-    "id": "2611.30637",
-    "title": "SWEEP-Bench: Do Embodied Policies Act on the Speed They See?",
-    "summary": "Robot policies must adapt to the speed of moving objects, yet existing benchmarks rarely measure this ability across diverse tasks and speeds. We introduce SWEEP-Bench, a simulation benchmark with 80 conveyor-belt manipulation tasks spanning 16 skill categories, each evaluated at 13 belt speeds (0.10-0.40 m/s). Objects are transported through physical contact with a visibly moving belt. Each task has a static counterpart, and each evaluation episode uses the same randomized scene at all 13 speeds. We fine-tune eight vision-language-action and world-action models on demonstrations spanning the full speed range, comparing observations from the current frame alone with those including two past frames. For six models, the success rate peaks at intermediate speeds, and their failures indicate that they tend to produce actions suited to the average demonstration speed rather than to the actual one. Past frames raise the success rate by 10-40 percentage points for three models, and linear probes show that the belt speed is also most linearly decodable from these three. Adding ground-truth speed input to four of the models improves all of them, and a speed estimated from the images keeps most of this gain. These results show that SWEEP-Bench exposes speed-dependent failures and suggest that past frames help only policies from which the speed is most decodable, such as those pretrained on multiple frames. Project page: https://damin3927.github.io/SWEEP-Bench",
-    "authors": [
-      "Hiroaki Honda",
-      "Koya Sakamoto",
-      "Shu Morikuni",
-      "Yusuke Iwasawa",
-      "Taiki Miyanishi"
-    ],
-    "published_at": "2026-11-23T00:00:00+00:00",
-    "submitted_at": "2026-11-24T00:00:00+00:00"
-  },
-  "2611.30627": {
-    "id": "2611.30627",
-    "title": "From Rewarding What Models Say to How They Think: Attention Process Reward Model for LLM Reinforcement Learning",
-    "summary": "Reinforcement learning (RL) has become an important component in large language models (LLMs). However, existing RL approaches focus on final outputs or textual solution trajectories, leading to coarse-grained rewards and unreliable reasoning. Such paradigms focus mainly on what the model outputs while overlooking how the model internally reasons. Therefore, can we reward how a model thinks internally rather than merely what it says? We first reveal the problem of textual reward aliasing in existing reward modeling approaches. Motivated by this, we propose the Attention Process Reward Model (APRM), which assigns internal rewards based on hidden states and attention maps to capture high-quality reasoning patterns. With only approximately 46M parameters, APRM is trained using ranking and counterfactual objectives, and its reward guides RL optimization while being periodically updated to handle distribution shifts. Integrated with representative RL methods, APRM achieved an average pass@8 gain of 2.88\\%. Our results demonstrate the promise of incorporating internal reasoning signals into RL for LLMs.",
-    "authors": [
-      "Kairong Han",
-      "Nuanqiao Shan",
-      "Ziyu Zhao",
-      "Xinpeng Dong",
-      "Zijing Hu",
-      "Dian Jin",
-      "Leyan Deng",
-      "Junjian Ye",
-      "Lujia Pan",
-      "Fei Wu",
-      "Kun Kuang"
-    ],
-    "published_at": "2026-11-23T00:00:00+00:00",
-    "submitted_at": "2026-11-24T00:00:00+00:00"
-  },
-  "2611.30597": {
-    "id": "2611.30597",
-    "title": "ViDiHand2: Unifying Video Diffusion Priors and Hand Geometry for 3D Hand Motion Reconstruction in the Wild",
-    "summary": "Learning robot manipulation from egocentric human videos requires accurate metric 3D hand motion. Recent methods leverage pretrained video diffusion model (VDM) priors to recover occluded hands directly from full-frame videos, but their appearance-based depth regression generalizes poorly to unseen cameras. In this work, we propose ViDiHand2, a geometry-driven framework that reformulates VDM-based hand depth estimation from direct regression into fine-grained geometric constraint solving. Specifically, we introduce Fine-Grained Geometric Lifting and Clip-Level Ray Fitting, which recover metric depth by enforcing geometric consistency between pixel-aligned 2D joints and the metric structure of MANO hands, while leveraging temporal observations across the clip. Since the lifting relies on these 2D joints, to improve robustness under occlusion and image truncation, we further develop Confidence-Gated Fusion to adaptively combine geometrically lifted joints with MANO predictions according to localization confidence. Finally, we enhance the VDM backbone to better capture spatial-temporal representations and produce the per-frame 2D joint and MANO predictions that both steps rely on. Extensive experiments on seven public datasets demonstrate that ViDiHand2 consistently outperforms 18 baselines, reducing in-the-wild absolute joint error by 42% and detection failures by 8.82x compared with the best baseline on each metric, while running at 57 FPS. The code is available at https://github.com/NTUYWANG103/ViDiHand.",
-    "authors": [
-      "Yuxi Wang",
-      "Yufei Liu",
-      "Chengkai Jin",
-      "Qingyue Chen",
-      "Wenqi Ouyang",
-      "Tianyi Wei",
-      "Kerui Ren",
-      "Siyuan Huang",
-      "Zhiqi Shen",
-      "Hongsheng Li",
-      "Xingang Pan"
     ],
     "published_at": "2026-11-23T00:00:00+00:00",
     "submitted_at": "2026-11-24T00:00:00+00:00"

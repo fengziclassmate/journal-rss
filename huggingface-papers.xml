@@ -6,6 +6,46 @@
     <description>Papers featured on Hugging Face Daily Papers, without topic filtering.</description>
     <language>en</language>
     <item>
+      <title>Do Loops Count as Reasoning Steps? On the Nature of Recurrence in Pretrained Looped Language Models</title>
+      <link>https://huggingface.co/papers/2612.25599</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.25599</guid>
+      <pubDate>Tue, 15 Dec 2026 23:06:26 +0000</pubDate>
+      <dc:creator>Siqi Zhu</dc:creator>
+      <dc:creator>Zhanyang Jin</dc:creator>
+      <dc:creator>Suozhi Huang</dc:creator>
+      <dc:creator>Jiaxuan You</dc:creator>
+      <description>&lt;p&gt;Looped language models scale test-time computation by repeatedly applying a shared block of Transformer layers. What does each loop compute in a pretrained language model? We examine the next-token predictions and hidden states of open-weight models after each loop and intervene on the hidden states. We find that loops do not generally correspond one-to-one to reasoning steps. A later loop refines an existing prediction far more often than it changes it: in every model it keeps the top-ranked token and raises its probability for 42\% to 68\% of generated tokens and replaces it for 3\% to 22\%. Gains in reasoning accuracy saturate near the default loop count, and the most likely next token stabilizes whether the hidden state converges, drifts, or cycles. Late loops still build representations for later tokens, which non-looped models build in their early layers. In our experiments, extending a chain of thought (CoT) raises reasoning accuracy more than adding loops at matched compute. Recurrence remains effective when reasoning length is constrained, and it allows the model to generate fewer tokens without losing accuracy. As predictions stabilize early, speculative decoding from early loops reduces latency, and cross-loop KV sharing increases throughput under a memory limit.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.25599"&gt;arXiv:2612.25599&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.25599"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>Knowing When to Stop: Risk-Controlled Internal Stopping for Vision-Language-Action Policies</title>
+      <link>https://huggingface.co/papers/2612.19947</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.19947</guid>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Zerui Yang</dc:creator>
+      <dc:creator>Quan Xue</dc:creator>
+      <dc:creator>Weikang Guo</dc:creator>
+      <dc:creator>Haolin Ruan</dc:creator>
+      <dc:creator>Chaorui Zhang</dc:creator>
+      <dc:creator>Xiyuan Wang</dc:creator>
+      <dc:creator>Xueyan Niu</dc:creator>
+      <dc:creator>Guangcheng Song</dc:creator>
+      <dc:creator>Weixi Zhang</dc:creator>
+      <dc:creator>Wei Han</dc:creator>
+      <dc:creator>Bo Bai</dc:creator>
+      <description>&lt;p&gt;A robot policy can solve a task and then undo its own work. Standard manipulation benchmarks hide this failure by ending an episode as soon as the simulator detects success. We disable this automatic termination and evaluate four pretrained vision-language-action (VLA) policies across 90 tasks. On Meta-World MT50, SmolVLA reaches the goal in 52.6% of episodes but retains it in only 26.8% at the standard horizon. On LIBERO, the gap between goal attainment and retention reaches 12.0-15.1 percentage points (pp) for pi0.5, pi0, and OpenVLA-OFT at twice the standard horizon. Success lasting fewer than 10 consecutive steps accounts for only 1-6% of these regressions. We introduce risk-controlled internal stopping for frozen VLAs. A lightweight head reuses hidden states computed during action generation to predict whether the goal will remain satisfied after a 30-step physical hold. It requires no extra Transformer forward pass and runs in under 0.1 ms on CPU. We calibrate the stopping rule with Learn-then-Test at a 5% risk budget. In live closed-loop trials at the standard Meta-World horizon, conservative calibration raises post-hold success from 26.5% to 35.6%, rescuing 92 episodes at the cost of one premature-stop failure and reducing rollout time by 20.3%. Calibrating for counterfactual harm raises success to 39.8% and reduces rollout time by 32.2%. On LIBERO, stopping improves retention by 0.9-3.5 pp and cuts rollout time by 29.9-35.8% across all three policies at the standard horizon. Under conservative calibration on Meta-World, training on hold outcomes outperforms an otherwise identical instantaneous-success classifier by 2.9-4.9 pp. On unseen tasks, retention improves by 3.9-5.1 pp across all four policy-benchmark pairs. On seen LIBERO tasks, 28 paired comparisons detect no significant retention difference between frozen-policy stopping and LoRA stop fine-tuning.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.19947"&gt;arXiv:2612.19947&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.19947"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>Concession Aversion: Why Skeptical Language Model Personas Reject True Claims</title>
+      <link>https://huggingface.co/papers/2612.25095</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.25095</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Petr Shipitsin</dc:creator>
+      <description>&lt;p&gt;A skeptical persona can evade a true claim even when a linear readout predicts the truth label from its model&amp;#x27;s prompt state. We call the failure to acknowledge a correct viewer Concession Aversion. On Russian claims, both a persona-prompted Gemma-4-31B base model and its low-rank adaptation (LoRA) refuted 59/60 myths but affirmed only 34/60 truths. A tagless checking instruction gave correct spoken stance on 120/120 Russian items for both, and on 119/120 and 120/120 English items for the base and adapter. On the BF16 base, replacing the last prompt position at every layer with the state from the checked version of the same claim yielded correct spoken stance on 120/120 Russian and 118/120 English items. In a separate experiment, three flagship models prescribed weight edits from a trained adapter&amp;#x27;s spectral profile. The highest automatic strict score was 203/240, compared with 200 for a fixed ablation, 196 for base, 194 for the full adapter and 193 for a random mask. No tested weight-edit contrast passed Holm correction. A separate item-specific audit found factual errors in 222 of 3,505 stance-positive legacy replies. Three blinded flagship judges agreed more closely on stance than on explanation factuality (Fleiss&amp;#x27; κ=0.937 and 0.513). Checking also shifted the persona&amp;#x27;s vocabulary, while judges rated checked replies as more natural than neutral stock on this sample.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.25095"&gt;arXiv:2612.25095&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.25095"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
       <title>Estimating LLM Serving Latency Near and Beyond the Training Data</title>
       <link>https://huggingface.co/papers/2612.25078</link>
       <guid isPermaLink="false">hf-papers:arxiv:2612.25078</guid>
@@ -82,6 +122,24 @@
       <dc:creator>Bin Zhao</dc:creator>
       <dc:creator>Weinan Zhang</dc:creator>
       <description>&lt;p&gt;Modeled on the human hand, multi-fingered dexterous hands can directly reuse the tools and manipulation strategies designed for human hands, and are therefore regarded as the key end effector for general-purpose embodied manipulation, whether mounted on humanoid robots or on robot arms. In recent years, simulation-based reinforcement learning, learning from demonstration, and foundation models such as vision-language-action (VLA) models and world action models (WAMs) have each driven the development of dexterous manipulation; however, these works act on different levels of the system, and existing surveys have rarely examined them from a system perspective. This survey divides a dexterous manipulation system into System~2 for task decision-making, System~1 for motion generation, and System~0 for contact execution. We review representative methods at each layer and the interfaces linking adjacent layers, then examine how task annotations, motion trajectories and contact data support training at each layer. On this basis, we put forward three views: a dexterous manipulation system should be layered by responsibility and feedback-loop structure, with System~1 and System~0 separated by the interaction-feedback loop and System~2 and System~1 separated by responsibility; the capability bottleneck of dexterous manipulation is moving down from task understanding at the upper layers to contact execution at the lowest layer; and contact data will become the key resource constraining further progress. Finally, we discuss the construction of a reusable contact-execution layer and the corresponding data and evaluation infrastructure, with the aim of informing future research.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.24999"&gt;arXiv:2612.24999&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.24999"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>RehearseBot: Specification-Grounded Rehearsal in Physical Sandboxes for Agentic Manipulation</title>
+      <link>https://huggingface.co/papers/2612.24939</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.24939</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Jixin Yan</dc:creator>
+      <dc:creator>Simon Sinong Zhan</dc:creator>
+      <dc:creator>Yiyan Peng</dc:creator>
+      <dc:creator>Feishi Wang</dc:creator>
+      <dc:creator>Changhe Chen</dc:creator>
+      <dc:creator>Xiangyu Shi</dc:creator>
+      <dc:creator>Philip Wang</dc:creator>
+      <dc:creator>Ruohan Zhang</dc:creator>
+      <dc:creator>Manling Li</dc:creator>
+      <dc:creator>Qi Zhu</dc:creator>
+      <description>&lt;p&gt;Coding agents iterate rapidly by testing programs in cheap, resettable sandboxes. On a robot, trial and error in the real scene can be costly and irreversible. We introduce RehearseBot, a multi-agent framework that reconstructs observed scenes into physical sandboxes, environments isolated from the real world in which a robot rehearses a program, predicts its outcome, and receives feedback before acting. A shared formal task specification unifies task-relevant modeling, deterministic checks of task conditions and safety constraints during rehearsal, and vision-corroborated progress assessment; fast-slow synchronization updates object poses and asynchronously refines physics to curb drift; and repairs that work become skills for later episodes. We evaluate RehearseBot on eight long-horizon tasks and twelve safety tasks across three simulated benchmarks. On the long-horizon tasks, it achieves 75% task success versus 40% for the strongest baseline, while requiring 27% fewer robot executions per completed subtask than a no-sandbox variant. Formal task specifications improve rehearsal feedback and task success over natural-language specifications in these experiments. On ManiGuard, RehearseBot achieves 68.3% safe success versus 11.7% for the best fine-tuned policy.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.24939"&gt;arXiv:2612.24939&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.24939"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
       <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
     </item>
     <item>
@@ -308,6 +366,21 @@
       <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
     </item>
     <item>
+      <title>AS1Bench: Evaluating System-One Decisions Across the Agent Lifecycle</title>
+      <link>https://huggingface.co/papers/2612.22634</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.22634</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Zifei Shan</dc:creator>
+      <dc:creator>Yao Zhou</dc:creator>
+      <dc:creator>Haolin Yan</dc:creator>
+      <dc:creator>Dahai Peng</dc:creator>
+      <dc:creator>Lifan Zhao</dc:creator>
+      <dc:creator>Jizhan Fang</dc:creator>
+      <dc:creator>Qian Chen</dc:creator>
+      <description>&lt;p&gt;Agentic systems make numerous local decisions throughout execution, such as skill selection, memory relevance, rubric grading, response verification, and safety checks. The rise of System-One decision models opens new opportunities for agents in both efficiency and effectiveness, but an agent-native benchmark spanning this entire lifecycle is missing. We present AS1Bench, a benchmark organized around the agent lifecycle with a common interface. The benchmark contains 15,696 text items across 8 domains and 80 tasks, with each item typed as categorical selection, binary judgment, or ordinal scoring. The tasks are adapted from established benchmarks, generated from programmatic rules, or extracted from agent trajectories and open-environment rollouts. For dataset quality control, we use two frontier language models to verify items through unanimous agreement, enforcing three-way agreement with reference labels where available. We evaluate 18 open-weight and proprietary decision models, with aggregate accuracy ranging from 44.3% to 76.2% with substantial headroom across both open and proprietary systems. Seventeen of the 18 decision models score lower on agent-native items than on adapted items, with the gap concentrated in long-trajectory completion verification. Multi-step failure localization and execution reflection triggering also remain key bottlenecks. At four matched parameter scales from 2B to 27B, the strongest dedicated decision model exceeds the corresponding direct-output Qwen3.5 judge by 6.0-8.3 percentage points. We release the benchmark, predictions, and scoring code to support evaluation of System-One models for agents.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.22634"&gt;arXiv:2612.22634&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.22634"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
       <title>360°-JEPA: Latent Prediction Is All You Need</title>
       <link>https://huggingface.co/papers/2612.22573</link>
       <guid isPermaLink="false">hf-papers:arxiv:2612.22573</guid>
@@ -452,6 +525,22 @@
       <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
     </item>
     <item>
+      <title>FullDexArt: Full-Body Dexterous Manipulation of Articulated Objects</title>
+      <link>https://huggingface.co/papers/2612.19799</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.19799</guid>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Denys Iliash</dc:creator>
+      <dc:creator>Weikun Peng</dc:creator>
+      <dc:creator>Qirui Wu</dc:creator>
+      <dc:creator>Sicheng He</dc:creator>
+      <dc:creator>Unnat Jain</dc:creator>
+      <dc:creator>Rao Fu</dc:creator>
+      <dc:creator>Manolis Savva</dc:creator>
+      <dc:creator>Angel X. Chang</dc:creator>
+      <description>&lt;p&gt;Synthesizing human-object interactions with articulated objects is a challenging task due to the need to coordinate whole-body motion with dexterous manipulation of moving object parts. We present FullDexArt, a pipeline for full-body dexterous manipulation of articulated objects in furnished scenes. Our approach combines an analytical grasp search, guided by an articulation-aware affordance field and a learned wrist comfort model, with learned body pose and motion priors and a deformable hand model simulation for realistic forces and contacts during manipulation. On ParaHome, our pipeline almost triples simulation replay success, achieving 87% compared to 30% with the best baseline. Using our pipeline, we generate a synthetic dataset FullDexArt-Synth with 6.8 hours of interactions spanning 2566 objects across 36 categories and show that it is useful as training data on downstream tasks. Finally, we demonstrate that our grasp synthesis can be adapted to real-world robot grasp planning&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.19799"&gt;arXiv:2612.19799&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.19799"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
       <title>No More Engine Support Required: Turning Any PyTorch Model into Fast LLM Inference</title>
       <link>https://huggingface.co/papers/2612.18018</link>
       <guid isPermaLink="false">hf-papers:arxiv:2612.18018</guid>
@@ -466,6 +555,25 @@
       <dc:creator>ChonLam Lao</dc:creator>
       <description>&lt;p&gt;Efficient inference is essential to both developing and deploying large language models (LLMs). However, existing inference engines rely on model-specific implementations that struggle to keep pace with rapidly evolving model architectures, leaving many models without efficient inference support even when their definitions and trained weights are available. This calls for ad hoc inference: the ability to run efficient inference on demand without developing a dedicated inference implementation for each model.
   We present InferGen, a compiler and runtime for model-agnostic ad hoc inference. By analyzing operator semantics and dependencies, InferGen automatically transforms the forward computation used for training into incremental execution, derives state management semantics, and lowers the resulting program to existing inference engines including vLLM, SGLang, and HuggingFace Transformers, as well as a standalone native runtime. InferGen requires no modifications to the original model implementation. Across nine diverse models, InferGen generates efficient inference implementations in under 30 seconds. For models without native engine support, InferGen improves throughput by up to 789.1x over compiled full-prefix execution. For models already supported by vLLM, InferGen achieves 1.00x native vLLM throughput on geometric average; the same compiled plans also transfer to SGLang and Transformers, tracking native Qwen3-8B within 1% and reaching 1.09x-1.18x native SGLang throughput on hybrid LFM2-2.6B.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.18018"&gt;arXiv:2612.18018&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.18018"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>Follow the BEEP: Belief over Entities for Embodied Spatial Perception</title>
+      <link>https://huggingface.co/papers/2612.14252</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.14252</guid>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Daniel Wang</dc:creator>
+      <dc:creator>Lan Wang</dc:creator>
+      <dc:creator>Yu-Jhe Li</dc:creator>
+      <dc:creator>Ayush Jain</dc:creator>
+      <dc:creator>Phillip Lee</dc:creator>
+      <dc:creator>Ruxiao Duan</dc:creator>
+      <dc:creator>Patrick Rim</dc:creator>
+      <dc:creator>Jui-Hsin Lai</dc:creator>
+      <dc:creator>Leonidas Guibas</dc:creator>
+      <dc:creator>Alex Wong</dc:creator>
+      <dc:creator>Ming-Hsuan Yang</dc:creator>
+      <description>&lt;p&gt;We introduce BEEP (Belief over Entities for Embodied Spatial Perception), a spatial model that predicts the state of a scene as a belief over its entities directly from RGB views. Given a query that specifies sets of objects, rooms or cameras, BEEP estimates metric 3D attribute distributions of every matching entity, such as the position, size and orientation of an object, including entities that the views show only in part or not at all. A frozen vision-language model (VLM) agent uses this belief as its single interface for spatial reasoning and active exploration, and the distribution spreads quantify estimation uncertainty, telling it where to look and when to stop. Trained on 3D annotations alone, BEEP leads twelve of thirteen benchmarks of passive spatial question answering, 3D grounding from unposed RGB, and active embodied question answering and goal navigation, including our new BEEP-Bench, and improves on the best prior method by 8.1 points on ReVSI, 5.5 on Multi3DRefer and 24.9 on BEEP-Bench.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.14252"&gt;arXiv:2612.14252&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.14252"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
       <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
     </item>
     <item>
