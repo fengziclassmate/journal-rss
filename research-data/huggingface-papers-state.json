@@ -1,4 +1,16 @@
 {
+  "2612.27029": {
+    "id": "2612.27029",
+    "title": "Fast Weight External Memory",
+    "summary": "Language models memorize vast amounts of world knowledge in their parameters during training. Yet they cannot form new memories or learn continually from experience. We propose a method for augmenting pretrained language models with an external neural memory via fast weight programming. Experiments on long-context benchmarks show that our fast weight memory allows fixed-window language models to recall evicted information across long horizons without test-time gradients, enabling efficient, constant-memory inference. We openly release our code and weights at https://github.com/sdkyuanpanda/FWEM",
+    "authors": [
+      "Samuel Yuan",
+      "Hongning Wang",
+      "Kaku Benti"
+    ],
+    "published_at": "2026-12-16T17:37:31+00:00",
+    "submitted_at": "2026-12-17T00:00:00+00:00"
+  },
   "2612.26861": {
     "id": "2612.26861",
     "title": "WebSearchActions: Harnessing Site Search Endpoints for Agentic and Federated Search",
@@ -23,6 +35,16 @@
       "Edoardo M. Ponti"
     ],
     "published_at": "2026-12-16T13:53:58+00:00",
+    "submitted_at": "2026-12-17T00:00:00+00:00"
+  },
+  "2612.26372": {
+    "id": "2612.26372",
+    "title": "Online Context Distillation: Learning from a Single Forward Pass",
+    "summary": "Context distillation usually requires a separate training pipeline to learn some form of adapter that is then lifecycle-managed and applied to a serving model. We propose a method called online-context-distillation that simultaneously learns a LoRA adapter at the same time as serving inference in an online fashion. Initially we keep a document in-context, then as queries arrive we mask those (document) tokens in the attention computation and use the block-wise residual as the target for ridge regression. By using a fused kernel we are able to simultaneously perform inference with the document in-context but doing direct adapter updates, thus keeping the VRAM and compute to a minimum during the training phase. Thus, we learn the adapter using predominantly a single forward pass (something that would be performed anyway as part of normal inference serving), eliminating the need for a separate training infrastructure. Across 3 classification tasks using Mistral-7B, our method reaches 81.6% accuracy with 10% document-free passes, compared with 81.9% with the document in-context. During training, our fused kernel cost ~4% more compute than the pure inference pass on vLLM. But already after ~50 requests, the model is close to convergence and the document can be removed from in-context and purely be served as an adapter. After which point our method is 26.6%-46.9% cheaper than a statically KV-cached document, and 75.5%-90% cheaper under more realistic production cache-hit scenarios. This means that the training is breaking even already at 3 requests after the switch. Additionally, our LoRA adapter uses about 80 MiB VRAM, as compared to about 1 GiB KV-cache for a 8K token document. That's VRAM that can potentially be used for more KV-cache or larger models.",
+    "authors": [
+      "Jesper Derehag"
+    ],
+    "published_at": "2026-12-16T11:09:37+00:00",
     "submitted_at": "2026-12-17T00:00:00+00:00"
   },
   "2612.27231": {
@@ -338,6 +360,41 @@
       "Jiaxuan You"
     ],
     "published_at": "2026-12-15T23:06:26+00:00",
+    "submitted_at": "2026-12-17T00:00:00+00:00"
+  },
+  "2612.25636": {
+    "id": "2612.25636",
+    "title": "Apriel Agent Preview: Efficient Post-Training for Enterprise Agents",
+    "summary": "We introduce Apriel Agent Preview, an open-weight enterprise agent post-trained from google/gemma4-26B-A4B-it. Our post-training recipe strengthens enterprise performance on a modest compute budget (approximately 12,500 GPU-hours) while retaining the base model's broader capabilities. Our approach focuses on choosing the right tasks and maximizing their supervision signal. We use AutoSynthData, an agentic task generation pipeline that creates verifiable problems targeting specific capability gaps, prioritizing tasks with controlled difficulty to maximize the learnable signals. Using tasks with different difficulties, we stage training so that harder and more specialized tasks build on a shared foundation. Distillation and merging then combine specialist improvements into one model. Apriel Agent outperforms Gemma on single- and cross-application workflows, policy-governed customer service, knowledge-grounded technical support, and spreadsheet analysis. Across workflow automation, enterprise operations, and customer service benchmarks, it surpasses both a peer-sized and a much larger Western open-weight model while retaining Gemma's broader capabilities on control evaluations. We release the model weights under the MIT license alongside an interactive playground for testing Apriel Agent on enterprise applications.",
+    "authors": [
+      "Shruthan Radhakrishna",
+      "Esakkivel Esakkiraja",
+      "Masoud Hashemi",
+      "Khalil Slimi",
+      "Akintunde Oladipo",
+      "Pulkit Pattnaik",
+      "Kelechi Ogueji",
+      "Jagath Sai Narayana Kakaraparty",
+      "Shashank Maiya",
+      "Saloni Mittal",
+      "Avi Bhattacharya",
+      "Dhruv Jhamb",
+      "Sagar Davasam",
+      "Aman Tiwari",
+      "Akshay Kalkunte",
+      "Jash Shah",
+      "Tara Bogavelli",
+      "Hoang Nguyen",
+      "Nishanth Madhusudhan",
+      "Vishal Juneja",
+      "Anusha Nadigepu",
+      "Graciella Hu",
+      "Sai Rajeswar Mudumba",
+      "Nitin Aggarwal",
+      "Sridhar Krishna Nemala",
+      "Srinivas Sunkara"
+    ],
+    "published_at": "2026-12-15T00:00:00+00:00",
     "submitted_at": "2026-12-17T00:00:00+00:00"
   },
   "2612.24998": {
@@ -19051,47 +19108,6 @@
       "Hong Zhang"
     ],
     "published_at": "2026-11-23T00:00:00+00:00",
-    "submitted_at": "2026-11-25T00:00:00+00:00"
-  },
-  "2611.30017": {
-    "id": "2611.30017",
-    "title": "OWE-Bench: A long-horizon benchmark for measuring real-world engineering",
-    "summary": "We present OWE-Bench (OpenWorldEngineer-Bench), a benchmark of 26 long-horizon engineering tasks written by domain experts in software engineering, physical engineering, machine learning, and scientific computing. Tasks range from optimizing kernels and designing an aircraft, to identifying the faults responsible for an earthquake. Each task requires significant domain knowledge and engineering work, with models averaging hundreds of millions of tokens per task. Solutions are scored on practical measures such as speed, cost and accuracy, both on provided cases the agent could test against and on hidden cases that an engineer would expect from the task description. The best-performing frontier model so far, Claude Fable 5.2, scores 54.6% and averages 211 million tokens per task. We highlight two findings. First, when models are given more time, they use more test-time compute and achieve higher scores. Models also scale differently with test-time compute: GPT-6 Astra achieves higher scores at shorter time limits and at equal token use, while Claude Fable 5.2 uses more tokens at longer limits to achieve the highest overall score. Second, each model scores lower on hidden cases than on the provided cases, by an average of 18 points, which we call the deployment gap. Models also fail to predict the deployment gap, overestimating their performance on hidden test cases by an average of 21 points. We hope that OWE-Bench grounds progress toward agents whose engineering solutions perform as well in deployment as they do in testing.",
-    "authors": [
-      "Jacob Cole",
-      "Martin Dimakis",
-      "Victor Barres",
-      "Bertie Vidgen",
-      "Edward Hu",
-      "Jason Wei"
-    ],
-    "published_at": "2026-11-23T00:00:00+00:00",
-    "submitted_at": "2026-11-25T00:00:00+00:00"
-  },
-  "2611.29874": {
-    "id": "2611.29874",
-    "title": "Escriba-OCR: A 1B Vision-Language Model for Error-Preserving Transcription of Handwritten Portuguese Essays",
-    "summary": "Feedback tools and research on learner writing need transcriptions of handwritten essays that keep exactly what the student wrote: misspellings, line breaks, struck-through words and insertions. Vision-language models (VLMs) read handwriting well, but they also tend to rewrite it into correct language. We measure this on BRESSAY, 1,000 handwritten Brazilian Portuguese essays, with a benchmark that adds error preservation, invented errors, edit-markup precision and recall and line structure to the character error rate (CER) and uses paired bootstrap confidence intervals. We restrict the study to open-weight models that schools can run on their own hardware. Of 22 open baselines, the best, Qwen3-VL 235B-A22B, reaches 5.6% CER on the 199 test pages; none reproduces the edit markup reliably, and every VLM replaces 39-78% of the words absent from a Portuguese dictionary with dictionary words. We fine-tune LightOnOCR-3-1B on the 647 training pages in 85 minutes on one GPU. The resulting Escriba-OCR-1B reaches 2.06% CER, 3.5 points below the best baseline (95% CI [-4.2, -2.9]); under the ICDAR 2024 competition metric it reaches 2.1% CER, below the best published page-level results (2.2-2.4%). It recovers 67% of insertions and 77% of illegible deletions, and reproduces the line structure of 97% of the pages, but still normalises 60% of likely misspellings. Three seeds agree within 0.04 CER points, and quantised to 4 bits the model runs on an ordinary CPU at about one minute per page. On 40 letters of another corpus it matches its base model (without that model's appended comments) but misreads unseen words more often; weight interpolation recovers half the gap. A teacher's review finds that 45% of the judgeable apparent corrections are errors in the BRESSAY ground truth, so dictionary-based scores likely understate preservation. We release the model, the benchmark code and the review data.",
-    "authors": [
-      "Tardelli Ronan Coelho Stekel"
-    ],
-    "published_at": "2026-11-23T00:00:00+00:00",
-    "submitted_at": "2026-11-25T00:00:00+00:00"
-  },
-  "2611.29547": {
-    "id": "2611.29547",
-    "title": "Align the Pair, Not the Sample: Representation Alignment for Faster and Better One-Step Generato",
-    "summary": "Representation alignment markedly accelerates diffusion training, but one-step generators raise a question that diffusion does not: which training path should receive the loss? A one-step generator sees two kinds of inputs. Corrupted real images come with their clean counterpart, which provides an instance-paired target. Samples generated from pure noise have no corresponding real image, yet this is where the final model operates. We study this question on Priming, which trains one-step generators from scratch by reconstructing corrupted images and then matching feature distributions with optimal transport. Aligning the generative path, the natural choice, collapses recall (0.45!to!0.15--0.25) in all 17 configurations we test, including five target constructions and loss weights down to 0.05. Aligning the paired reconstruction path with a frozen DINOv2 encoder instead helps in every setting we test. A short analysis explains this asymmetry: when the target carries no instance information about the input, the optimal aligned feature is constant within each class, so the loss pulls samples toward class prototypes. A control confirms this: aligning the paired path to a random same-class image instead of the input's own image removes most of the gain. Inside the generator, paired-path alignment creates an interface block through which post-training routes noise, and the image semantics carried through it predict sample quality across 16 models. The resulting recipe, \\method, accelerates both training stages on ImageNet 256!times!256: it matches the 160-epoch baseline with 2times fewer priming epochs, surpasses its final quality with 4times fewer post-training updates, and lowers FID to 1.30 (B) and 1.155 (L) at the standard budget. A joint single-stage variant trains native one-step generators and reaches FID 1.22 with 115M parameters.",
-    "authors": [
-      "Mingxiao Li",
-      "Xuantuo Huang",
-      "Encheng Su",
-      "Aoran Wang",
-      "Han Zhang",
-      "Jinouwen Zhang",
-      "Shixiang Tang"
-    ],
-    "published_at": "2026-11-22T00:00:00+00:00",
     "submitted_at": "2026-11-25T00:00:00+00:00"
   }
 }

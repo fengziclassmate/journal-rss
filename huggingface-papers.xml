@@ -6,6 +6,17 @@
     <description>Papers featured on Hugging Face Daily Papers, without topic filtering.</description>
     <language>en</language>
     <item>
+      <title>Fast Weight External Memory</title>
+      <link>https://huggingface.co/papers/2612.27029</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.27029</guid>
+      <pubDate>Wed, 16 Dec 2026 17:37:31 +0000</pubDate>
+      <dc:creator>Samuel Yuan</dc:creator>
+      <dc:creator>Hongning Wang</dc:creator>
+      <dc:creator>Kaku Benti</dc:creator>
+      <description>&lt;p&gt;Language models memorize vast amounts of world knowledge in their parameters during training. Yet they cannot form new memories or learn continually from experience. We propose a method for augmenting pretrained language models with an external neural memory via fast weight programming. Experiments on long-context benchmarks show that our fast weight memory allows fixed-window language models to recall evicted information across long horizons without test-time gradients, enabling efficient, constant-memory inference. We openly release our code and weights at https://github.com/sdkyuanpanda/FWEM&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.27029"&gt;arXiv:2612.27029&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.27029"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
       <title>WebSearchActions: Harnessing Site Search Endpoints for Agentic and Federated Search</title>
       <link>https://huggingface.co/papers/2612.26861</link>
       <guid isPermaLink="false">hf-papers:arxiv:2612.26861</guid>
@@ -27,6 +38,15 @@
       <dc:creator>Anna Korhonen</dc:creator>
       <dc:creator>Edoardo M. Ponti</dc:creator>
       <description>&lt;p&gt;We introduce Implicit Neural Tokenizers (INTs), neural surrogates for subword tokenizers. While training the tokenizer end-to-end alongside the language model has so far required a dedicated architecture (e.g., via latent tokenization as in DTP and H-Net), INTs are compatible with the architecture of existing subword LLMs and can act as a trainable drop-in replacement for their tokenizer. We find that end-to-end training of the tokenizer via reinforcement learning from a language modelling loss can mitigate many of the problems that arise from fixed subword tokenization. In particular, adapting the subword tokenizer of existing language models yields improvements on character understanding, long context, maths, and coding tasks when the original tokenizer is suboptimal for the domain. INTs can also subsume manual tokenizer transfer, as popularly used to improve on the LLM efficiency-capabilities Pareto front for a particular domain, by instead training the tokenizer with a combination of a language modelling loss and a compression reward. Overall, INTs provide an alternative to latent tokenization that retains the well-established advantages of subword-level LLMs in architectural homogeneity, scalability and efficiency, while nevertheless being fully neural, end-to-end trainable systems from bytes to bytes.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.26601"&gt;arXiv:2612.26601&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.26601"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>Online Context Distillation: Learning from a Single Forward Pass</title>
+      <link>https://huggingface.co/papers/2612.26372</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.26372</guid>
+      <pubDate>Wed, 16 Dec 2026 11:09:37 +0000</pubDate>
+      <dc:creator>Jesper Derehag</dc:creator>
+      <description>&lt;p&gt;Context distillation usually requires a separate training pipeline to learn some form of adapter that is then lifecycle-managed and applied to a serving model. We propose a method called online-context-distillation that simultaneously learns a LoRA adapter at the same time as serving inference in an online fashion. Initially we keep a document in-context, then as queries arrive we mask those (document) tokens in the attention computation and use the block-wise residual as the target for ridge regression. By using a fused kernel we are able to simultaneously perform inference with the document in-context but doing direct adapter updates, thus keeping the VRAM and compute to a minimum during the training phase. Thus, we learn the adapter using predominantly a single forward pass (something that would be performed anyway as part of normal inference serving), eliminating the need for a separate training infrastructure. Across 3 classification tasks using Mistral-7B, our method reaches 81.6% accuracy with 10% document-free passes, compared with 81.9% with the document in-context. During training, our fused kernel cost ~4% more compute than the pure inference pass on vLLM. But already after ~50 requests, the model is close to convergence and the document can be removed from in-context and purely be served as an adapter. After which point our method is 26.6%-46.9% cheaper than a statically KV-cached document, and 75.5%-90% cheaper under more realistic production cache-hit scenarios. This means that the training is breaking even already at 3 requests after the switch. Additionally, our LoRA adapter uses about 80 MiB VRAM, as compared to about 1 GiB KV-cache for a 8K token document. That&amp;#x27;s VRAM that can potentially be used for more KV-cache or larger models.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.26372"&gt;arXiv:2612.26372&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.26372"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
       <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
     </item>
     <item>
@@ -326,6 +346,40 @@
       <dc:creator>Suozhi Huang</dc:creator>
       <dc:creator>Jiaxuan You</dc:creator>
       <description>&lt;p&gt;Looped language models scale test-time computation by repeatedly applying a shared block of Transformer layers. What does each loop compute in a pretrained language model? We examine the next-token predictions and hidden states of open-weight models after each loop and intervene on the hidden states. We find that loops do not generally correspond one-to-one to reasoning steps. A later loop refines an existing prediction far more often than it changes it: in every model it keeps the top-ranked token and raises its probability for 42\% to 68\% of generated tokens and replaces it for 3\% to 22\%. Gains in reasoning accuracy saturate near the default loop count, and the most likely next token stabilizes whether the hidden state converges, drifts, or cycles. Late loops still build representations for later tokens, which non-looped models build in their early layers. In our experiments, extending a chain of thought (CoT) raises reasoning accuracy more than adding loops at matched compute. Recurrence remains effective when reasoning length is constrained, and it allows the model to generate fewer tokens without losing accuracy. As predictions stabilize early, speculative decoding from early loops reduces latency, and cross-loop KV sharing increases throughput under a memory limit.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.25599"&gt;arXiv:2612.25599&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.25599"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>Apriel Agent Preview: Efficient Post-Training for Enterprise Agents</title>
+      <link>https://huggingface.co/papers/2612.25636</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.25636</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Shruthan Radhakrishna</dc:creator>
+      <dc:creator>Esakkivel Esakkiraja</dc:creator>
+      <dc:creator>Masoud Hashemi</dc:creator>
+      <dc:creator>Khalil Slimi</dc:creator>
+      <dc:creator>Akintunde Oladipo</dc:creator>
+      <dc:creator>Pulkit Pattnaik</dc:creator>
+      <dc:creator>Kelechi Ogueji</dc:creator>
+      <dc:creator>Jagath Sai Narayana Kakaraparty</dc:creator>
+      <dc:creator>Shashank Maiya</dc:creator>
+      <dc:creator>Saloni Mittal</dc:creator>
+      <dc:creator>Avi Bhattacharya</dc:creator>
+      <dc:creator>Dhruv Jhamb</dc:creator>
+      <dc:creator>Sagar Davasam</dc:creator>
+      <dc:creator>Aman Tiwari</dc:creator>
+      <dc:creator>Akshay Kalkunte</dc:creator>
+      <dc:creator>Jash Shah</dc:creator>
+      <dc:creator>Tara Bogavelli</dc:creator>
+      <dc:creator>Hoang Nguyen</dc:creator>
+      <dc:creator>Nishanth Madhusudhan</dc:creator>
+      <dc:creator>Vishal Juneja</dc:creator>
+      <dc:creator>Anusha Nadigepu</dc:creator>
+      <dc:creator>Graciella Hu</dc:creator>
+      <dc:creator>Sai Rajeswar Mudumba</dc:creator>
+      <dc:creator>Nitin Aggarwal</dc:creator>
+      <dc:creator>Sridhar Krishna Nemala</dc:creator>
+      <dc:creator>Srinivas Sunkara</dc:creator>
+      <description>&lt;p&gt;We introduce Apriel Agent Preview, an open-weight enterprise agent post-trained from google/gemma4-26B-A4B-it. Our post-training recipe strengthens enterprise performance on a modest compute budget (approximately 12,500 GPU-hours) while retaining the base model&amp;#x27;s broader capabilities. Our approach focuses on choosing the right tasks and maximizing their supervision signal. We use AutoSynthData, an agentic task generation pipeline that creates verifiable problems targeting specific capability gaps, prioritizing tasks with controlled difficulty to maximize the learnable signals. Using tasks with different difficulties, we stage training so that harder and more specialized tasks build on a shared foundation. Distillation and merging then combine specialist improvements into one model. Apriel Agent outperforms Gemma on single- and cross-application workflows, policy-governed customer service, knowledge-grounded technical support, and spreadsheet analysis. Across workflow automation, enterprise operations, and customer service benchmarks, it surpasses both a peer-sized and a much larger Western open-weight model while retaining Gemma&amp;#x27;s broader capabilities on control evaluations. We release the model weights under the MIT license alongside an interactive playground for testing Apriel Agent on enterprise applications.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.25636"&gt;arXiv:2612.25636&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.25636"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
       <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
     </item>
     <item>
