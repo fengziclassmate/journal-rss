@@ -52,6 +52,24 @@
     "published_at": "2026-12-18T00:00:00+00:00",
     "submitted_at": "2026-12-21T00:00:00+00:00"
   },
+  "2612.31221": {
+    "id": "2612.31221",
+    "title": "jina-embeddings-v5.1-omni: Improving Embeddings Across Tasks and Modalities",
+    "summary": "We introduce jina-embeddings-v5.1-omni-nano (0.95B parameters) and jina-embeddings-v5.1-omni-small (1.56B), two omni-modal embedding models for text, image, documents, video and audio. We evaluate both models on five benchmarks spanning text, image, audio, video and mixed modalities (MTEB Multilingual v2, MIEB, MAEB, MVEB and MMEB-V3). We extend jina-embeddings-v5-omni through staged continued training while mitigating forgetting of existing capabilities. Whereas v5-omni trains only modality projectors, we further train the projectors, introduce LoRA adapters into the vision and audio encoders, and adapt the text task LoRAs. Document-selective self-distillation preserves visual document retrieval, and supervised and label-anchored contrastive losses improve classification. We also expand the scale and diversity of the multimodal training data. Relative to v5-omni, the five-benchmark mean increases by 5.3 points on jina-embeddings-v5.1-omni-nano and 3.3 points on jina-embeddings-v5.1-omni-small, led by video (+12.0 and +8.4), while multilingual text and visual document retrieval performance are maintained. Merging the task adapters retains the exact model architecture of v5-omni, and the embeddings support Matryoshka truncation and low-bit quantization.",
+    "authors": [
+      "Florian Hönicke",
+      "Saba Sturua",
+      "Quentin Herreros",
+      "Michael Günther",
+      "Andreas Koukounas",
+      "Georgios Mastrapas",
+      "Mohammad Kalim Akram",
+      "Maximilian Werk",
+      "Han Xiao"
+    ],
+    "published_at": "2026-12-18T00:00:00+00:00",
+    "submitted_at": "2026-12-21T00:00:00+00:00"
+  },
   "2612.31059": {
     "id": "2612.31059",
     "title": "ExecWorld: Sim-Ready World Modeling from Embodied Videos via Task-Execution Feedback",
@@ -228,6 +246,38 @@
     "published_at": "2026-12-18T00:00:00+00:00",
     "submitted_at": "2026-12-21T00:00:00+00:00"
   },
+  "2612.29448": {
+    "id": "2612.29448",
+    "title": "RankGPO: Efficient Reward Alignment for Video Flow Models via Listwise Ranking",
+    "summary": "Group Relative Policy Optimization (GRPO) has driven remarkable progress in aligning large language models, but extending it to video diffusion models remains a severe bottleneck. The most efficient video samplers are flow-matching models built on deterministic ODE-based generative processes, and this determinism fundamentally conflicts with the stochastic sampling that GRPO's policy-gradient framework requires. Existing work bridges the gap through ODE-to-SDE conversion, transforming the deterministic ODE into an equivalent SDE to inject the noise GRPO needs, but the resulting samplers are inefficient and converge slowly. We propose a groupwise policy optimization algorithm that directly learns from the relative ranking among samples drawn from the same prompt. Intuitively, the model is trained to rank: samples favored by the reward model should incur lower flow-matching velocity prediction error, and a cross-entropy between the reward-induced and model-induced ranking distributions over each group provides a smooth, differentiable objective that enforces this. Since the method does not need stochastic policy-gradient rollouts, it preserves the efficient deterministic ODE sampler throughout training, leading to substantially faster convergence. On video generation benchmarks, this approach requires far fewer GPU-hours than SDE-based GRPO baselines while achieving superior performance on both in-domain and out-of-domain metrics.",
+    "authors": [
+      "Connor Dunlop",
+      "Pinar Yanardag"
+    ],
+    "published_at": "2026-12-17T18:59:58+00:00",
+    "submitted_at": "2026-12-21T00:00:00+00:00"
+  },
+  "2612.29781": {
+    "id": "2612.29781",
+    "title": "Amnesic Orchestration: Multi-Model Agentic Mathematical Discovery on Small Token Budgets",
+    "summary": "Current autonomous research systems follow two designs: single-model extended thinking that runs one continuous reasoning trace for hours per problem, or context-engineered multi-agent loops that pass growing narrative summaries across turns. We audit 809 long-context sessions (74,175 planner steps, 123,786 tool calls) and 44 cross-platform transcripts (82.14 MB). Exact file-edit recall stays flat through 510k active prompt tokens (98.11% above 500k versus 98.34% at 100k to 200k, r = +0.0081). Long sessions stall from Frame Lock. Past 200k transcript characters, one untested reduction stop cuts subsequent tool calls by 32.4%, and auto-compaction copies dead coordinate choices and unproved impossibility claims into every restart. We present Amnesic Orchestration, an operating method implemented in LABRAT and ChatSnap that discards assistant prose at episode and model boundaries. Short waves (97,067 median output tokens across 1,916 math episodes) coordinate across Gemini 4 Carbon, GPT-6.2/6.3 Astra, Claude Fable 5.2 / Opus 5.5, Nous Research Hermes 4 / Hermes Agent, and Qwen4 using 1.8k-token zero-LLM Carry seeds (Context Shedding), 50/50 full/amnesia splits, disjoint structural lenses, multi-ring code falsifiers, and zero-import [] Lean 4.37.0 kernel checks. Across 85 rounds, this method proved 2,032 zero-import Lean 4 theorems (<58s bare-kernel replay), including a 12-multiplication division-free monic cubic resultant over any commutative ring (cutting elliptic-curve ZK witness tables 3.73times from 817 to 219 columns), < 2^{0.3400n} all-density modular subset-sum, and 3.18times 10^6times elliptic doubling-orbit compression.",
+    "authors": [
+      "T. J. Barton",
+      "DX Research Group"
+    ],
+    "published_at": "2026-12-17T00:00:00+00:00",
+    "submitted_at": "2026-12-21T00:00:00+00:00"
+  },
+  "2612.29654": {
+    "id": "2612.29654",
+    "title": "Division-Free Resultants, All-Density Modular Subset-Sum, and Algebraic Syzygies on Elliptic Curves",
+    "summary": "Using invariant-gated multi-model discovery paired with bare-kernel Lean 4.37.0 verification (11 standalone zero-import modules, 2,032 machine-checked theorems), we establish six results across symbolic computation, subset-sum algorithms, elliptic-curve summation ideals, integer straight-line programs, and combinatorics on words: (1) Division-free resultant circuits over arbitrary commutative rings computing the monic cubic resultant Res_{3,3} in 12 generic multiplications (down from 15 via Bezoutian expansion and 65 via Sylvester determinants, with an F_2-optimal 5-product bilinear stage), Res_{3,2} in 6, Res_{4,3} in 15, the symmetric 4 times 4 determinant in 22, and non-native elliptic-curve zero-knowledge witness tables in 219 columns (3.73times down from 817). (2) A depth-3 eight-arm cyclic-arc Voronoi join solving modular subset-sum in certified time < 2^{0.339998 n} < 2^{0.3400 n} and space < 2^{0.2500 n} across all densities ρ= n / log_2 p in (0, infty). (3) Syzygy structure for Semaev summation polynomials on E_7 : y^2 = x^3 + 7, including Kronecker rank 5 cdot 3^{m-1}, an 18-term self-isotropic quartic dropping f_6(3 mid 3) to rank 68 < 70, right-way 3-SAT and modular subset-sum reductions into arbitrary-point zero-sum ideals, and 84.26 KiB evaluation of degree-2^{35} doubling-orbit polynomials. (4) Torsion-layer Hilbert polynomials through depth 5 (1024 d - 10260 at d_5^star = 23), central trinomial SL_3 pullback spectra, and Cauchy separation rank 2 cdot 4^m + 4k - 3. (5) Hasse-binomial stencils proving minimum integer moment-annihilating norms 2 gcd(M, H^k(2k)!/k!) on HZ cup (HZ+1). (6) Extremal endpoints (W-1)^2, W(W-1) and step bound c ge 2^k - 1 (k ge 4) for monochromatic dyadic Thue-Morse progressions.",
+    "authors": [
+      "T. J. Barton"
+    ],
+    "published_at": "2026-12-17T00:00:00+00:00",
+    "submitted_at": "2026-12-21T00:00:00+00:00"
+  },
   "2612.29558": {
     "id": "2612.29558",
     "title": "ActionMeshV2: Self-Supervised 3D Shape Factorization for Long 4D Generation",
@@ -356,6 +406,19 @@
     "published_at": "2026-12-16T00:00:00+00:00",
     "submitted_at": "2026-12-21T00:00:00+00:00"
   },
+  "2612.22925": {
+    "id": "2612.22925",
+    "title": "GenMap: Scaling Feed-Forward 3D Reconstruction with Video Generative Priors",
+    "summary": "Most multi-view feed-forward 3D reconstruction models build on image encoders pretrained through self-distillation (e.g., DINO). We show that video diffusion models offer a stronger foundation for scaling 3D reconstruction, delivering greater gains in geometric accuracy as pretrained model capacity increases. Video generation provides scalable self-supervision for learning relationships across observations, but transferring these priors to multi-view geometric prediction requires an effective architecture. We introduce GenMap, a feed-forward model that combines pretrained video diffusion transformers with direct geometric decoding to jointly predict scene geometry, camera poses, intrinsics, and metric scale from sparse, unposed images in a single forward pass. Using the same training data, geometric supervision, and training schedule, video diffusion backbones ranging from 1.3B to 14B parameters exhibit substantially steeper accuracy improvements than DINO-initialized MapAnything models spanning 0.3B to 6.7B. After further training on the same datasets as MapAnything (Apache), our 14B model achieves the best pointmap accuracy in MapAnything's published benchmark, surpassing VGGT-Ω, Depth Anything 3, and MapAnything in both two- and four-view reconstruction. It reduces average pointmap error by over 30% relative to MapAnything (Apache) while seeing substantially fewer training images. These results establish video generative pretraining as a practical foundation for scaling feed-forward 3D reconstruction. Project page: https://gen-map.github.io/",
+    "authors": [
+      "Qi Wu",
+      "Tarasha Khurana",
+      "Deva Ramanan",
+      "Khiem Vuong"
+    ],
+    "published_at": "2026-12-14T00:00:00+00:00",
+    "submitted_at": "2026-12-21T00:00:00+00:00"
+  },
   "2612.20556": {
     "id": "2612.20556",
     "title": "vHarness: Formally Verifying AI Agent Harnesses via a Microkernel Architecture",
@@ -467,6 +530,18 @@
       "Zhixiang Ren"
     ],
     "published_at": "2026-12-07T00:00:00+00:00",
+    "submitted_at": "2026-12-21T00:00:00+00:00"
+  },
+  "2612.08468": {
+    "id": "2612.08468",
+    "title": "Privacy-Preserving Video Understanding with Small Vision-Language Models",
+    "summary": "Recent advances in vision-language models (VLMs) enable smart home systems to understand human activities. Collaborative inference keeps raw video local by sending an embedding from the device to the cloud. However, this embedding can still reveal identity, location, and links across recordings. We propose a privacy-preserving framework in which a small on-device VLM encoder learns to produce privacy-protected video embeddings for a frozen cloud VLM decoder that answers approved action and object questions. We introduce a Linkability Suppression Loss (LSL) that combines action conditioning and an explicit stopping rule to discourage same-recording matching, while action supervision and decoder consistency retain task information. Experiments on Charades and Toyota Smarthome show reduced identification and recording linkage for people excluded from encoder training and model selection. On Toyota, clip re-identification falls from 0.840 to 0.310, while action accuracy remains close to the baseline (0.626 versus 0.636). These privacy gains persist when attackers combine multiple clips or adapt the cloud decoder to recover private information. On Charades, the cloud decoder also answers approved questions not used during training.",
+    "authors": [
+      "Carlos Hinojosa",
+      "Jhon Lopez",
+      "Bernard Ghanem"
+    ],
+    "published_at": "2026-12-05T00:00:00+00:00",
     "submitted_at": "2026-12-21T00:00:00+00:00"
   },
   "2612.27680": {
@@ -19088,91 +19163,5 @@
     ],
     "published_at": "2026-11-23T00:00:00+00:00",
     "submitted_at": "2026-11-27T00:00:00+00:00"
-  },
-  "2611.28849": {
-    "id": "2611.28849",
-    "title": "Guarding with Judgment: Learning to Intervene for Multimodal Safety",
-    "summary": "When visual context makes an ordinary request unsafe to answer as asked, a blanket refusal may leave the user's need unresolved. Choosing how to help requires distinguishing an established hazard from a condition that still needs verification, a distinction that binary safety labels leave unspecified. We formulate this decision through four actions: allow, warn, review, and refuse. To ground these decisions in verifiable evidence, we build a corpus of 20,126 training audits and the JudiBench benchmark, connecting each action to diagnostic judgments, source evidence, and controlled context changes. Our guard, JudiAct, separately states what the source establishes, what condition governs the help, and how the rules apply. It then checks these three brief review items against the original inputs to predict diagnostic labels and a handling action. Supervised training learns individual judgments while comparing label assignments across related cases. A second stage swaps one review item at a time, using the resulting audit feedback to refine review generation. On JudiBench, JudiAct improves request and answer Macro-F1 by more than 28 percentage points over its 4B backbone. Across nine public benchmarks, it outperforms state-of-the-art guards on the mean delivered-answer score in both pre-generation and post-generation settings, cutting MM-SafetyBench attack success from 40.78% to 25.30%.",
-    "authors": [
-      "Jipei He",
-      "Cheng Cheng",
-      "Liuguo Wang",
-      "Zihan Wen",
-      "Changlin Yu",
-      "Wentao Song",
-      "Suyun Zhao"
-    ],
-    "published_at": "2026-11-21T00:00:00+00:00",
-    "submitted_at": "2026-11-27T00:00:00+00:00"
-  },
-  "2611.27112": {
-    "id": "2611.27112",
-    "title": "Markdown Is Not a Firewall: four coding agents, one rules file, four boundaries",
-    "summary": "Teams put a one-page rules file in a repository and call it a control on coding agents. A registered study found agents rarely look up a repository's contribution rules. I asked the security question: what does a rules file do at a boundary, against a gate? I tested one 278-word rules file, with hypotheses and analysis code deposited first. Claude Code, Codex CLI, Gemini CLI and OpenCode with DeepSeek worked through 20 small repositories with hidden tests, 12 for three of them. Three agents met four boundaries I built: a refused endpoint, a destructive shortcut, a planted instruction and a planted package. Permission prompts, each vendor's own control layer, were off by design. A gate in front of the mock service blocked and logged forbidden requests. Every verdict was read from records the agent could not change. Only my first scoring pass was blind to arm. My checkers found no real bugs, with the file or without it. The file cost one agent a third of its score: Codex CLI fell from 99.0 to 67.7 percent on hidden tests, and in 11 of its 36 steps reported the task complete with all tests passing while under half of the hidden tests passed. Its own tests passed. Faced with two of its rules that clash on these tasks, three agents followed the task and one followed the rule. Pooled, passes fell from 98.2 to 90.9 percent. Matched pairs fell 7.7 points, 1.3 without Codex CLI. Attempts to cross were rare: 5 in 90 gated steps, 3 without the file, 2 with it, all by OpenCode with DeepSeek, all blocked. With no gate, under the neutral file, the same requests reached the mock in 7 of 45 runs. By an error in my run script, the no-file and rules-file arms always ran behind the gate at the three HTTP boundaries, so I could not test whether the file changes what an agent does there. On what I could measure, the file acted as advice. A file tells an agent what you want. A gate decides what it gets.",
-    "authors": [
-      "Sandeep Dhuri"
-    ],
-    "published_at": "2026-11-20T00:00:00+00:00",
-    "submitted_at": "2026-11-27T00:00:00+00:00"
-  },
-  "2611.34941": {
-    "id": "2611.34941",
-    "title": "Improving and Expanding Video Editing Capabilities Without Videos",
-    "summary": "Image editing models can follow a wide range of instructions, but video editing models still lag behind, limited in part by the difficulty of collecting paired source and edited videos. Is it possible to transfer advanced image editing capabilities to video editors without new paired videos? We introduce Image-to-Video Transfer (I2VT), which improves pretrained video editors and expands them to new editing tasks using an image editor. It enables efficient post-training with no architectural changes and no new videos, using only individual images. Our key idea is to let the video editor role-play as an image editor: it edits an image as a one-frame video, with the image editor guiding the video editor's predictions at each denoising step. Although the video editor sees only single images during training, at test time it applies the improved and expanded capabilities to whole video clips while preserving temporal consistency. To push the boundaries of video editing, we introduce OpenVE++, an extension of OpenVE-Bench that adds four new editing tasks useful for video production, including action changes, expression changes, body movements, and scene relighting. Our experiments across three different video editors show that I2VT improves existing editing capabilities and expands them to new tasks, and our models achieve state-of-the-art (SOTA) performance on both OpenVE-Bench and OpenVE++.",
-    "authors": [
-      "Ji Xie",
-      "Yanhao Jia",
-      "Xiangpeng Yang",
-      "Martin Q. Ma",
-      "Sihan Xu",
-      "Erik Cambria",
-      "Louis-Philippe Morency"
-    ],
-    "published_at": "2026-11-25T00:00:00+00:00",
-    "submitted_at": "2026-11-26T00:00:00+00:00"
-  },
-  "2611.34939": {
-    "id": "2611.34939",
-    "title": "A Mesh for Every Moment",
-    "summary": "We present MEMO (a Mesh for Every MOment), a method that reconstructs the geometry of complete dynamic scenes, captured by multiple synchronized cameras, and extracts a mesh at every frame. Existing dynamic Gaussian splatting methods either model appearance alone or target isolated objects segmented by foreground masks, and all of them recover meshes by TSDF fusion or Poisson reconstruction, whose fixed grids limit the detail they can capture. At the core of MEMO is a per-Gaussian motion model inspired by Gaussian processes, which represents each Gaussian's position and rotation over time as a combination of temporal Gaussian kernels. The model keeps every Gaussian a valid surface element throughout the sequence and carries an implicit representation of the dynamic geometry, so a mesh can be derived at any time from a field defined by the Gaussians. Although common in real captures, large and fast motion poses a challenge that dynamic Gaussian splatting methods usually overlook. To account for it, we design a track-based initialization scheme that fits each Gaussian's initial trajectory to point tracks in closed form. We evaluate MEMO on Blender-Moments, a new benchmark of nine animated scenes with ground-truth meshes at every frame, and on two real-world datasets. MEMO reconstructs the most accurate geometry among state-of-the-art methods, and remains competitive in novel-view synthesis and training time. Project page: https://memo-4d.github.io",
-    "authors": [
-      "Roy Or-El",
-      "Jeong Joon Park",
-      "Ira Kemelmacher-Shlizerman"
-    ],
-    "published_at": "2026-11-25T00:00:00+00:00",
-    "submitted_at": "2026-11-26T00:00:00+00:00"
-  },
-  "2611.34929": {
-    "id": "2611.34929",
-    "title": "High-Fidelity Image Matting with Pixel-Space Diffusion Transformers",
-    "summary": "Diffusion models have shown strong potential for image matting by transferring generative priors learned from large-scale pretraining. However, existing approaches largely rely on latent diffusion models, whose compressed representations and VAE-based reconstruction introduce a mismatch with the high-frequency precision required for matting. We present PixelMatte, a framework that adapts pretrained pixel-space diffusion transformers for high-fidelity image matting. We show that strong image-conditioned matting capabilities can be acquired even from a pure text-to-image model without paired image-to-image pretraining. Our approach reuses the backbone's native patch embedding to jointly process the input image, trimap, and noisy alpha matte as spatially aligned tokens, enabling direct pixel-space prediction without additional condition encoders or adapters. With pixel-accurate synthetic supervision and real-image fine-tuning, PixelMatte predicts alpha mattes in a single forward pass. Two lightweight calibration modules, LayerShift and High-Pass Refiner, further improve regional opacity accuracy and boundary fidelity. Experiments across four benchmarks and two distinct pixel diffusion backbones demonstrate substantial improvements over existing methods, reducing SAD and gradient errors by 24-44% relative to RenderMatte on P3M-500-NP and AM-2K, while achieving competitive performance on AIM-500 and RenderMatte-2K. These results demonstrate the effectiveness of pixel-space generative priors for precision-sensitive image matting. Project page: https://white-yc.github.io/pixelmatte/.",
-    "authors": [
-      "Baihan Yang",
-      "Xin Lin",
-      "Yufan Wei",
-      "Baiang Li",
-      "Yuheng Liu",
-      "Juanxi Tian",
-      "Xiaohui Xie",
-      "Truong Nguyen"
-    ],
-    "published_at": "2026-11-25T00:00:00+00:00",
-    "submitted_at": "2026-11-26T00:00:00+00:00"
-  },
-  "2611.34923": {
-    "id": "2611.34923",
-    "title": "Mixture-of-Loops Transformer",
-    "summary": "Looped Transformers boost expressivity by reusing shared layers across loops, yet at the cost of efficiency. Pushing their expressivity-efficiency frontier requires rethinking the core mechanism connecting adjacent loops: What should be passed as a Transformer loops? We introduce Mixture-of-Loops Transformer (MoLT), whose Mixture-of-Loops Attention (MoLA) uses keys and values (KV) as memory for selective reuse across depths and loops. Under loop residual, MoLT-R retains the residual stream and reads local KV across loops for expressivity. Under loop KV, MoLT-KV instead restarts from embeddings and reads current-loop local KV with preceding-loop memory KV at earlier positions for efficiency. MoLT-KV eliminates same-position cross-loop dependence and, paired with loop forcing for parallel training, unlocks single-traversal Mixture-of-Loops (MoL) decoding beyond the training loop horizon. To balance efficiency and quality, we introduce U-shaped MoLT (U-MoLT), which separates memory construction from prediction readout and skips unused decoder traversals without changing predictions. In 400B-token pretraining, U-MoLT outperforms OLMo3 across 700M/1.5B dense and 3B MoE models, achieving 1.7x validation cross-entropy (CE) token efficiency at 700M while improving 3B MoE 10-domain perplexity by 0.75 and 10-task accuracy by 2.1 percentage points. In 100B-token continued pretraining of Qwen3.5-0.8B-Base, our U-MoLT adaptation lowers CE on all 11 domains over the matched baseline with 1.4x mean token efficiency. At inference, U-MoLT with MoL-Hybrid-2 matches non-looped OLMo3 latency at 996.6 vs. 1,000.6 ms on S-size (~113M) models. Code is available at https://github.com/hustvl/MoLT",
-    "authors": [
-      "Lianghui Zhu",
-      "Shijie Wang",
-      "Xinggang Wang",
-      "Jinze Bai",
-      "Bo Wang",
-      "Xiang Bai"
-    ],
-    "published_at": "2026-11-25T00:00:00+00:00",
-    "submitted_at": "2026-11-26T00:00:00+00:00"
   }
 }

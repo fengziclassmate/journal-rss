@@ -56,6 +56,23 @@
       <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
     </item>
     <item>
+      <title>jina-embeddings-v5.1-omni: Improving Embeddings Across Tasks and Modalities</title>
+      <link>https://huggingface.co/papers/2612.31221</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.31221</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Florian Hönicke</dc:creator>
+      <dc:creator>Saba Sturua</dc:creator>
+      <dc:creator>Quentin Herreros</dc:creator>
+      <dc:creator>Michael Günther</dc:creator>
+      <dc:creator>Andreas Koukounas</dc:creator>
+      <dc:creator>Georgios Mastrapas</dc:creator>
+      <dc:creator>Mohammad Kalim Akram</dc:creator>
+      <dc:creator>Maximilian Werk</dc:creator>
+      <dc:creator>Han Xiao</dc:creator>
+      <description>&lt;p&gt;We introduce jina-embeddings-v5.1-omni-nano (0.95B parameters) and jina-embeddings-v5.1-omni-small (1.56B), two omni-modal embedding models for text, image, documents, video and audio. We evaluate both models on five benchmarks spanning text, image, audio, video and mixed modalities (MTEB Multilingual v2, MIEB, MAEB, MVEB and MMEB-V3). We extend jina-embeddings-v5-omni through staged continued training while mitigating forgetting of existing capabilities. Whereas v5-omni trains only modality projectors, we further train the projectors, introduce LoRA adapters into the vision and audio encoders, and adapt the text task LoRAs. Document-selective self-distillation preserves visual document retrieval, and supervised and label-anchored contrastive losses improve classification. We also expand the scale and diversity of the multimodal training data. Relative to v5-omni, the five-benchmark mean increases by 5.3 points on jina-embeddings-v5.1-omni-nano and 3.3 points on jina-embeddings-v5.1-omni-small, led by video (+12.0 and +8.4), while multilingual text and visual document retrieval performance are maintained. Merging the task adapters retains the exact model architecture of v5-omni, and the embeddings support Matryoshka truncation and low-bit quantization.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.31221"&gt;arXiv:2612.31221&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.31221"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
       <title>ExecWorld: Sim-Ready World Modeling from Embodied Videos via Task-Execution Feedback</title>
       <link>https://huggingface.co/papers/2612.31059</link>
       <guid isPermaLink="false">hf-papers:arxiv:2612.31059</guid>
@@ -220,6 +237,35 @@
       <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
     </item>
     <item>
+      <title>RankGPO: Efficient Reward Alignment for Video Flow Models via Listwise Ranking</title>
+      <link>https://huggingface.co/papers/2612.29448</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.29448</guid>
+      <pubDate>Thu, 17 Dec 2026 18:59:58 +0000</pubDate>
+      <dc:creator>Connor Dunlop</dc:creator>
+      <dc:creator>Pinar Yanardag</dc:creator>
+      <description>&lt;p&gt;Group Relative Policy Optimization (GRPO) has driven remarkable progress in aligning large language models, but extending it to video diffusion models remains a severe bottleneck. The most efficient video samplers are flow-matching models built on deterministic ODE-based generative processes, and this determinism fundamentally conflicts with the stochastic sampling that GRPO&amp;#x27;s policy-gradient framework requires. Existing work bridges the gap through ODE-to-SDE conversion, transforming the deterministic ODE into an equivalent SDE to inject the noise GRPO needs, but the resulting samplers are inefficient and converge slowly. We propose a groupwise policy optimization algorithm that directly learns from the relative ranking among samples drawn from the same prompt. Intuitively, the model is trained to rank: samples favored by the reward model should incur lower flow-matching velocity prediction error, and a cross-entropy between the reward-induced and model-induced ranking distributions over each group provides a smooth, differentiable objective that enforces this. Since the method does not need stochastic policy-gradient rollouts, it preserves the efficient deterministic ODE sampler throughout training, leading to substantially faster convergence. On video generation benchmarks, this approach requires far fewer GPU-hours than SDE-based GRPO baselines while achieving superior performance on both in-domain and out-of-domain metrics.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.29448"&gt;arXiv:2612.29448&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.29448"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>Amnesic Orchestration: Multi-Model Agentic Mathematical Discovery on Small Token Budgets</title>
+      <link>https://huggingface.co/papers/2612.29781</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.29781</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>T. J. Barton</dc:creator>
+      <dc:creator>DX Research Group</dc:creator>
+      <description>&lt;p&gt;Current autonomous research systems follow two designs: single-model extended thinking that runs one continuous reasoning trace for hours per problem, or context-engineered multi-agent loops that pass growing narrative summaries across turns. We audit 809 long-context sessions (74,175 planner steps, 123,786 tool calls) and 44 cross-platform transcripts (82.14 MB). Exact file-edit recall stays flat through 510k active prompt tokens (98.11% above 500k versus 98.34% at 100k to 200k, r = +0.0081). Long sessions stall from Frame Lock. Past 200k transcript characters, one untested reduction stop cuts subsequent tool calls by 32.4%, and auto-compaction copies dead coordinate choices and unproved impossibility claims into every restart. We present Amnesic Orchestration, an operating method implemented in LABRAT and ChatSnap that discards assistant prose at episode and model boundaries. Short waves (97,067 median output tokens across 1,916 math episodes) coordinate across Gemini 4 Carbon, GPT-6.2/6.3 Astra, Claude Fable 5.2 / Opus 5.5, Nous Research Hermes 4 / Hermes Agent, and Qwen4 using 1.8k-token zero-LLM Carry seeds (Context Shedding), 50/50 full/amnesia splits, disjoint structural lenses, multi-ring code falsifiers, and zero-import [] Lean 4.37.0 kernel checks. Across 85 rounds, this method proved 2,032 zero-import Lean 4 theorems (&amp;lt;58s bare-kernel replay), including a 12-multiplication division-free monic cubic resultant over any commutative ring (cutting elliptic-curve ZK witness tables 3.73times from 817 to 219 columns), &amp;lt; 2^{0.3400n} all-density modular subset-sum, and 3.18times 10^6times elliptic doubling-orbit compression.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.29781"&gt;arXiv:2612.29781&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.29781"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>Division-Free Resultants, All-Density Modular Subset-Sum, and Algebraic Syzygies on Elliptic Curves</title>
+      <link>https://huggingface.co/papers/2612.29654</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.29654</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>T. J. Barton</dc:creator>
+      <description>&lt;p&gt;Using invariant-gated multi-model discovery paired with bare-kernel Lean 4.37.0 verification (11 standalone zero-import modules, 2,032 machine-checked theorems), we establish six results across symbolic computation, subset-sum algorithms, elliptic-curve summation ideals, integer straight-line programs, and combinatorics on words: (1) Division-free resultant circuits over arbitrary commutative rings computing the monic cubic resultant Res_{3,3} in 12 generic multiplications (down from 15 via Bezoutian expansion and 65 via Sylvester determinants, with an F_2-optimal 5-product bilinear stage), Res_{3,2} in 6, Res_{4,3} in 15, the symmetric 4 times 4 determinant in 22, and non-native elliptic-curve zero-knowledge witness tables in 219 columns (3.73times down from 817). (2) A depth-3 eight-arm cyclic-arc Voronoi join solving modular subset-sum in certified time &amp;lt; 2^{0.339998 n} &amp;lt; 2^{0.3400 n} and space &amp;lt; 2^{0.2500 n} across all densities ρ= n / log_2 p in (0, infty). (3) Syzygy structure for Semaev summation polynomials on E_7 : y^2 = x^3 + 7, including Kronecker rank 5 cdot 3^{m-1}, an 18-term self-isotropic quartic dropping f_6(3 mid 3) to rank 68 &amp;lt; 70, right-way 3-SAT and modular subset-sum reductions into arbitrary-point zero-sum ideals, and 84.26 KiB evaluation of degree-2^{35} doubling-orbit polynomials. (4) Torsion-layer Hilbert polynomials through depth 5 (1024 d - 10260 at d_5^star = 23), central trinomial SL_3 pullback spectra, and Cauchy separation rank 2 cdot 4^m + 4k - 3. (5) Hasse-binomial stencils proving minimum integer moment-annihilating norms 2 gcd(M, H^k(2k)!/k!) on HZ cup (HZ+1). (6) Extremal endpoints (W-1)^2, W(W-1) and step bound c ge 2^k - 1 (k ge 4) for monochromatic dyadic Thue-Morse progressions.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.29654"&gt;arXiv:2612.29654&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.29654"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
       <title>ActionMeshV2: Self-Supervised 3D Shape Factorization for Long 4D Generation</title>
       <link>https://huggingface.co/papers/2612.29558</link>
       <guid isPermaLink="false">hf-papers:arxiv:2612.29558</guid>
@@ -342,6 +388,18 @@
       <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
     </item>
     <item>
+      <title>GenMap: Scaling Feed-Forward 3D Reconstruction with Video Generative Priors</title>
+      <link>https://huggingface.co/papers/2612.22925</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.22925</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Qi Wu</dc:creator>
+      <dc:creator>Tarasha Khurana</dc:creator>
+      <dc:creator>Deva Ramanan</dc:creator>
+      <dc:creator>Khiem Vuong</dc:creator>
+      <description>&lt;p&gt;Most multi-view feed-forward 3D reconstruction models build on image encoders pretrained through self-distillation (e.g., DINO). We show that video diffusion models offer a stronger foundation for scaling 3D reconstruction, delivering greater gains in geometric accuracy as pretrained model capacity increases. Video generation provides scalable self-supervision for learning relationships across observations, but transferring these priors to multi-view geometric prediction requires an effective architecture. We introduce GenMap, a feed-forward model that combines pretrained video diffusion transformers with direct geometric decoding to jointly predict scene geometry, camera poses, intrinsics, and metric scale from sparse, unposed images in a single forward pass. Using the same training data, geometric supervision, and training schedule, video diffusion backbones ranging from 1.3B to 14B parameters exhibit substantially steeper accuracy improvements than DINO-initialized MapAnything models spanning 0.3B to 6.7B. After further training on the same datasets as MapAnything (Apache), our 14B model achieves the best pointmap accuracy in MapAnything&amp;#x27;s published benchmark, surpassing VGGT-Ω, Depth Anything 3, and MapAnything in both two- and four-view reconstruction. It reduces average pointmap error by over 30% relative to MapAnything (Apache) while seeing substantially fewer training images. These results establish video generative pretraining as a practical foundation for scaling feed-forward 3D reconstruction. Project page: https://gen-map.github.io/&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.22925"&gt;arXiv:2612.22925&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.22925"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
       <title>vHarness: Formally Verifying AI Agent Harnesses via a Microkernel Architecture</title>
       <link>https://huggingface.co/papers/2612.20556</link>
       <guid isPermaLink="false">hf-papers:arxiv:2612.20556</guid>
@@ -447,6 +505,17 @@
       <dc:creator>Yilin Han</dc:creator>
       <dc:creator>Zhixiang Ren</dc:creator>
       <description>&lt;p&gt;Advances in biomolecular structure prediction have transformed structural biology, yet understanding the finite-temperature dynamics underlying molecular recognition, conformational transitions and biological function remains a central challenge. Here we introduce LQ-Molecule, a non-Markovian generative model of all-atom dynamics for proteins, non-covalent protein-ligand complexes and nucleic acids. Inspired by the history dependence arising from integrating out solvent degrees of freedom, LQ-Molecule incorporates a multiscale memory mechanism into a dual-track spatiotemporal diffusion architecture. Trained on explicit-solvent solute trajectories, LQ-Molecule generates multi-hundred-nanosecond trajectories from a single structure (without external equilibration or user-supplied multiple sequence alignments) or from multi-lag conformations. Across five matched benchmarks (262 systems), LQ-Molecule achieves state-of-the-art overall performance in conformational distributions, temporal correlations and local geometry relative to leading trajectory, sampling and structure-prediction models. In a single-GPU benchmark spanning 22 models, LQ-Molecule achieves over 100-fold acceleration relative to explicit-solvent enhanced sampling. Generated ensembles also improve agreement with experimental observables over static structures. Beyond forward simulation, unified temporal conditioning enables collective-variable-free transition-pathway generation, sparse trajectory reconstruction and velocity-free retrodiction. Applications to cryptic pockets, transient intermediates, binding kinetics and mutation-dependent functional responses connect biomolecular dynamics with biological function.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.11317"&gt;arXiv:2612.11317&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.11317"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>Privacy-Preserving Video Understanding with Small Vision-Language Models</title>
+      <link>https://huggingface.co/papers/2612.08468</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.08468</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Carlos Hinojosa</dc:creator>
+      <dc:creator>Jhon Lopez</dc:creator>
+      <dc:creator>Bernard Ghanem</dc:creator>
+      <description>&lt;p&gt;Recent advances in vision-language models (VLMs) enable smart home systems to understand human activities. Collaborative inference keeps raw video local by sending an embedding from the device to the cloud. However, this embedding can still reveal identity, location, and links across recordings. We propose a privacy-preserving framework in which a small on-device VLM encoder learns to produce privacy-protected video embeddings for a frozen cloud VLM decoder that answers approved action and object questions. We introduce a Linkability Suppression Loss (LSL) that combines action conditioning and an explicit stopping rule to discourage same-recording matching, while action supervision and decoder consistency retain task information. Experiments on Charades and Toyota Smarthome show reduced identification and recording linkage for people excluded from encoder training and model selection. On Toyota, clip re-identification falls from 0.840 to 0.310, while action accuracy remains close to the baseline (0.626 versus 0.636). These privacy gains persist when attackers combine multiple clips or adapt the cloud decoder to recover private information. On Charades, the cloud decoder also answers approved questions not used during training.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.08468"&gt;arXiv:2612.08468&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.08468"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
       <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
     </item>
     <item>

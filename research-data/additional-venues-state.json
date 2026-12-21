@@ -36985,20 +36985,259 @@
     },
     "2026.tacl-1.119": {
       "id": "2026.tacl-1.119",
-      "title": "Erratum: Language Models Can Resolve Reference Compositionally, But It’s Not Their Native Strength: The Case of the Personal Relation Task",
+      "title": "Fair-GPTQ: Bias-Aware Quantization for Large Language Models",
       "url": "https://aclanthology.org/2026.tacl-1.119/",
       "authors": [
-        "Bart Evelo",
-        "Meaghan Fowlie",
-        "Denis Paperno"
+        "Irina Proskurina",
+        "Guillaume Metzler",
+        "Julien Velcin"
       ],
-      "abstract": "",
-      "doi": "10.1162/tacl.x.779",
+      "abstract": "The high memory demands of generative language models have drawn attention to quantization, which reduces memory usage by mapping model weights to lower-precision integers. However, recent empirical studies show that, while efficient, quantization can increase the likelihood of generating biased outputs and degrade performance on fairness benchmarks. In this work, we draw new links between quantization and model fairness by adding explicit group-fairness constraints to the quantization objective and introduce Fair-GPTQ, the first quantization method explicitly designed to reduce unfairness in large language models. The added constraints guide the learning of the rounding operation toward less-biased text generation for protected groups. Specifically, we focus on stereotype generation involving occupational bias and discriminatory language spanning gender, race, and religion. Fair-GPTQ has minimal impact on performance, preserving at least 90% of baseline accuracy on zero-shot benchmarks, reduces unfairness relative to a half-precision model, and retains the memory and speed benefits of 4-bit quantization.",
+      "doi": "10.1162/tacl.a.816",
       "dates": {
         "publication": "2026",
         "publication_source": "ACL Anthology volume"
       },
       "first_seen": "2026-10-27T01:51:41.669866+00:00"
+    },
+    "2026.tacl-1.120": {
+      "id": "2026.tacl-1.120",
+      "title": "Event Interaction in Low-Rank Bottlenecks for Temporal Relation Extraction",
+      "url": "https://aclanthology.org/2026.tacl-1.120/",
+      "authors": [
+        "Wei Sun",
+        "Tingyu Qu",
+        "Jesse Davis",
+        "Marie-Francine Moens"
+      ],
+      "abstract": "Temporal relation extraction determines whether an event occurs before, after, or simultaneously with another event. Therefore, it relies on accurately modeling how the two events interact. Mainstream systems achieve this by concatenating event spans or using shallow fusion, which works well when all model parameters are trainable. However, in parameter-efficient fine-tuning, low-rank bottlenecks restrict information flow and prevent these interaction signals from passing through, leading to clear performance drops. To address this limitation, we propose a theoretically grounded architecture, Convolutional Bottleneck Interaction (CBI), which first applies lightweight depthwise convolution to enhance event representations and then uses element-wise multiplication to capture effective event-event interactions inside the bottleneck. Across five datasets and seven backbone models in the Adapter and LoRA settings, CBI provides consistent and substantial gains, up to +31.7 micro F1, while adding minimal computational cost, showing that explicit interaction inside low-rank spaces is crucial for temporal relation extraction. The code is available at https://github.com/VRCMF/CIF.git.",
+      "doi": "10.1162/tacl.a.817",
+      "dates": {
+        "publication": "2026",
+        "publication_source": "ACL Anthology volume"
+      },
+      "first_seen": "2026-12-21T21:26:44.005633+00:00"
+    },
+    "2026.tacl-1.121": {
+      "id": "2026.tacl-1.121",
+      "title": "Queer NLP: A Critical Survey on Literature Gaps, Biases and Trends",
+      "url": "https://aclanthology.org/2026.tacl-1.121/",
+      "authors": [
+        "Sabine Weber",
+        "Angelina Wang",
+        "Ankush Gupta",
+        "Arjun Subramonian",
+        "Dennis Ulmer",
+        "Eshaan Tanwar",
+        "Geetanjali Aich",
+        "Hannah Devinney",
+        "Jacob Hobbs",
+        "Jennifer Mickel",
+        "Joshua Tint",
+        "Mae Sosto",
+        "Ray Groshan",
+        "Simone Astarita",
+        "Vagrant Gautam",
+        "Verena Blaschke",
+        "William Agnew",
+        "Wilson Y Lee",
+        "Yanan Long"
+      ],
+      "abstract": "Natural language processing (NLP) technologies are rapidly reshaping how language is created, processed, and interpreted by humans. With current and potential applications in hiring, law, healthcare, and other areas that impact people’s lives, understanding and mitigating harms towards marginalized groups is critical. In this survey, we examine NLP research papers that explicitly address the relationship between LGBTQIA+ communities and NLP technologies. We systematically review all such papers published in the ACL Anthology up until February 2026 (n=122), to answer the following research questions: (1) What are current research trends? (2) What gaps exist in terms of topics and methods? (3) What areas are open for future work? We find that while the number of papers on queer NLP has grown within the last few years, most papers take a reactive rather than a proactive approach, focusing on shortcomings of existing systems rather than creating new solutions. Our survey uncovers many opportunities for future work, especially regarding stakeholder involvement, intersectionality, interdisciplinarity, and languages other than English. We also offer an outlook from a queer studies perspective, highlighting understudied topics and blind spots in the harms addressed in NLP papers. Beyond being a roadmap of what has been done, this survey is a call to action for work towards more just and inclusive NLP technologies. webersab/queer_NLP_bib",
+      "doi": "10.1162/tacl.a.818",
+      "dates": {
+        "publication": "2026",
+        "publication_source": "ACL Anthology volume"
+      },
+      "first_seen": "2026-12-21T21:26:44.005633+00:00"
+    },
+    "2026.tacl-1.122": {
+      "id": "2026.tacl-1.122",
+      "title": "Geometric Signatures of Post-Training in LLM Reasoning Trajectories: Separating Observability from Transferability",
+      "url": "https://aclanthology.org/2026.tacl-1.122/",
+      "authors": [
+        "Tianlin Chen",
+        "Yiting Cai"
+      ],
+      "abstract": "Post-training can turn the same pretrained backbone into an instruction follower, a domain specialist, or a reasoning-distilled model. We ask whether these variants leave measurable internal traces and whether those traces improve inference-time decisions. We represent generated-token hidden states as layer-wise trajectories and summarize their length-residualized correctness associations in a metric-by-layer geometric signature. We evaluate observability, candidate-selection utility, and intervention efficacy separately. In retained retrospective artifacts collected under a fixed prompt, decoder, and problem slice, matched-width Qwen2.5-derived variants exhibit different signature matrices. Retrospective bootstrap, budget-sensitivity, and scale audits reveal recurring contrasts but protocol-sensitive nearest-neighbor topology; a separately preregistered fresh confirmation chain did not qualify because of its truncation gate. The signatures are therefore descriptive, protocol-bounded diagnostics, not universal fingerprints. Stricter controls change the downstream conclusions. On shared K=8 candidate pools, GeoVote (geometric voting) does not improve selection over majority, length, and likelihood controls. In the locked Qwen-Instruct intervention comparison, every source-derived, target-calibrated, conventional, sparse, sign-reversed, and matched-random row has a 95% paired confidence interval that includes zero relative to no steering. A separate corrected R1-Distill short-envelope rerun is also null but remains cap-saturated. Source transfer likewise fails to improve MATH-500, SVAMP, or long-context evaluations. Among six pre-declared label budgets, one five-label cell reaches +11 pp (Holm-adjusted p=0.0443), but the non-monotone curve does not exhibit a dose–response pattern and is not presented as a label-efficiency or transfer effect. We conclude that trajectory geometry provides a protocol-bounded, auditable measurement of post-training differences; selection utility and transferable control require separate evidence.",
+      "doi": "10.1162/tacl.a.819",
+      "dates": {
+        "publication": "2026",
+        "publication_source": "ACL Anthology volume"
+      },
+      "first_seen": "2026-12-21T21:26:44.005633+00:00"
+    },
+    "2026.tacl-1.123": {
+      "id": "2026.tacl-1.123",
+      "title": "Adaptive Relation-Specific Ensemble Learning for Knowledge Graph Completion",
+      "url": "https://aclanthology.org/2026.tacl-1.123/",
+      "authors": [
+        "Huda Hakami",
+        "Danushka Bollegala"
+      ],
+      "abstract": "Knowledge graph embedding (KGE) models learn representations of entities and relations to infer missing links in knowledge graphs. Existing KGE models employ different scoring functions to capture diverse relational patterns, yet no single model effectively represents all relation types. Consequently, ensemble methods have been proposed to combine multiple pretrained KGE models. However, existing ensembles are relation-independent, overlooking that different KGE models excel on different relation types. In this work, we propose Adaptive Relation-specific Weighted Ensemble (AReWE), a relation-aware ensemble framework that jointly fine-tunes pretrained KGE models.1 AReWE combines global optimization through a novel relation-specific batching strategy with local specialization via adaptive relation-specific weighted losses. Experiments on FB15K237, WN18RR, and NELL-995 demonstrate consistent improvements over existing ensemble methods and achieve state-of-the-art performance on FB15K237 and NELL-995.",
+      "doi": "10.1162/tacl.a.820",
+      "dates": {
+        "publication": "2026",
+        "publication_source": "ACL Anthology volume"
+      },
+      "first_seen": "2026-12-21T21:26:44.005633+00:00"
+    },
+    "2026.tacl-1.124": {
+      "id": "2026.tacl-1.124",
+      "title": "Semantic CodeSwitching for LowResource Language Adaptation",
+      "url": "https://aclanthology.org/2026.tacl-1.124/",
+      "authors": [
+        "Santosh Srinath Kaza",
+        "Abhijit Das"
+      ],
+      "abstract": "Cross-lingual adaptation remains a significant challenge for Large Language Models (LLMs) and Vision-Language Models (VLMs), particularly for low-resource languages. While the synthetic generation of code-switched text is an effective cross-lingual adaptation strategy, stochastic word replacement often degrades semantic integrity. We propose Semantic Code-Switching (SCS), a framework ensuring high-fidelity cross-lingual augmentation. We first train a Semantic Alignment Scorer to predict contextual similarity between matrix and code-switched sentences, then integrate this scorer into training pipelines via temperature-scaled sampling. Across diverse tasks, SCS consistently outperforms baselines like CoSDA-ML. Our method is especially robust for typologically distant languages, offering a scalable solution for multilingual adaptation without requiring parallel corpora.",
+      "doi": "10.1162/tacl.a.821",
+      "dates": {
+        "publication": "2026",
+        "publication_source": "ACL Anthology volume"
+      },
+      "first_seen": "2026-12-21T21:26:44.005633+00:00"
+    },
+    "2026.tacl-1.125": {
+      "id": "2026.tacl-1.125",
+      "title": "Probing Omissions and Distortions in Transformer-based RDF-to-Text Models",
+      "url": "https://aclanthology.org/2026.tacl-1.125/",
+      "authors": [
+        "Juliette Faille",
+        "Albert Gatt",
+        "Claire Gardent"
+      ],
+      "abstract": "In Natural Language Generation (NLG), important information is sometimes omitted in the output text. To better understand and analyse how this type of mistake arises, we focus on RDF-to-Text generation and explore two methods of probing omissions in the encoder output of BART (Lewis et al., 2020) and of T5 (Raffel et al., 2019): (i) a novel parameter-free probing method based on the computation of cosine similarity between embeddings of RDF graphs and of RDF graphs in which we removed some entities and (ii) a parametric probe which performs binary classification on the encoder embeddings to detect omitted entities. We also extend our analysis to distorted entities, i.e. entities that are not fully correctly mentioned in the generated text (e.g. misspelling of entity, wrong units of measurement). We found that both omitted and distorted entities can be probed in the encoder’s output embeddings. This suggests that the encoder emits a weaker signal for these entities and therefore is responsible for some loss of information. This also shows that probing methods can be used to detect mistakes in the output of NLG models.",
+      "doi": "10.1162/tacl.a.824",
+      "dates": {
+        "publication": "2026",
+        "publication_source": "ACL Anthology volume"
+      },
+      "first_seen": "2026-12-21T21:26:44.005633+00:00"
+    },
+    "2026.tacl-1.126": {
+      "id": "2026.tacl-1.126",
+      "title": "Triospect: A Three-Dimensional Framework for Robust Statistical AI-Generated Text Detection Against Diverse Attacks",
+      "url": "https://aclanthology.org/2026.tacl-1.126/",
+      "authors": [
+        "Guangsheng Bao",
+        "Lihua Rong",
+        "Yanbin Zhao",
+        "Xiao Yu",
+        "Qiji Zhou",
+        "Yue Zhang"
+      ],
+      "abstract": "Existing AI-generated text detectors are vulnerable to attacks that manipulate textual characteristics. In this study, we propose a novel Triospect Detection Framework by using additional perspectives of content (core ideas) and expression (stylistic elements) within a given text. Experiments on two benchmarks involving 17 attacks, 12 domains, and 17 source models demonstrate that Triospect is robust against these attacks. It improves the strong baseline by a significant margin of 22.3% (AUROC) and 13% (TPR01) on the Humanize-16K after-attack subset, and by 9.1% (AUROC) and 22% (TPR01) on the adversarial RAID. This framework marks a pioneering effort in statistical methods to enhance detection reliability against attacks. We release our data and code at https://github.com/baoguangsheng/triospect.",
+      "doi": "10.1162/tacl.a.825",
+      "dates": {
+        "publication": "2026",
+        "publication_source": "ACL Anthology volume"
+      },
+      "first_seen": "2026-12-21T21:26:44.005633+00:00"
+    },
+    "2026.tacl-1.127": {
+      "id": "2026.tacl-1.127",
+      "title": "Think Like a Doctor: Conversational Diagnosis through the Exploration of Diagnostic Knowledge Graphs",
+      "url": "https://aclanthology.org/2026.tacl-1.127/",
+      "authors": [
+        "Jeongmoon Won",
+        "Seungwon Kook",
+        "Yohan Jo"
+      ],
+      "abstract": "Conversational diagnosis requires multiturn history-taking, where an agent asks clarifying questions to refine differential diagnoses under incomplete information. Existing approaches often rely on the parametric knowledge of a model or the unrealistic assumption that patients provide rich and concrete information. To address these limitations, we propose KGCQ, a conversational diagnosis system that explores a diagnostic knowledge graph to reason in three steps: (i) generating diagnostic hypotheses from the dialogue context, (ii) extracting a subgraph for diagnostic evidence, and (iii) verifying hypotheses through clarifying questions, which are repeated until a final diagnosis is reached. Since evaluating the system requires a realistic patient simulator that responds to the system’s questions, we adopt PatientSim, a persona-driven patient simulator, together with patient profiles from MIMIC-IV. We further adapt it with low-specificity symptom reporting to reflect how real-world patients describe symptoms vaguely during early clinical encounters. Experiments show improved diagnostic accuracy and efficiency over strong baselines, and physician evaluations support the realism of our simulator and the clinical utility of the generated clarifying questions. Our code is available at https://github.com/holi-lab/KGCQ.",
+      "doi": "10.1162/tacl.a.826",
+      "dates": {
+        "publication": "2026",
+        "publication_source": "ACL Anthology volume"
+      },
+      "first_seen": "2026-12-21T21:26:44.005633+00:00"
+    },
+    "2026.tacl-1.128": {
+      "id": "2026.tacl-1.128",
+      "title": "Structuring the Space of Perspectives",
+      "url": "https://aclanthology.org/2026.tacl-1.128/",
+      "authors": [
+        "Agnese Daffara",
+        "Sebastian Padó",
+        "Tanise Ceron"
+      ],
+      "abstract": "The same event can be reported from different perspectives depending on the experiences, background, and beliefs of the writer or speaker. A variety of NLP areas engage with perspectives, spanning from text analysis to algorithm optimization. A wide range of operative concepts (such as stances, sentiment, frames, and arguments) has been used to capture perspectives in texts, however the precise relationships among those concepts remain unclear. Arguably, a deeper theoretical understanding of these concepts would empower more effective research on perspectives. In this paper, we address this gap by reviewing the space of perspectives in NLP and defining a set of properties that help distinguishing perspective-related concepts. Our analysis leads us to posit a hierarchy which organizes these concepts linearly along a single axis. Finally, we show how this principled conceptual hierarchy can help researchers navigate the field and select operationalizations of perspective that align with their specific research objectives.",
+      "doi": "10.1162/tacl.a.827",
+      "dates": {
+        "publication": "2026",
+        "publication_source": "ACL Anthology volume"
+      },
+      "first_seen": "2026-12-21T21:26:44.005633+00:00"
+    },
+    "2026.tacl-1.129": {
+      "id": "2026.tacl-1.129",
+      "title": "When Can We Trust the Sparse Lens? A Certification Framework for SAE Faithfulness",
+      "url": "https://aclanthology.org/2026.tacl-1.129/",
+      "authors": [
+        "Dibyanayan Bandyopadhyay",
+        "Asif Ekbal"
+      ],
+      "abstract": "Sparse autoencoders (SAEs) are increasingly used to study internal representations in language models (LMs), but it remains unclear when an SAE-based representation reliably preserves the underlying model’s predictive behavior. We introduce a post-hoc certification framework for this purpose. At a chosen layer, we replace the model’s hidden activation with its pretrained SAE reconstruction and derive a bound on the expected loss of the original frozen LM through this SAE-based proxy. The resulting certificate depends on three quantities measured on held-out data: the proxy risk, the reconstruction loss gap, and support mismatch between the calibration feature pool and new inputs. We further derive a more conservative exact-P extension whose proxy-risk concentration term is uniform over all feature pools of the same size. Empirically, the certificates become non-vacuous for GPT-2 Small, Gemma-2B, and Llama-3-8B. A detailed layerwise study of Llama-3-8B shows that later layers are easier to certify, driven mainly by improved reconstruction fidelity and weaker downstream amplification of reconstruction error. GPT-2 Small shows much weaker layer dependence, indicating that this pattern is not universal across model–SAE pairs. Overall, the framework provides a practical way to determine whether an SAE representation preserves enough of a frozen LM’s predictive behavior to support certification of the original model.",
+      "doi": "10.1162/tacl.a.828",
+      "dates": {
+        "publication": "2026",
+        "publication_source": "ACL Anthology volume"
+      },
+      "first_seen": "2026-12-21T21:26:44.005633+00:00"
+    },
+    "2026.tacl-1.130": {
+      "id": "2026.tacl-1.130",
+      "title": "Self-Reflection Often Fails to Address Hallucination in Classical Natural Language Generation Tasks: An Empirical Study",
+      "url": "https://aclanthology.org/2026.tacl-1.130/",
+      "authors": [
+        "Lyu Xun",
+        "Guanyi Chen",
+        "Tingting He"
+      ],
+      "abstract": "Hallucination remains a major obstacle to the reliable use of large language models (LLMs). Recent work has suggested self-reflection as a promising low-cost strategy for hallucination mitigation, based on the assumption that LLMs can detect and revise their own errors. While this approach has shown encouraging results in question-answering, its effectiveness for classical natural language generation (NLG) tasks remains unclear. In this paper, we conduct a comprehensive empirical study of self-reflection on three representative classical NLG tasks: summarisation, paraphrasing, and data-to-text generation. We evaluate eight hallucination detection strategies, ranging from coarse-grained binary judgments to fine-grained categorisation and localisation, across five open-source LLMs. Our results show that self-reflection yields statistically significant hallucination reductions only in limited settings, and the gains are small and inconsistent across tasks, models, and detection strategies. Further analysis reveals that the core limitation lies in poor self-diagnosis: LLMs systematically miscalibrate their own hallucination detection, leading to ineffective or misdirected revisions. We further show that using a substantially stronger external LLM to identify hallucinations can improve weaker models, but this weakens the practical appeal of self-reflection as a lightweight mitigation strategy. In addition, iterative self-reflection provides negligible extra benefits beyond the initial round. These findings suggest that there is little evidence that current self-reflection techniques provide a robust solution to hallucination in classical NLG, highlighting the need for more task-aware mitigation methods. We make the code available at: github.com/hydrogenair/SelfRef-NLG-Hallucinate.",
+      "doi": "10.1162/tacl.a.829",
+      "dates": {
+        "publication": "2026",
+        "publication_source": "ACL Anthology volume"
+      },
+      "first_seen": "2026-12-21T21:26:44.005633+00:00"
+    },
+    "2026.tacl-1.131": {
+      "id": "2026.tacl-1.131",
+      "title": "Generative Text Modeling and Language-Guided Visual Attention for Deciphering Palimpsests",
+      "url": "https://aclanthology.org/2026.tacl-1.131/",
+      "authors": [
+        "Robin Hollifeldt",
+        "Tianru Zhang",
+        "Jessica Ström",
+        "Ekta Vats"
+      ],
+      "abstract": "Recovering obscured text in palimpsests, i.e. the manuscripts where the original writing (under-text) was erased and overwritten for reuse, is vital for preserving lost information. Due to the nature of the material, such a task can be highly challenging and time-consuming. This paper presents an approach towards automated palimpsest handwritten text modeling for under-text recovery. We investigate generative models, including Generative Adversarial Networks (GANs) and diffusion models, and design a custom denoising diffusion model that learns structured noise patterns to reconstruct the under-text. The recovered text is subsequently processed by a fine-tuned, attention-based handwritten text recognition network. Furthermore, we investigate a language-guided recognition framework that leverages textual class descriptions as informative priors, enabling the text recognition model to distinguish meaningful features from noise. This is achieved by grounding task-specific descriptions, phrased in words or sentences, through visual attention maps generated by pretrained vision-language models like CLIP (Contrastive Language-Image Pre-training). To facilitate future research and benchmarking, we release new datasets for synthetic palimpsests (currently scarce), CLIP-compatible text descriptions, and pretrained models with code.",
+      "doi": "10.1162/tacl.a.830",
+      "dates": {
+        "publication": "2026",
+        "publication_source": "ACL Anthology volume"
+      },
+      "first_seen": "2026-12-21T21:26:44.005633+00:00"
+    },
+    "2026.tacl-1.132": {
+      "id": "2026.tacl-1.132",
+      "title": "Extending Item Response Theory for Efficient and Meaningful Multilingual Evaluation",
+      "url": "https://aclanthology.org/2026.tacl-1.132/",
+      "authors": [
+        "Gili Lior",
+        "Tzviel Frostig",
+        "Gabriel Stanovsky",
+        "Matan Eyal"
+      ],
+      "abstract": "Multilingual benchmarks are central to evaluating large language models (LLMs) across languages, but they suffer from three issues: exhaustive evaluation scales linearly with the number of languages, automatic translation introduces errors that are easily missed at scale, and some items conflate general and culture-specific knowledge. We address all three with a unified statistical framework, Multilingual-IRT, which extends Item Response Theory with per-language difficulty deviations, split discriminability separating content from language effects, and per-language ability residuals. Fitting Multilingual-IRT on 25 LLMs across a total of 29 languages over two multilingual benchmarks covering different domains and task types, we show that the fitted parameters support three practical applications: predicting performance on unobserved instances with up to 16% lower error than the strongest accuracy-based baseline, identifying translation errors across a wide distribution of languages, and recovering culture-specific items that non-parametric baselines miss.1",
+      "doi": "10.1162/tacl.a.831",
+      "dates": {
+        "publication": "2026",
+        "publication_source": "ACL Anthology volume"
+      },
+      "first_seen": "2026-12-21T21:26:44.005633+00:00"
     }
   },
   "jaamas": {
@@ -131358,10 +131597,10 @@
       ],
       "abstract": "",
       "dates": {
-        "print": "2026-12",
-        "publisher": "2026-12",
+        "print": "2027-02",
+        "publisher": "2027-02",
         "registered": "2026-12-12",
-        "publication": "2026-12",
+        "publication": "2027-02",
         "publication_source": "print"
       },
       "first_seen": "2026-12-12T12:11:24.350915+00:00"
@@ -132162,10 +132401,10 @@
       ],
       "abstract": "",
       "dates": {
-        "print": "2026-12",
-        "publisher": "2026-12",
+        "print": "2027-02",
+        "publisher": "2027-02",
         "registered": "2026-12-18",
-        "publication": "2026-12",
+        "publication": "2027-02",
         "publication_source": "print"
       },
       "first_seen": "2026-12-18T01:53:59.132274+00:00"
@@ -132310,10 +132549,10 @@
       ],
       "abstract": "",
       "dates": {
-        "print": "2026-12",
-        "publisher": "2026-12",
+        "print": "2027-02",
+        "publisher": "2027-02",
         "registered": "2026-12-19",
-        "publication": "2026-12",
+        "publication": "2027-02",
         "publication_source": "print"
       },
       "first_seen": "2026-12-20T01:25:15.643932+00:00"
@@ -132469,6 +132708,158 @@
         "publication_source": "print"
       },
       "first_seen": "2026-12-21T16:05:44.837546+00:00"
+    },
+    "10.1016/j.knosys.2026.117552": {
+      "id": "10.1016/j.knosys.2026.117552",
+      "title": "PriorPept: Peptide language modeling with physicochemical prior denoising for transferable representation learning",
+      "url": "https://doi.org/10.1016/j.knosys.2026.117552",
+      "doi": "10.1016/j.knosys.2026.117552",
+      "authors": [
+        "Lijun Zhou",
+        "Lu Meng",
+        "Daoqian Dong",
+        "Chuanhao Yang"
+      ],
+      "abstract": "",
+      "dates": {
+        "print": "2026-12",
+        "publisher": "2026-12",
+        "registered": "2026-12-21",
+        "publication": "2026-12",
+        "publication_source": "print"
+      },
+      "first_seen": "2026-12-21T21:26:44.005633+00:00"
+    },
+    "10.1016/j.knosys.2026.117510": {
+      "id": "10.1016/j.knosys.2026.117510",
+      "title": "Prototype-bottleneck feature reconstruction for few-shot open-set compound radar jamming signal recognition",
+      "url": "https://doi.org/10.1016/j.knosys.2026.117510",
+      "doi": "10.1016/j.knosys.2026.117510",
+      "authors": [
+        "Yang Chen",
+        "Zhiquan Bai",
+        "Xiaolei Wan",
+        "Siyu Tian",
+        "Hongwu Liu",
+        "Jian Dai",
+        "Xinhong Hao",
+        "Xiaopeng Yan"
+      ],
+      "abstract": "",
+      "dates": {
+        "print": "2026-12",
+        "publisher": "2026-12",
+        "registered": "2026-12-21",
+        "publication": "2026-12",
+        "publication_source": "print"
+      },
+      "first_seen": "2026-12-21T21:26:44.005633+00:00"
+    },
+    "10.1016/j.knosys.2026.117534": {
+      "id": "10.1016/j.knosys.2026.117534",
+      "title": "Heterogeneous complementary dual-teacher knowledge distillation for lightweight pest recognition",
+      "url": "https://doi.org/10.1016/j.knosys.2026.117534",
+      "doi": "10.1016/j.knosys.2026.117534",
+      "authors": [
+        "Kaili Wang",
+        "Qi He",
+        "Yuxing Qin",
+        "Chao He",
+        "Wei Li",
+        "Xiao Wu"
+      ],
+      "abstract": "",
+      "dates": {
+        "print": "2026-12",
+        "publisher": "2026-12",
+        "registered": "2026-12-21",
+        "publication": "2026-12",
+        "publication_source": "print"
+      },
+      "first_seen": "2026-12-21T21:26:44.005633+00:00"
+    },
+    "10.1016/j.knosys.2026.117550": {
+      "id": "10.1016/j.knosys.2026.117550",
+      "title": "Pair-level fusion within multi-view representations for cold-start drug–target interaction prediction on knowledge graphs",
+      "url": "https://doi.org/10.1016/j.knosys.2026.117550",
+      "doi": "10.1016/j.knosys.2026.117550",
+      "authors": [
+        "Hwarang Kwon",
+        "Jeongho Kim",
+        "Jaehee Jung"
+      ],
+      "abstract": "",
+      "dates": {
+        "print": "2026-12",
+        "publisher": "2026-12",
+        "registered": "2026-12-21",
+        "publication": "2026-12",
+        "publication_source": "print"
+      },
+      "first_seen": "2026-12-21T21:26:44.005633+00:00"
+    },
+    "10.1016/j.knosys.2026.117546": {
+      "id": "10.1016/j.knosys.2026.117546",
+      "title": "LRDO: Local Robust Density Oversampling for imbalanced classification",
+      "url": "https://doi.org/10.1016/j.knosys.2026.117546",
+      "doi": "10.1016/j.knosys.2026.117546",
+      "authors": [
+        "Fatih Sağlam"
+      ],
+      "abstract": "",
+      "dates": {
+        "print": "2026-12",
+        "publisher": "2026-12",
+        "registered": "2026-12-21",
+        "publication": "2026-12",
+        "publication_source": "print"
+      },
+      "first_seen": "2026-12-21T21:26:44.005633+00:00"
+    },
+    "10.1016/j.knosys.2026.117548": {
+      "id": "10.1016/j.knosys.2026.117548",
+      "title": "SchemaRAG: Iterative retrieval-augmented generation with concept-level knowledge graphs",
+      "url": "https://doi.org/10.1016/j.knosys.2026.117548",
+      "doi": "10.1016/j.knosys.2026.117548",
+      "authors": [
+        "Yicun Liu",
+        "Yifan Wang",
+        "Yixin Cao",
+        "Guangnan Ye",
+        "Hongfeng Chai"
+      ],
+      "abstract": "",
+      "dates": {
+        "print": "2026-12",
+        "publisher": "2026-12",
+        "registered": "2026-12-21",
+        "publication": "2026-12",
+        "publication_source": "print"
+      },
+      "first_seen": "2026-12-21T21:26:44.005633+00:00"
+    },
+    "10.1016/j.knosys.2026.117538": {
+      "id": "10.1016/j.knosys.2026.117538",
+      "title": "LT-UGS: A revisit-aware long-term Gaussian Splatting framework for unstructured scene updating",
+      "url": "https://doi.org/10.1016/j.knosys.2026.117538",
+      "doi": "10.1016/j.knosys.2026.117538",
+      "authors": [
+        "Ruoyao Li",
+        "Chakming Liang",
+        "Yafei Wang",
+        "Zhendong Zhu",
+        "Mingyu Wu",
+        "Chengliang Liu"
+      ],
+      "abstract": "",
+      "dates": {
+        "print": "2026-12",
+        "publisher": "2026-12",
+        "registered": "2026-12-21",
+        "publication": "2026-12",
+        "publication_source": "print"
+      },
+      "first_seen": "2026-12-21T21:26:44.005633+00:00"
     }
   }
 }
