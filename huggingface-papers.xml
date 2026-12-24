@@ -1,9 +1,46 @@
 <?xml version='1.0' encoding='utf-8'?>
-<rss version="2.0">
+<rss xmlns:dc="http://purl.org/dc/elements/1.1/" version="2.0">
   <channel>
     <title>Hugging Face Daily Papers</title>
     <link>https://huggingface.co/papers</link>
     <description>Papers featured on Hugging Face Daily Papers, without topic filtering.</description>
     <language>en</language>
+    <item>
+      <title>Polyphase Looped Language Models</title>
+      <link>https://huggingface.co/papers/2612.39608</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.39608</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Zekun Wang</dc:creator>
+      <dc:creator>Shijie Geng</dc:creator>
+      <dc:creator>Huiyuan Chen</dc:creator>
+      <dc:creator>Chuanneng Sun</dc:creator>
+      <dc:creator>Zekai Wang</dc:creator>
+      <dc:creator>Yingqiang Ge</dc:creator>
+      <description>&lt;p&gt;A language model can be viewed as a latent-variable model that infers a latent state from the context and decodes the next token from it. Looped language models use looping as an inductive bias for this inference. They apply one block of layers to the latent state repeatedly, so that the state converges before the next token is decoded, in the hope of better reasoning. No matter how many rounds the loop runs, the state it converges to is a point estimate of the latent state. People, in contrast, are thought to hold a distribution over explanations of what they observe rather than a single explanation, and to judge from a few samples of it. Inspired by this, we estimate the distribution of the latent state. Sampling the latent state directly is costly, since each sample needs a run of the loop of its own. A polyphase looped language model instead parameterizes a neighborhood of the state that its loop has reached with a sinusoidal embedding of a phase, and computes K states in this neighborhood side by side in one forward pass. It predicts with the average of their next-token distributions and is trained on the negative log-likelihood of this average. From 140M to 1.3B parameters, polyphase models reach a lower validation loss and a higher LAMBADA accuracy and CORE than the looped language model Parcae with the same parameters and training tokens, and their training remains stable without any of the techniques that prior looped language models rely on. A model that decodes one state under the same training is comparable to Parcae. Polyphase models also reach the final loss of Parcae with fewer training tokens and generate tokens faster. Directly after pretraining, they score higher than Parcae on ARC, HellaSwag, PIQA and BBH at every size. After the same post-training on math problems, they solve more problems of GSM8K and MATH-500 at 370M parameters and above.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.39608"&gt;arXiv:2612.39608&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.39608"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>Neural Cellular Automata for Combinatorial Optimization</title>
+      <link>https://huggingface.co/papers/2612.37874</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.37874</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Idriss Malek</dc:creator>
+      <dc:creator>Abdessalam Ed-dib</dc:creator>
+      <description>&lt;p&gt;Popular heuristics for solving combinatorial optimization problems on graphs, such as greedy descent, simulated annealing, and Langevin-based samplers, often rely on local search and sampling methods. These methods use hand-designed rules to explore the space of feasible solutions. In contrast, neural solvers learn a distribution over the space of feasible solutions, with the goal of assigning more mass to low-energy samples. However, they do not consistently outperform strong sampling methods and can show a significant decrease in performance on unfamiliar graph families. In this work, we investigate whether a learned neural local rule can compete with both traditional heuristics and neural solvers while also transferring to unseen graph families. We introduce Neural Cellular Automata for Combinatorial Optimization (NCA-CO), in which each variable updates its state based on its neighbors&amp;#x27; states using a small neural network shared across the graph. To train this neural rule without labels, we optimize the expected objective value at the end of a multi-step rollout, allowing worsening moves that contribute to a lower final energy. Across seven benchmarks, NCA-CO achieves the best or joint-best result in 20 of 21 time-matched comparisons with the baselines. The learned rule also transfers better to unseen graph families than other neural solvers. Code and pretrained models: https://github.com/Idriss-Malek/NCACO&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.37874"&gt;arXiv:2612.37874&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.37874"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>OmniSpeak: Holistic Speaker Grounding of Who, Where, and When in the Wild</title>
+      <link>https://huggingface.co/papers/2612.35372</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.35372</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Zhongrui Gui</dc:creator>
+      <dc:creator>Junyu Xie</dc:creator>
+      <dc:creator>Tengda Han</dc:creator>
+      <dc:creator>Weidi Xie</dc:creator>
+      <dc:creator>Andrew Zisserman</dc:creator>
+      <description>&lt;p&gt;Active speaker detection (ASD) determines speaking activity from pre-extracted face tracks, while active speaker localization (ASL) additionally locates speakers through a cascaded detection, tracking, and classification pipeline. We present OmniSpeak, a unified framework that jointly localizes visible speakers and predicts their speaking activity directly from full-frame video. Building on the observation that audio-visual synchronization provides spatial cues for speaker localization, we pretrain dense synchronization across image regions. A query-based decoder then enables end-to-end speaker localization and speaking activity prediction. We further introduce MovieTalk, a 21.9-hour feature-film benchmark with frame-level annotations of on-screen speakers and off-screen speech. OmniSpeak outperforms multi-stage pipelines on all six localization benchmarks. A single model trained across datasets also matches or outperforms dataset-specific specialists on six of seven ASD benchmarks. Finally, a simple diarization pipeline built on OmniSpeak achieves the lowest or tied-lowest error on four of five audio-visual diarization benchmarks.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.35372"&gt;arXiv:2612.35372&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.35372"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
     </channel>
 </rss>
