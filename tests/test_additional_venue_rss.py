@@ -1,12 +1,49 @@
 from pathlib import Path
+import json
 import tempfile
 import unittest
+import urllib.error
 from unittest.mock import patch
 import xml.etree.ElementTree as ET
 
 import additional_venue_rss as agent
 
 class AdditionalVenueTests(unittest.TestCase):
+    def test_aamas_timeout_uses_only_that_years_cache_and_continues(self):
+        source = next(s for s in agent.SOURCES if s['slug'] == 'aamas')
+        cached = dict(id='old', title='Prior paper', url='https://test/old', authors=[], abstract='',
+                      doi='', dates={'publication':'2025'}, first_seen='2025-05-01')
+        raw = b'<a href="#R">Research Paper Track</a><a name="R"></a><a href="paper.pdf">New paper</a>'
+
+        def download(url):
+            if 'aamas2025/' in url:
+                raise urllib.error.URLError(TimeoutError('timed out'))
+            if 'aamas2026/' in url:
+                return raw
+            raise urllib.error.HTTPError(url, 404, 'not published', {}, None)
+
+        with tempfile.TemporaryDirectory() as temp, patch.object(agent, 'SOURCES', [source]), \
+                patch.object(agent, 'download', side_effect=download), patch.object(agent, 'record') as record:
+            root = Path(temp)
+            agent.write_json(root/agent.STATE, {'aamas': {'old':cached}})
+            agent.run(root)
+            self.assertEqual(record.call_args.args[1], 'partial')
+            self.assertIn('2025', record.call_args.kwargs['detail'])
+            rows = json.loads((root/agent.STATE).read_bytes())['aamas']
+            self.assertEqual(rows['old'], cached)
+            self.assertEqual({row['title'] for row in rows.values()}, {'Prior paper','New paper'})
+            with patch.object(agent, 'download', side_effect=TimeoutError('timed out')), \
+                    patch.object(agent, 'range', return_value=[2025, 2026], create=True):
+                agent.run(root)
+                self.assertEqual(record.call_args.args[1], 'preserved')
+                self.assertEqual(json.loads((root/agent.STATE).read_bytes())['aamas'], rows)
+
+    def test_aamas_timeout_without_matching_cache_is_reported(self):
+        source = next(s for s in agent.SOURCES if s['slug'] == 'aamas')
+        with patch.object(agent, 'download', side_effect=TimeoutError('timed out')):
+            with self.assertRaises(TimeoutError):
+                agent.collect_aamas(source, {'another': {'dates': {'publication': '2026'}}})
+
     def test_kbs_cached_rebuild_keeps_source_records_and_excludes_board(self):
         source = next(source for source in agent.SOURCES if source['slug'] == 'kbs')
         board = dict(id='board', title='Editorial Board', url='https://example.org/board',

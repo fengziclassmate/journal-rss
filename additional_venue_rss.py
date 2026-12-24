@@ -89,8 +89,10 @@ def parse_aamas(raw,url,year):
     return rows
 
 
-def collect_aamas(source):
+def collect_aamas(source, cached):
     rows=[]
+    cached_years = {row['dates']['publication'] for row in cached.values()}
+    timeouts = []
     for year in range(2025,dt.datetime.now(dt.timezone.utc).year+1):
         url=source['url']+f'aamas{year}/forms/contents.htm'
         try:raw=download(url)
@@ -98,9 +100,15 @@ def collect_aamas(source):
             if error.code!=404:raise
             print(f'AAMAS {year}: official proceedings not available (HTTP 404)',file=sys.stderr)
             continue
+        except (TimeoutError, urllib.error.URLError) as error:
+            if not isinstance(getattr(error, 'reason', error), TimeoutError) or str(year) not in cached_years:
+                raise
+            timeouts.append(str(year))
+            print(f'AAMAS {year}: official proceedings timed out; using saved records', file=sys.stderr)
+            continue
         rows.extend(parse_aamas(raw,url,year))
-    if not rows:raise ValueError('No AAMAS proceedings available')
-    return rows
+    if not rows and not timeouts:raise ValueError('No AAMAS proceedings available')
+    return rows, timeouts
 
 
 def parse_tacl(raw):
@@ -197,18 +205,26 @@ def run(root,cached=False):
     state=json.loads(state_path.read_text('utf-8')) if state_path.exists() else {}
     failures=[]
     if not cached:
-        collectors={'colm':collect_colm,'aamas':collect_aamas,'tacl':collect_tacl,'crossref':collect_crossref}
+        collectors={'colm':collect_colm,'tacl':collect_tacl,'crossref':collect_crossref}
         now=dt.datetime.now(dt.timezone.utc).isoformat()
         for source in SOURCES:
             try:
-                fresh=collectors[source['kind']](source)
+                timeouts = []
+                if source['kind'] == 'aamas':
+                    fresh, timeouts = collect_aamas(source, state.get(source['slug'], {}))
+                else:
+                    fresh=collectors[source['kind']](source)
                 selected=state.setdefault(source['slug'],{})
                 for row in fresh:
                     first_seen=selected.get(row['id'],{}).get('first_seen',now)
                     selected[row['id']]=dict(row,first_seen=first_seen)
                 write_json(state_path,state)
-                record(source['output'],'ok',len(selected),identities=selected,
-                       detail=f"Complete venue collection without topic filtering; checked {len(fresh)} source records")
+                if timeouts:
+                    record(source['output'], 'partial' if fresh else 'preserved', len(selected),
+                           detail=f"官网超时，沿用 {', '.join(timeouts)} 年缓存。本次取得 {len(fresh)} 条记录。")
+                else:
+                    record(source['output'],'ok',len(selected),identities=selected,
+                           detail=f"Complete venue collection without topic filtering; checked {len(fresh)} source records")
             except (OSError,ValueError,ET.ParseError) as error:
                 record(source['output'],'failed',detail=str(error))
                 print(f"{source['name']}: {type(error).__name__}: {error}",file=sys.stderr)

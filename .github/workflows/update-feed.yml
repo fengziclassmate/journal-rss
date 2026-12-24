@@ -165,6 +165,13 @@ jobs:
             python rss_health.py run huggingface-papers -- python huggingface_papers_rss.py
           fi
 
+      # The mailbox rebuild includes every archived day. Check the size of the
+      # deliverable after suppressing read days, keeping full unread abstracts.
+      - name: Filter read arXiv digests before checking file sizes
+        env:
+          RSS_READ_FILTER_KEY: ${{ secrets.RSS_READ_FILTER_KEY }}
+        run: python rss_read_filter.py --glob "arxiv-email-daily.xml"
+
       - name: Build health report and validate sizes
         run: |
           python rss_health.py guard

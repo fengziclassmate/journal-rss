@@ -1,5 +1,8 @@
 import json
 import os
+import shlex
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -9,6 +12,7 @@ import xml.etree.ElementTree as ET
 from arxiv_email_daily import add_delivery, run, write_outputs, load
 from research_rss import (EmailDelivery, Paper, PaperStore, fetch_arxiv_email_deliveries,
                           _write_email_only_outputs, build_daily_record)
+from rss_read_filter import hash_tokens, key_id
 
 
 class EmailDailyTests(unittest.TestCase):
@@ -101,6 +105,35 @@ class EmailDailyTests(unittest.TestCase):
         self.assertNotIn('DEEPSEEK_API_KEY',workflow)
         self.assertNotIn('ZOTERO_LIBRARY_KEY',workflow)
         self.assertIn('python arxiv_email_daily.py',workflow)
+
+    def test_daily_filter_precedes_size_check_and_keeps_unread_abstracts(self):
+        workflow = Path('.github/workflows/update-feed.yml').read_text('utf-8')
+        command = next(line.strip().removeprefix('run: ') for line in workflow.splitlines()
+                       if 'run: python rss_read_filter.py' in line and 'arxiv-email-daily.xml' in line)
+        self.assertLess(workflow.index('python arxiv_email_daily.py'), workflow.index(command))
+        self.assertLess(workflow.index(command), workflow.index('python rss_health.py guard'))
+        self.assertLess(workflow.index('python rss_health.py guard'), workflow.index('Commit feed changes'))
+        state = self.state()
+        add_delivery(state, EmailDelivery('2026-09-27', 'one', [self.paper(1)]))
+        add_delivery(state, EmailDelivery('2026-09-28', 'two', [self.paper(2, 'Unabridged abstract')]))
+        key = b'test-key'
+        hashes = hash_tokens({'guid:arxiv-email-daily:2026-09-27'}, key)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write_outputs(state, root, 'https://example.test')
+            archive = root/'arxiv-email-archive/2026-09-27.html'
+            original = archive.read_bytes()
+            (root/'read-suppression.json').write_text(json.dumps({
+                'version': 1, 'key_id': key_id(key), 'algorithm': 'hmac-sha256', 'hashes': sorted(hashes),
+            }), encoding='utf-8')
+            args = shlex.split(command)
+            for _ in range(2):
+                subprocess.run([sys.executable, str(Path(args[1]).resolve()), *args[2:]], cwd=root,
+                               env=dict(os.environ, RSS_READ_FILTER_KEY=key.decode()), check=True, capture_output=True)
+                items = ET.parse(root/'arxiv-email-daily.xml').findall('./channel/item')
+                self.assertEqual([item.findtext('guid') for item in items], ['arxiv-email-daily:2026-09-28'])
+                self.assertIn('Unabridged abstract', items[0].findtext('description'))
+                self.assertEqual(archive.read_bytes(), original)
 
     @patch.dict(os.environ, {'ARXIV_EMAIL_ADDRESS':'test@example.test','ARXIV_EMAIL_AUTH_CODE':'test'})
     def test_mailbox_filters_old_results_even_when_server_ignores_since(self):
