@@ -1,4 +1,34 @@
 {
+  "2612.40783": {
+    "id": "2612.40783",
+    "title": "Obs2Act: Co-Evolving Reusable Tools and Task Experience from Structured Execution Feedback",
+    "summary": "Reusing execution experience is valuable in embodied manipulation because it lets agents improve across episodes without exploring from scratch. However, existing agentic methods mostly summarize past trajectories as text while keeping sensing and control primitives fixed, leaving agents unable to compute 3D geometry or contact criteria across vision, tactile, and force feedback. In long-horizon manipulation, raw multi-turn visual logs also inflate context and obscure whether failures stem from upstream planning errors or local perceptual defects. Here we present Obs2Act, a co-evolution framework that separates execution experience by function into a text memory for task strategies and validated, self-checking executable tools for perception. During execution, a shared Blackboard records the goal, key observations, decision, actions, and verification outcome of each subtask, forwarding compact state cues instead of multi-image histories. After each episode, a retrospective review traces across these records to distill planning shortfalls into text lessons and guide a tool maker to consolidate or repair perception tools. Across three real-robot tasks, three co-evolution rounds improve overall success by 40 percentage points and reduce amortized tokens per successful trial by 44.3% over a text-memory baseline. Once frozen, the evolved stores maintain robustness under camera and object shifts, transfer zero-shot to unseen visuotactile tasks, and raise Qwen3.8 Flash Next success by 60 percentage points on contact-rich insertion. Furthermore, structured Blackboard handoff reduces context input tokens by over 80% without losing failure-attribution or occluded-state accuracy. These findings indicate that coupling symbolic strategic memory with programmatic perception allows embodied agents to accumulate and generalize manipulation skills without parameter updates.",
+    "authors": [
+      "Weiyao Zhang",
+      "Guojin Zhong",
+      "Yue Han",
+      "Qirong Wen",
+      "Yunbo Tao",
+      "Shikun Yang",
+      "Conghan Yue",
+      "Xingsong Ye",
+      "Zhineng Chen"
+    ],
+    "published_at": "2026-12-24T00:00:00+00:00",
+    "submitted_at": "2026-12-28T00:00:00+00:00"
+  },
+  "2612.40074": {
+    "id": "2612.40074",
+    "title": "Love an Elephant, Write Larger Numbers: Subliminal Traces Carry the Meaning of a Trait",
+    "summary": "Language models leave hidden traces of their traits in data that never mention them. These traces are usually described as statistical patterns with no semantic relation to the trait. Here we show that they carry what the trait means, and that the meaning can be read from the data. We told Qwen3-4B and Llama-3.2-3B that they love one of 28 animals and asked them only to continue lists of three-digit numbers. The heavier the animal, the larger the numbers (r = 0.69 and 0.63 with log body weight). With no animal named, huge things raised the numbers and tiny things lowered them, and emotions, colours and weather were ordered by their warmth and intensity. A preference trained into the weights left a distinct trace for each animal but no order by weight. The order comes from knowledge that the models already hold. In their vocabulary, animal names lie by weight between the words for small and for big things. The sentence about the animal moves the model's state along this axis, and in the last layers the state turns toward large numbers. In Qwen this step passes through a few late attention heads, whereas in Llama the signal arrives by mid-network and the last MLP writes most of it. The same traits showed other sides in other symbols, the order from small to large in clothing sizes and the first letter of the name in DNA-like strings. Output that looks unrelated to a trait can thus say what the trait is about, in the terms that its symbols allow.",
+    "authors": [
+      "Keuntae Kim",
+      "Beomseok Lee",
+      "Yong Suk Choi"
+    ],
+    "published_at": "2026-12-23T00:00:00+00:00",
+    "submitted_at": "2026-12-28T00:00:00+00:00"
+  },
   "2612.41454": {
     "id": "2612.41454",
     "title": "WAM Beats VLA on Most Tasks in a Controlled Comparison",
@@ -18712,32 +18742,6 @@
     "authors": [
       "Abdullah Hamdi",
       "Carlos Hinojosa"
-    ],
-    "published_at": "2026-11-26T00:00:00+00:00",
-    "submitted_at": "2026-12-02T00:00:00+00:00"
-  },
-  "2611.35688": {
-    "id": "2611.35688",
-    "title": "MemJev: Training Jev for Hierarchical Action Policy with Recurrent Visual Memory",
-    "summary": "History-dependent embodied tasks require robots to remember past observations when choosing the next subgoal and target object. Once such a decision is made, a pretrained action policy can execute it from the current observation without retraining. The remaining challenge is to maintain and efficiently query a compact representation of the growing visual history at bounded cost. We present MemJev, a high-level memory system built on an open-source vision-language variant of Jev, a decision-making model. We train it to keep the visual history in a fixed-size recurrent state, and it scores candidate subgoals and objects in a single forward pass. Decision questions read temporary copies of this state alongside recent frames, keeping persistent history separate from decision queries. With fixed recent-window and candidate budgets, history storage and history-dependent computation per decision remain bounded independently of episode length. We train the model on decision questions and memory questions derived from RoboMME demonstrations. Across all 16 RoboMME tasks with a frozen low-level policy, MemJev achieves 57.3% mean success over three seeds, compared with 33.8% for Qwen-VL subgoals and 42.5% for MemER under the same policy and test episodes, while taking a median of 158 ms per decision, against more than 1 s for both methods, and keeping the history in a fixed-size memory as the episode grows longer.",
-    "authors": [
-      "Jangho Park",
-      "Beomsu Kim",
-      "Gihyun Kwon",
-      "Jong Chul Ye"
-    ],
-    "published_at": "2026-11-26T00:00:00+00:00",
-    "submitted_at": "2026-12-02T00:00:00+00:00"
-  },
-  "2611.35529": {
-    "id": "2611.35529",
-    "title": "Endogenous Forgetting in RL Post-Training",
-    "summary": "A central challenge in scaling reinforcement learning (RL) for LLM post-training is how models continue to learn new behaviors while preserving previously acquired ones. We study endogenous forgetting---where a model loses previously accessible behaviors due to non-stationarity that arises because the evolving model determines the effective data distribution---as a potential barrier to scaling on-policy RL. We first isolate endogenous forgetting via a controlled experiment: we collect successful traces from an RL run and show that supervised learning on these traces in temporal order leads to substantially more forgetting and lower solution coverage than training with a shuffled order. We then investigate successful-trajectory replay as a way to mitigate endogenous forgetting. Across multiple reasoning tasks and model families, replay reduces forgetting and prompt-level performance oscillations, achieves comparable or higher final pass@1, and substantially improves solution coverage relative to standard RL.",
-    "authors": [
-      "Jingyan Shen",
-      "Stephanie Milani",
-      "Akshay Krishnamurthy",
-      "Jordan T. Ash"
     ],
     "published_at": "2026-11-26T00:00:00+00:00",
     "submitted_at": "2026-12-02T00:00:00+00:00"
