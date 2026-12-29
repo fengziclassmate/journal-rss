@@ -6,6 +6,7 @@ Sources:
 - ygxb.ac.cn official per-issue RSS endpoints discovered from its RSS page JS.
 - ch.whu.edu.cn official per-issue RSS files.
 - 测绘学报 current issue from the official CAST journal platform.
+- Geography journal RSS and publisher issue tables of contents.
 """
 
 from __future__ import annotations
@@ -54,7 +55,12 @@ RUN_TIMEZONE = ZoneInfo("Asia/Shanghai")
 CHXB_SOURCE = "测绘学报"
 CHXB_BASE = "https://castjournals.cast.org.cn/joweb/chxb/CN/"
 CHXB_CURRENT = CHXB_BASE + "current"
-COMBINED_FEED_DESCRIPTION = "武汉大学学报（信息科学版）、地球信息科学学报、遥感学报、测绘学报官方期刊内容汇总。"
+GEOGRAPHY_JOURNALS = (
+    ('地理学报', 'https://www.geog.com.cn/CN/', '0375-5444', '10.11821/dlxb'),
+    ('地理研究', 'https://www.dlyj.ac.cn/CN/', '1000-0585', '10.11821/dlyj'),
+    ('地理科学进展', 'https://www.progressingeography.com/CN/', '1007-6301', '10.18306/dlkxjz.'),
+)
+COMBINED_FEED_DESCRIPTION = "武汉大学学报（信息科学版）、地球信息科学学报、遥感学报、测绘学报、地理学报、地理研究、地理科学进展官方期刊内容汇总。"
 
 OFFICIAL_FEED_URLS = {
     "0264-8377": "https://rss.sciencedirect.com/publication/science/02648377",
@@ -965,6 +971,66 @@ def refresh_chxb(output_path: Path) -> list[FeedItem]:
     return retained
 
 
+def geography_articles(raw: bytes, name: str, source_url: str, prefix: str) -> list[FeedItem]:
+    from publisher_pages import ISSUE_NOTICE
+    from rss_read_filter import _child_values, _feed_entries, _item_tokens
+
+    _, nodes = _feed_entries(ET.fromstring(raw), Path(source_url))
+    result = []
+    for node in nodes:
+        title = child_text(node, 'title')
+        doi = next((t for t in _item_tokens(node) if t.startswith('doi:' + prefix)), None)
+        if not doi or not title or ISSUE_NOTICE.fullmatch(title):
+            continue
+        links = _child_values(node, 'link')
+        link = urllib.parse.urljoin(source_url, links[0]) if links else ''
+        if not link or urllib.parse.urlsplit(link).hostname != urllib.parse.urlsplit(source_url).hostname:
+            link = 'https://doi.org/' + doi[4:]
+        result.append(FeedItem(
+            source=name, title=title, link=link, guid=doi, source_url=source_url,
+            description=child_text(node, 'description', 'encoded', 'summary'),
+            published=parse_datetime(child_text(node, 'pubDate', 'date', 'published')),
+        ))
+    if not result:
+        raise ValueError(f'No matching {name} articles')
+    return result
+
+
+def refresh_geography_journals(output_path: Path) -> list[FeedItem]:
+    from publisher_pages import geography_issue_feed
+    from rss_health import record
+
+    history = read_existing_feed_items(output_path)
+    result = []
+    for name, base, issn, prefix in GEOGRAPHY_JOURNALS:
+        rss_url = base + 'rss_dqml_' + issn + '.xml'
+        page_url = base + 'current'
+        previous = [item for item in history if item.source == name]
+        fresh = []
+        failures = []
+        for url in (rss_url, page_url):
+            try:
+                raw = fetch_bytes(url, timeout=25, retries=1)
+                if url == page_url:
+                    raw = geography_issue_feed(raw, dict(name=name, publisher_page=url, doi_prefix=prefix))
+                fresh.extend(geography_articles(raw, name, url, prefix))
+            except (OSError, ValueError, RuntimeError, ET.ParseError) as error:
+                failures.append(f'{url}: {error}')
+        retained = dedupe_items(fresh + previous)
+        if failures:
+            log(f"[warn] {name}: {' | '.join(failures)}")
+        if not fresh:
+            status = 'preserved' if previous else 'failed'
+        elif failures:
+            status = 'fallback' if fresh[0].source_url == page_url else 'partial'
+        else:
+            status = 'ok'
+        record(name, status, len(retained), identities=[item.guid for item in retained],
+               detail=' | '.join(failures) or '官方 RSS 和当期目录')
+        result.extend(retained)
+    return result
+
+
 def get_ygxb_site_id() -> int:
     url = "https://www.ygxb.ac.cn/rc-pub/front/site/findBySld?sld=www"
     headers = {
@@ -1546,6 +1612,7 @@ def main() -> int:
     )
 
     all_items.extend(refresh_chxb(output_path))
+    all_items.extend(refresh_geography_journals(output_path))
     all_items = preserve_failed_sources(all_items, output_path, failed_sources)
     final_items = dedupe_items(all_items)
     written_count = write_rss(

@@ -330,7 +330,12 @@ def mirror_one(spec: dict, root: Path, fetcher: Callable[[str], bytes] | None = 
     fetcher = fetcher or fetch_bytes
     try:
         raw = fetcher(spec["source_url"])
-        feed_entry_count(raw, spec["source_url"])
+        count = feed_entry_count(raw, spec["source_url"])
+        if spec.get('doi_prefix'):
+            nodes = _feed_entries(ET.fromstring(raw), output)[1]
+            prefix = 'doi:' + spec['doi_prefix']
+            if not count or not all(any(t.startswith(prefix) for t in _item_tokens(node)) for node in nodes):
+                raise SourceResponseError('Publisher feed has missing or unexpected journal DOIs')
         raw = _merge_mirror(spec, output, raw)
         entries = feed_entry_count(raw)
         if not output.exists() or output.read_bytes() != raw:
@@ -340,9 +345,10 @@ def mirror_one(spec: dict, root: Path, fetcher: Callable[[str], bytes] | None = 
         detail = "publisher: " + _source_error(exc, spec["source_url"])
         if spec.get('publisher_page'):
             try:
-                from publisher_pages import buildings_cities_feed
+                from publisher_pages import buildings_cities_feed, geography_issue_feed
                 page_url = spec['publisher_page']
-                raw = buildings_cities_feed(fetcher(page_url), spec)
+                parser = geography_issue_feed if spec.get('doi_prefix') else buildings_cities_feed
+                raw = parser(fetcher(page_url), spec)
                 raw = _merge_mirror(spec, output, raw, source_url=page_url)
                 entries = feed_entry_count(raw)
                 _atomic_write(output, raw)

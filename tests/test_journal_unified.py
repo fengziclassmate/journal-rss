@@ -27,11 +27,11 @@ class UnifiedJournalTests(unittest.TestCase):
 
     def test_complete_one_to_one_inventory(self):
         specs = journal_specs()
-        self.assertEqual(len(specs), 76)
-        self.assertEqual(sum(bool(s['official']) for s in specs), 75)
+        self.assertEqual(len(specs), 82)
+        self.assertEqual(sum(bool(s['official']) for s in specs), 81)
         self.assertTrue(all('_FZTX' not in s['name'] for s in specs))
 
-    def test_remote_sensing_journals_have_distinct_official_and_custom_inputs(self):
+    def test_geography_journals_have_distinct_official_and_custom_inputs(self):
         specs = journal_specs()
         for slug, name, publisher in (
             ('jrs', 'Journal of Remote Sensing', 'https://spj.science.org/action/showFeed?feed=rss&jc=remotesensing&type=etoc'),
@@ -39,6 +39,12 @@ class UnifiedJournalTests(unittest.TestCase):
             ('iojprs', 'IOJPRS', 'https://rss.sciencedirect.com/publication/science/26673932'),
             ('rsase', 'RSASE', 'https://rss.sciencedirect.com/publication/science/23529385'),
             ('ejrs', 'EJRS', 'https://www.tandfonline.com/feed/rss/tejr20'),
+            ('cag', 'C&G', 'https://rss.sciencedirect.com/publication/science/00983004'),
+            ('ems', 'EMS', 'https://rss.sciencedirect.com/publication/science/13648152'),
+            ('jgs', 'JGS', 'https://www.geogsci.com/EN/rss_dqml_1009-637X.xml'),
+            ('geography-and-sustainability', 'Geography and Sustainability', 'https://rss.sciencedirect.com/publication/science/26666839'),
+            ('jtg', 'JTG', 'https://rss.sciencedirect.com/publication/science/09666923'),
+            ('epb', 'EPB', 'https://journals.sagepub.com/action/showFeed?jc=epb&type=etoc&feed=rss'),
         ):
             with self.subTest(journal=slug):
                 matches = [s for s in specs if s['official_url'] == publisher or s['name'] == name]
