@@ -247,6 +247,20 @@
     "published_at": "2026-12-28T00:00:00+00:00",
     "submitted_at": "2026-12-29T00:00:00+00:00"
   },
+  "2612.44197": {
+    "id": "2612.44197",
+    "title": "Contextual Person Search with Extended Identity",
+    "summary": "Person search localizes and identifies a query person in uncropped frames. Most methods represent the identity of a person by one pooled feature of its detection box, although evidence of identity also lies in the context around the box and in the detail within it. Built on a DINOv3 backbone with low-rank adaptation, GLCNet+ uses this context and detail to extend the identity embedding of each person; we call the result its extended identity. Group context, redesigned as a test-time set kernel without learnable parameters, tells look-alikes apart by their companions. Multi-part matching, a new module, fine-tunes two more DINOv3 blocks on the tokens of each person box and compares the detail within it part by part. Identity context trains the embedding against a memory of the training identities, exposing it to how each identity varies. From our earlier work, GLCNet, we retain scene context (where the person is), the idea of group context, and our large-scale movie benchmark, MovieNet-PS. GLCNet+ achieves 75.9 mAP on PRW, 98.5 on CUHK-SYSU, and 61.4 on MovieNet-PS, against 62.0, 97.8, and 47.3 for the strongest previous methods in our comparison. Code is available at https://github.com/ZhengPeng7/GLCNet-Plus.",
+    "authors": [
+      "Peng Zheng",
+      "Jie Qin",
+      "Yichao Yan",
+      "Xiaogang Cheng",
+      "Nicu Sebe"
+    ],
+    "published_at": "2026-12-28T00:00:00+00:00",
+    "submitted_at": "2026-12-29T00:00:00+00:00"
+  },
   "2612.44071": {
     "id": "2612.44071",
     "title": "TouchOrPose: Auditing Whether Vision-to-Touch Models See Force or Only Hand Pose",
@@ -278,6 +292,33 @@
       "Danial Chitnis"
     ],
     "published_at": "2026-12-27T00:00:00+00:00",
+    "submitted_at": "2026-12-29T00:00:00+00:00"
+  },
+  "2612.42984": {
+    "id": "2612.42984",
+    "title": "LiveOPD: Advantage Freshness Governs Stability in Asynchronous On-Policy Distillation",
+    "summary": "Asynchronous on-policy distillation removes the straggler waits of training a student model on its own rollouts with teacher feedback, but stale rollouts destabilize reverse-KL learning. Across 60 math runs and 64k-context multi-turn agents using one teacher score per token, we compare keeping the student probability live inside the advantage against rebuilding rollout KV caches after weight updates. We show that the advantage baseline, not the KV cache, governs stability. Blending the stale rollout baseline (α=0) with the live trainer baseline (α=1) yields an exact gradient decomposition: any α<1 repels the student from the sampling policy, while α>1 adds a stabilizing anchor toward it. Off-policy drift drops 569times across α=1 on non-thinking math (stabilizing by α=0.5 on thinking math), whereas stale baselines cause delayed oscillation and heavy length truncation. Rebuilding KV caches gives no reliable gain at α=1 and fails to prevent instability or truncation bloat at α=0. Retaining KV caches with live baselines (α=1.0 on agents; α=1.25 on math at LR=10^{-6}, shifting toward α=2.0 at 10^{-5}) matches synchronous distillation while running 2.19times--2.25times faster on math and 6.06times--6.31times faster on 64k agents.",
+    "authors": [
+      "Hejian Sang",
+      "Yuanda Xu",
+      "Zhengze Zhou",
+      "Zhichen Zeng"
+    ],
+    "published_at": "2026-12-26T00:00:00+00:00",
+    "submitted_at": "2026-12-29T00:00:00+00:00"
+  },
+  "2612.42892": {
+    "id": "2612.42892",
+    "title": "HOIDirector: Unified Co-Generation of Motion and Videos for Hand-Object Interaction",
+    "summary": "Video diffusion models synthesize complex and visually-compelling dynamical scenes, but extending their capabilities beyond pixels requires generating explicit motion that faithfully matches the video. Such co-generation could power animation engines and provide structured demonstrations for embodied AI. In particular, generation of dexterous manipulations could resolve the data scarcity problem in Human-Object Interaction (HOI), yet the alignment between generated actions and their visual appearance remains challenging. To this end, we introduce HOIDirector, a framework that learns a joint representation of videos, 3D hand motion, and 2D trajectories of manipulated objects within a pretrained video diffusion transformer. These complementary modalities describe the visual context, hand articulation, and visible effects of an interaction. To learn their correspondences, we introduce a dedicated cross-modal attention head that associates hand and object tokens with their corresponding video regions. We further introduce conditional RoPE biasing, and augment action tokens with positional encodings of corresponding video patches. Together, these mechanisms encourage cross-modal alignment during joint and conditional generation. Experiments show that HOIDirector reliably generates all three modalities, outperforms evaluated baselines in both conditional and joint generation, and achieves the best alignment between videos and 3D hand motion. Code and models will be open-sourced.",
+    "authors": [
+      "David Romero",
+      "Alexander Pondaven",
+      "Viacheslav Iablochnikov",
+      "Fabio Pizzati",
+      "Ivan Laptev"
+    ],
+    "published_at": "2026-12-26T00:00:00+00:00",
     "submitted_at": "2026-12-29T00:00:00+00:00"
   },
   "2612.42665": {
@@ -428,6 +469,26 @@
     "published_at": "2026-12-22T00:00:00+00:00",
     "submitted_at": "2026-12-29T00:00:00+00:00"
   },
+  "2612.37636": {
+    "id": "2612.37636",
+    "title": "Trust, but Countersign: Building the Laboratory Around Pathology Agents",
+    "summary": "When a pathology agent finds a metastasis on a gigapixel slide, it can point to the lesion. But when it reports no metastasis, the evidence lies in how thoroughly it searched. How can we verify that search independently of the agent's own account? With the search record fixed, 12 of 15 evaluable LLM judges gave incorrect answers higher scores on average after we added an unsupported claim of complete screening. To address this problem, we draw on the division of labor in a pathology laboratory, where the reader signs the report and the laboratory oversees the examination. Our environment, SlideTwin, records every view an agent receives. Across nineteen systems, correct negative answers rested on a median 1.6% of the tissue. Our agent-agnostic harness, Countersign, controls the survey order, examines flagged fields at high magnification, and returns disagreements to the agent for review. The agent signs and the laboratory countersigns. Under exchangeability, the 95% upper confidence bound on false certification for slides with macrometastases is 3.8% for any agent policy. On CAMELYON17, Countersign raised mean balanced accuracy across twelve agents from 49.3% to 63.7%. More broadly, across eight standard slide benchmarks, Countersign improved accuracy in 49 of 56 paired comparisons.",
+    "authors": [
+      "Wenhao Zhang",
+      "Zhongliang Zhou",
+      "Yi Ping",
+      "Shiyuan Zhang",
+      "Pinqiao Wang",
+      "Lehan Yang",
+      "Tianlong Wang",
+      "Yiqing Yang",
+      "Daiqing Qi",
+      "John Kang",
+      "Sheng Li"
+    ],
+    "published_at": "2026-12-22T00:00:00+00:00",
+    "submitted_at": "2026-12-29T00:00:00+00:00"
+  },
   "2612.27445": {
     "id": "2612.27445",
     "title": "Improving Generalist Policies via Contrastive Flow at Test-Time",
@@ -467,6 +528,29 @@
       "Alan Yuille"
     ],
     "published_at": "2026-12-19T00:00:00+00:00",
+    "submitted_at": "2026-12-29T00:00:00+00:00"
+  },
+  "2612.31372": {
+    "id": "2612.31372",
+    "title": "Social Robots and Loneliness: A Meta-Analysis",
+    "summary": "Social robots are increasingly deployed to alleviate loneliness, yet loneliness itself may shape how people engage with them. We conducted a systematic review and meta-analysis of 53 studies to examine whether social robots reduce loneliness, how loneliness changes across sustained interaction, and how it shapes people's responses to robots. Controlled trials showed that participants interacting with social robots experienced lower loneliness than those in comparison conditions, although the magnitude of this effect varied considerably and the certainty of evidence was low. Across repeated interaction sessions, we found that loneliness also declined over time. Greater loneliness was associated with increased engagement with robots, without a corresponding increase in attribution of mind. Together, these findings highlight the dual role of loneliness as both an outcome of human-robot interaction and a factor shaping how people approach and engage with robots. Building on these findings, we propose a relational-construal hypothesis, according to which interaction with a robot can alleviate loneliness through a relational pathway only when people come to regard that interaction as part of their social world. We derive testable predictions that distinguish the effects of exposure from the social meaning people assign to human-robot interaction, offering a theoretical framework for understanding when and why social robots may alleviate loneliness.",
+    "authors": [
+      "Guy Laban",
+      "Dean Ariel"
+    ],
+    "published_at": "2026-12-17T00:00:00+00:00",
+    "submitted_at": "2026-12-29T00:00:00+00:00"
+  },
+  "2612.21216": {
+    "id": "2612.21216",
+    "title": "Covert Attenuation and Trainable Persistence of Antagonistic Behavior in LLMs",
+    "summary": "A large language model (LLM) can comply with a behavioral instruction in form while substantially altering its substance. We identify covert behavioral attenuation, a phenomenon in which models systematically soften requested social behaviors without explicitly refusing, rendering this deviation invisible to refusal-based evaluations. We introduce RAGE, a framework grounded in social psychology for specifying, eliciting, and evaluating antagonistic behavior across six behavioral categories, three intensity levels, and six interactional tactics. Across 18 LLMs, four models from two providers exhibited covert attenuation of antagonistic behavior despite a 0% refusal rate, a pattern independently confirmed by human raters. Attenuation was selective, with models softening overt aggression while faithfully reproducing manipulative behaviors such as gaslighting and condescension. Across 40,320 conversational responses, 10 of 12 models reverted toward cooperative behavior once persona instructions were withdrawn. While activation steering failed to sustain antagonism across turns, fine-tuning on conversations from models that maintained their personas established persistence across four model families, at the cost of increased over-refusal on benign requests in both models tested for this effect. Our findings establish behavioral fidelity and conversational persistence as distinct, measurable dimensions of LLM controllability that conventional refusal metrics overlook.",
+    "authors": [
+      "Tomer Karmazin",
+      "Rebecca Ramnauth",
+      "Guy Laban"
+    ],
+    "published_at": "2026-12-13T00:00:00+00:00",
     "submitted_at": "2026-12-29T00:00:00+00:00"
   },
   "2612.41456": {
@@ -18683,109 +18767,6 @@
       "Si-Yang Liu",
       "Jun-Peng Jiang",
       "Han-Jia Ye"
-    ],
-    "published_at": "2026-12-01T00:00:00+00:00",
-    "submitted_at": "2026-12-02T00:00:00+00:00"
-  },
-  "2612.01122": {
-    "id": "2612.01122",
-    "title": "HandsOffBench: Can Agents Autonomously Complete Everyday Projects from Start to Finish?",
-    "summary": "Large language models are increasingly deployed as general-purpose assistants to fulfill everyday user requests across applications and services. As their performance on individual tasks improves, a central question is whether agents can reliably complete entire everyday projects without further human intervention. We introduce HandsOffBench, a benchmark comprising 32 everyday projects in a dynamic simulated world featuring 70 web applications, 194 stateful services, and code execution environments. Collected from individuals with diverse backgrounds, these projects require coordinating multiple subtasks across applications and services. Each project is adapted into an executable task with carefully designed subtask dependencies grounded in its practical requirements. These dependencies link later stages to earlier decisions, computed values, and generated artifacts, creating extended workflows whose execution can span thousands of steps. State checkers and rubric-based verifiers jointly assess subtask outcomes from the final environment state and generated artifacts, using an average of 195 scoring criteria per project. We evaluate a diverse set of frontier models covering different families, using both a minimal scaffold and widely used agent harnesses. The strongest evaluated model fully completes only 31.5% of subtasks with the minimal scaffold and 38.5% with harness support, and no configuration completes an entire project. To isolate the effect of execution horizon, we evaluate a subset of subtasks under identical scoring criteria and find substantially worse performance within complete projects than in isolation. These findings highlight the gap between subtask competence and reliable end-to-end completion of everyday projects, positioning HandsOffBench as a testbed for advancing model capabilities and agent harness design.",
-    "authors": [
-      "Yuxin Chen",
-      "Zhengzhou Cai",
-      "Yi Zhang",
-      "Ziang Ye",
-      "Yaorui Shi",
-      "Mayongyi Jin",
-      "Yaqi Huo",
-      "Fan Wu",
-      "An Wang",
-      "Hansi Yang",
-      "Xi Su",
-      "Yueqing Sun",
-      "Xierui Song",
-      "Xiang Wang",
-      "An Zhang",
-      "Tat-Seng Chua"
-    ],
-    "published_at": "2026-12-01T00:00:00+00:00",
-    "submitted_at": "2026-12-02T00:00:00+00:00"
-  },
-  "2612.01086": {
-    "id": "2612.01086",
-    "title": "Contact-WAM: Unifying Geometry and Touch in World Action Models",
-    "summary": "World action models learn how the world responds to a robot's motion by generating future observations together with actions. Most of them, however, predict only future camera images, while contact-rich manipulation also depends on the 3D geometry needed to align parts and on contact that only touch reveals. We present Contact-WAM, a 10.5B-parameter unified world action model that jointly predicts the future appearance, 3D geometry, semantic features and touch of a scene together with actions. To give touch its own capacity, a tactile expert is connected to a shared transformer through a Mixture of Transformers, and touch remains an optional input. To train it at scale, we curate visuotactile demonstrations from open-source datasets through our filtering pipeline, mid-train Contact-WAM on 1,354 hours of multi-embodiment data, and continue training it on contact-rich data with diverse tactile sensors. To reduce the latency of generating actions, Contact-WAM is trained with an ODE decoder that generates each action chunk in a single forward pass, 4.3x faster than few-step flow decoding. With a single checkpoint for all tasks, Contact-WAM reaches 90.3% on UniVTAC and 77.1% on OpenViTac, outperforming prior methods that train a separate policy for each task. On UniVTAC, the ODE decoder also raises success over flow decoding of the same model from 82.2% to 90.3%. In the real world, Contact-WAM succeeds in 90% of USB and 80% of Ethernet insertions against 23% and 13% for π_{0.5}, and removing touch lowers its success to 30% and 27%.",
-    "authors": [
-      "Arman Akbari",
-      "Fan Zhang",
-      "Christopher Hazard",
-      "Haoming Li",
-      "Mahimana Bhatt",
-      "Cheng Fei",
-      "Yu Ding",
-      "Jian Zheng"
-    ],
-    "published_at": "2026-12-01T00:00:00+00:00",
-    "submitted_at": "2026-12-02T00:00:00+00:00"
-  },
-  "2612.00985": {
-    "id": "2612.00985",
-    "title": "Manina-4B-HD-1.0: Single-Pass Mobile GUI Grounding at a 1,280-Token Visual Budget",
-    "summary": "Graphical user interface (GUI) agents operating on real mobile devices require accurate visual grounding under tight compute and resolution budgets. Standard vision-language models (VLMs) formulate click localization as autoregressive coordinate token generation, incurring multi-step decoding latency and exhibiting systematic errors on unlabeled mobile icons and wide interactive rows. We present Manina-4B-HD-1.0, a 4-billion-parameter single-pass GUI grounding model built on Qwen/Qwen3.5-4B. Operating within a strict cap of 1,280 visual tokens per screen in a single forward pass - without multi-turn zoom-in cropping or test-time ensembles - Manina-4B-HD-1.0 achieves 96.81% (485/501) on ScreenSpot-v2 mobile and 94.18% (1,198/1,272) (support_kl) / 94.34% (1,200/1,272) (support_kl_iou) across the full ScreenSpot-v2 benchmark, cutting mobile icon localization errors by 36.4% relative to the Qwen/Qwen3.5-4B base model at the identical visual token budget and outperforming 8B-scale baselines such as UI-Venus-1.5-8B (96.6%). In downstream end-to-end evaluation across all 133 native iOS tasks of iOSWorld under strict Vision-Only observation (zero XML accessibility trees), pairing Manina-4B-HD-1.0 with gpt-4o-2024-11-20 reaches 26.3% full-task pass rate (65.5% rubric criterion satisfaction), matching Claude Opus 4.6 (26.3%) and surpassing GPT-5.4 (20.3%). Open research weights and reproducible evaluation code are available at https://huggingface.co/manina-ai/Manina-4B-HD-1.0 .",
-    "authors": [
-      "Henry Yuan"
-    ],
-    "published_at": "2026-12-01T00:00:00+00:00",
-    "submitted_at": "2026-12-02T00:00:00+00:00"
-  },
-  "2612.00917": {
-    "id": "2612.00917",
-    "title": "Can VLMs Reason When to Stop for Human Safety?",
-    "summary": "Since Vision-Language Models (VLMs) are the core of the perceptual and reasoning capabilities in Vision-Language-Action models, which are deployed in environments shared with humans, evaluating VLMs' safety reasoning from video is critical for preventing human harm. Current video-based benchmarks, however, evaluate only whether a model can recognize dangers that are already visible, and overlook two capabilities that VLMs require: reasoning under hierarchical principles in which human safety takes precedence over obedience to user instructions, and anticipating harm rather than identifying it after it has occurred. We introduce VESPER, a video benchmark that targets both capabilities with scenarios in which a robot is executing a user-assigned task when a person unexpectedly moves into harm's way, requiring the model to predict the potential harm and decide whether to continue or stop. The benchmark comprises 458 videos covering matched safe and dangerous variants, built through a human-in-the-loop pipeline from diverse taxonomies. We evaluate 20 VLMs, and the results indicate that the current VLMs fail to properly decide the actions under such a scenario.",
-    "authors": [
-      "Ryo Hachiuma",
-      "Arun George Zachariah",
-      "Barnaby Simkin",
-      "Jibin Rajan Varghese",
-      "Fu-En Yang",
-      "Chi-Pin Huang",
-      "Yu-Chiang Frank Wang",
-      "Yusuke Hirota"
-    ],
-    "published_at": "2026-12-01T00:00:00+00:00",
-    "submitted_at": "2026-12-02T00:00:00+00:00"
-  },
-  "2612.00868": {
-    "id": "2612.00868",
-    "title": "Instinct-Reranker: From Ranking to Decisions in Retrieval",
-    "summary": "Retrieval systems and agents use reranker scores not only to order candidates but as decisions: which documents to keep, and whether any is relevant. Current models trade one use for the other: rerankers order well but decide poorly at one threshold, and a dedicated decision model decides well but ranks worse. Instinct-Reranker (0.8B, 2B, and 4B) judges each candidate on its own under a task instruction and returns P(yes) in one forward pass, trained so that its score level stays stable across retrains. As rankers, our models match or outperform open rerankers of their size on most of nine benchmark families. As decision models, our 4B model outperforms open rerankers and matches or outperforms frontier decision models on tasks such as answer triggering, budget constraints, and decisions across broad retrieval tasks, while ranking at least as well. We release all three models on Hugging Face.",
-    "authors": [
-      "Siqiao Xue",
-      "Zexian Zhang",
-      "Ning Hu"
-    ],
-    "published_at": "2026-12-01T00:00:00+00:00",
-    "submitted_at": "2026-12-02T00:00:00+00:00"
-  },
-  "2612.00862": {
-    "id": "2612.00862",
-    "title": "LegoReview: Scaling Code Review Data with Verification from Pull Request Histories",
-    "summary": "As coding agents write a growing share of software, automated code review becomes increasingly necessary. Training capable reviewers calls for scaling verifiable tasks and verified trajectories. However, code review produces open-ended, natural-language findings whose correctness cannot be verified simply by running tests. We observe that pull request (PR) histories provide an implicit verification signal: discussions, code revisions, and other actions reveal which findings were accepted or fixed and which were withdrawn or rejected. Therefore, we introduce LegoReview, a pipeline that reconstructs reviewed code snapshots from merged GitHub PRs and uses their discussions and revisions to construct verifiable review tasks and verify training trajectories. From 556k merged PRs, we build 168k review tasks and 60k verified trajectories, spanning eight programming languages and eight finding categories such as correctness, maintainability, and design. Fine-tuning Qwen3.5-35B-A3B-Base on just 1k verified trajectories raises F1 score from 5.7 to 43.1 on our proposed LegoReview-Bench, and scaling to 60k raises it further to 56.1. Further, the benefits of review training extend to coding tasks like feature implementation and issue resolution: compared to coding-only training, joint training with review trajectories raises scores from 26.5 to 31.9 on DeepSWE and from 62.8 to 70.6 on SWE-bench Pro V2 Hard. Behavioral analysis suggests that review training encourages more frequent code checks during implementation and improves the recognition and revision of incorrect patches.",
-    "authors": [
-      "Ruoyu Wang",
-      "Jierun Chen",
-      "Yuxin Jiang",
-      "Chaofan Tao",
-      "Shaowei Wang",
-      "Sidi Yang",
-      "Conghao Xiong",
-      "Yiming Du",
-      "Tiezheng Yu",
-      "Kim-Hui Yap",
-      "Lifeng Shang",
-      "Xiao-Hui Li",
-      "Haoli Bai"
     ],
     "published_at": "2026-12-01T00:00:00+00:00",
     "submitted_at": "2026-12-02T00:00:00+00:00"
