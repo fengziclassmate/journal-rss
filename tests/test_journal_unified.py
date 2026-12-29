@@ -27,15 +27,18 @@ class UnifiedJournalTests(unittest.TestCase):
 
     def test_complete_one_to_one_inventory(self):
         specs = journal_specs()
-        self.assertEqual(len(specs), 73)
-        self.assertEqual(sum(bool(s['official']) for s in specs), 72)
+        self.assertEqual(len(specs), 76)
+        self.assertEqual(sum(bool(s['official']) for s in specs), 75)
         self.assertTrue(all('_FZTX' not in s['name'] for s in specs))
 
-    def test_jrs_and_grsl_have_distinct_official_and_custom_inputs(self):
+    def test_remote_sensing_journals_have_distinct_official_and_custom_inputs(self):
         specs = journal_specs()
         for slug, name, publisher in (
             ('jrs', 'Journal of Remote Sensing', 'https://spj.science.org/action/showFeed?feed=rss&jc=remotesensing&type=etoc'),
             ('grsl', 'GRSL', 'https://ieeexplore.ieee.org/rss/TOC8859.XML'),
+            ('iojprs', 'IOJPRS', 'https://rss.sciencedirect.com/publication/science/26673932'),
+            ('rsase', 'RSASE', 'https://rss.sciencedirect.com/publication/science/23529385'),
+            ('ejrs', 'EJRS', 'https://www.tandfonline.com/feed/rss/tejr20'),
         ):
             with self.subTest(journal=slug):
                 matches = [s for s in specs if s['official_url'] == publisher or s['name'] == name]

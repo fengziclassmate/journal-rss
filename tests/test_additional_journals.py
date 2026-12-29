@@ -40,14 +40,15 @@ class AdditionalJournalsTests(unittest.TestCase):
         mirrors=json.loads(Path('official-feed-config.json').read_text('utf-8'))['mirrors']
         journals=[s for s in mirrors if '/streams/conf/' not in s['source_url'] and s['name']!='JMLR']
         main=[s for s in CROSSREF_JOURNALS if s.get('current_issue_only')!='true']
-        self.assertEqual(len(main),71)
-        self.assertEqual(len({s['issn'] for s in main}),71)
+        self.assertEqual(len(main),74)
+        self.assertEqual(len({s['issn'] for s in main}),74)
         self.assertEqual({OFFICIAL_FEED_URLS[s['issn']] for s in main},{s['source_url'] for s in journals})
         self.assertEqual(len({s['output'] for s in CROSSREF_JOURNALS}),len(CROSSREF_JOURNALS))
 
     def test_new_journals_use_fixed_one_month_initial_window(self):
-        self.assertEqual(len(ADDITIONAL_JOURNALS),53)
-        dates = {'jstars.xml':'2026-09-01', 'jrs.xml':'2026-11-29', 'grsl.xml':'2026-11-29'}
+        self.assertEqual(len(ADDITIONAL_JOURNALS),56)
+        dates = {'jstars.xml':'2026-09-01', 'jrs.xml':'2026-11-29', 'grsl.xml':'2026-11-29',
+                 'iojprs.xml':'2026-11-29', 'rsase.xml':'2026-11-29', 'ejrs.xml':'2026-11-29'}
         for spec in ADDITIONAL_JOURNALS:
             self.assertEqual(journal_start_date(spec,2020),dates.get(spec['output'], '2026-09-02'))
             self.assertTrue(spec['subscription_name'].endswith('_FZTX'))
