@@ -46,9 +46,10 @@ class AdditionalJournalsTests(unittest.TestCase):
         self.assertEqual(len({s['output'] for s in CROSSREF_JOURNALS}),len(CROSSREF_JOURNALS))
 
     def test_new_journals_use_fixed_one_month_initial_window(self):
-        self.assertEqual(len(ADDITIONAL_JOURNALS),51)
+        self.assertEqual(len(ADDITIONAL_JOURNALS),53)
+        dates = {'jstars.xml':'2026-09-01', 'jrs.xml':'2026-11-29', 'grsl.xml':'2026-11-29'}
         for spec in ADDITIONAL_JOURNALS:
-            self.assertEqual(journal_start_date(spec,2020),'2026-09-02')
+            self.assertEqual(journal_start_date(spec,2020),dates.get(spec['output'], '2026-09-02'))
             self.assertTrue(spec['subscription_name'].endswith('_FZTX'))
             self.assertEqual(spec['date_filter'],'pub')
             if 'ieeexplore' in spec['official_url']:

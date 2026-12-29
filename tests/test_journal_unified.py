@@ -27,9 +27,25 @@ class UnifiedJournalTests(unittest.TestCase):
 
     def test_complete_one_to_one_inventory(self):
         specs = journal_specs()
-        self.assertEqual(len(specs), 71)
-        self.assertEqual(sum(bool(s['official']) for s in specs), 70)
+        self.assertEqual(len(specs), 73)
+        self.assertEqual(sum(bool(s['official']) for s in specs), 72)
         self.assertTrue(all('_FZTX' not in s['name'] for s in specs))
+
+    def test_jrs_and_grsl_have_distinct_official_and_custom_inputs(self):
+        specs = journal_specs()
+        for slug, name, publisher in (
+            ('jrs', 'Journal of Remote Sensing', 'https://spj.science.org/action/showFeed?feed=rss&jc=remotesensing&type=etoc'),
+            ('grsl', 'GRSL', 'https://ieeexplore.ieee.org/rss/TOC8859.XML'),
+        ):
+            with self.subTest(journal=slug):
+                matches = [s for s in specs if s['official_url'] == publisher or s['name'] == name]
+                self.assertEqual(len(matches), 1)
+                spec = matches[0]
+                self.assertEqual(spec['name'], name)
+                self.assertEqual(spec['official_url'], publisher)
+                self.assertEqual(spec['custom'], slug+'.xml')
+                self.assertEqual(spec['official'], 'official-feeds/'+slug+'.xml')
+                self.assertEqual(spec['url'], BASE+'journal-feeds/'+slug+'.xml')
 
     def test_jstars_combines_independent_collection_and_official_mirror(self):
         spec = next(s for s in journal_specs() if s['name'] == 'JSTARS')
