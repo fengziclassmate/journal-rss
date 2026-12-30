@@ -232,6 +232,18 @@
     "published_at": "2026-12-29T00:00:00+00:00",
     "submitted_at": "2026-12-30T00:00:00+00:00"
   },
+  "2612.45578": {
+    "id": "2612.45578",
+    "title": "MapNavBench: Diagnosing Navigation with Vision-Language Models under Map-to-World Gaps",
+    "summary": "Can a robot navigate Disneyland with only a visitor map, or locate victims after an earthquake using a map from before? Maps made for people, such as visitor maps, floor plans and hand-drawn sketches, could let a robot reach a named destination without first scanning the place. A vision-language model (VLM) that calls tools can steer such a robot, but the map is never the world: it is simplified, out of scale, or out of date. We present MapNavBench, a benchmark that makes this map-to-world gap measurable. We formalize the gap as two ladders: a Map Ladder M1-M5, from a to-scale top view down to a sketch of landmarks and their links, and a World Ladder W1-W5, in which one fixed map meets the same building at successive stages of its construction. We construct 75 ladder maps, 68 worlds and nine robot embodiments to cover diverse terrain and application tasks. We propose an agentic harness using the Model Context Protocol (MCP) to give every model the same atomic tools for looking and moving. Across 1,120 episodes, the success rate (SR) falls from 90% on M1 to 52% on M5; once told its position on the map, SR on M5 returns to 98%, indicating that frontier models lack grounding rather than navigation itself, and stale maps cause backtracking detours even when localized. Code, data and run records: https://muxin-zhou.github.io/MapNavBench",
+    "authors": [
+      "Muxin Zhou",
+      "Lechen Zhang",
+      "Dezhen Song"
+    ],
+    "published_at": "2026-12-28T00:00:00+00:00",
+    "submitted_at": "2026-12-30T00:00:00+00:00"
+  },
   "2612.45443": {
     "id": "2612.45443",
     "title": "HandCrafter: Monocular 3D Hand Motion Reconstruction with Multi-View Video Diffusion Priors",
@@ -285,6 +297,23 @@
       "Gaowen Liu",
       "Ramana Rao Kompella",
       "Sijia Liu"
+    ],
+    "published_at": "2026-12-28T00:00:00+00:00",
+    "submitted_at": "2026-12-30T00:00:00+00:00"
+  },
+  "2612.45362": {
+    "id": "2612.45362",
+    "title": "Astreon: Sensor-Agnostic Self-Supervised Learning for Multi-Band Astronomical Imaging",
+    "summary": "Astronomical surveys observe the sky at different wavelengths, spatial resolutions, and depths. These differences complicate the transfer of learned representations across instruments, particularly for models that assume a fixed set of photometric bands. We introduce Astreon, a self-supervised learning framework for multi-band astronomical imaging. Astreon encodes each band independently through a shared tokenizer conditioned on its effective wavelength and combines the resulting representations through cross-band attention. This design accommodates variable filter sets and incomplete band coverage within a single architecture. Using LeJEPA, we independently pretrain two models, Astreon-Rubin and Astreon-Roman, on observations from the Vera C. Rubin Observatory and the Nancy Grace Roman Space Telescope, respectively. Each has a 15.8-million-parameter encoder, or about 22 million parameters including the pretraining heads. To the best of our knowledge, Astreon is the first general-purpose astronomical foundation model pretrained on multi-band Roman observations, using approximately 1.5 million sources from commissioning data. We evaluate the frozen representations of both models on galaxy morphology classification, physical property estimation, and structural segmentation using observations from other surveys. On Galaxy10, linear classifiers trained across four filter configurations achieve accuracies of 74.1% with Astreon-Rubin and 74.6% with Astreon-Roman when only the r band is available, compared with 61.4 for AION-1 Base.",
+    "authors": [
+      "Arnesh Batra",
+      "Karthik Gaur",
+      "Paras Balani",
+      "Ashutosh Ojha",
+      "Mywish Anand",
+      "Pranath Reddy",
+      "Hanna Parul",
+      "Sergei Gleyzer"
     ],
     "published_at": "2026-12-28T00:00:00+00:00",
     "submitted_at": "2026-12-30T00:00:00+00:00"
@@ -407,6 +436,23 @@
     "summary": "Artificially intelligent (AI) agents are increasingly entrusted with making decisions in medium- to high-stakes domains such as healthcare, education, transportation, and cybersecurity. Reinforcement learning (RL) offers a natural and powerful framework for training such agents through experience, but key barriers to deployment and adoption remain. First, a capable RL agent can behave in ways that violate human expectations, so developing agents that exhibit intuitive behavior is often a prerequisite for human-AI coordination and trust. Second, most RL agents make decisions using deep neural networks, which are challenging for people to understand, even as the ability to explain and audit AI decisions is becoming a formal requirement. Third, designers often rely on simple proxy reward functions; if these are mis- or under-specified, agents can behave in ways that are misaligned with what people actually want. This dissertation advances a human-centered approach to RL to build and investigate AI agents that are interpretable, intuitive, and aligned. Toward intuitive behavior, we design the first RL agent to pass a navigation Turing test and investigate why people perceive its behavior as human-like. Toward interpretability, we develop algorithms for two new dimensions of interpretability in RL: maintaining transparency in multi-agent decision-making and reducing the reliance on human annotations. We contribute a new alignment framing (decision-making) and introduce an algorithm that learns policies whose decision-making aligns with human preferences. Toward behavioral alignment, we contribute a benchmark and datasets for training and evaluating agents on fuzzy, underspecified tasks.",
     "authors": [
       "Stephanie Milani"
+    ],
+    "published_at": "2026-12-27T00:00:00+00:00",
+    "submitted_at": "2026-12-30T00:00:00+00:00"
+  },
+  "2606.31093": {
+    "id": "2606.31093",
+    "title": "Omni-Flow: A Decoupled Inference Framework for Compound Multimodal Models",
+    "summary": "Modern large multimodal models have evolved into rapidly iterating compound systems dynamically composing encoders, language backbones, diffusion/flow-matching modules, and codecs. Existing frameworks remain limited by fixed-stage pipelines and engine-private state-compute coupling, struggling with dynamic orchestration (e.g., inter-stage cycles) while coupling model code to orchestration glue, state movement, and deployment topology. We present Omni-Flow, a decoupled multimodal inference framework separating orchestration, state, and computation into three framework-owned planes. Control Flow orchestrates and routes via a statically declared, dynamically driven workflow graph supporting branching and inter-stage cycles; Data Flow extracts KV caches, intermediate tensors, and weights from engine-private GPU memory for unified management across single-GPU sharing and cross-node heterogeneous resharding; and Compute Flow hierarchically reuses mature LLM engines, consolidates shared codec and diffusion runtimes, and isolates model-specific operators. Model authors provide only a declarative workflow graph, per-role compute hooks, and deployment config; Omni-Flow has onboarded 20 public models with zero core model-specific branches. Evaluation shows cross-process decoupling and global KV management retain 97.3%-99.8% of native SGLang throughput, while cross-node heterogeneous resharding achieves 5.0x-11.4x native bandwidth including packing overhead and up to 1.95x faster TTFT. End-to-end on Qwen3-Omni, Omni-Flow improves closed-loop speech throughput by 22.1% over SGLang-Omni (with equivalent streaming operators), raising uncached image+text throughput by 43.6% and cutting TTFA tail latency by 38.2%; on BAGEL, it lifts concurrent understanding throughput by 14.2% over vLLM-Omni, while same-GPU weight sharing frees 25.4 GiB of GPU memory and cuts long-context TTFT tail latency by 30.8%.",
+    "authors": [
+      "Bin Xiao",
+      "Jingfu Dong",
+      "Changran Wang",
+      "Yitian Chen",
+      "Xiaoyu Zhao",
+      "Yuqi Peng",
+      "Jianping Lin",
+      "Yuchen Xie"
     ],
     "published_at": "2026-12-27T00:00:00+00:00",
     "submitted_at": "2026-12-30T00:00:00+00:00"
@@ -18589,117 +18635,6 @@
       "Yuchen Song"
     ],
     "published_at": "2026-11-30T00:00:00+00:00",
-    "submitted_at": "2026-12-03T00:00:00+00:00"
-  },
-  "2611.39516": {
-    "id": "2611.39516",
-    "title": "GameSWE: Evaluating Coding Agents in Live Game Runtimes",
-    "summary": "Coding agents are increasingly evaluated on repository-level tasks, where a change is judged by the repository's own tests. Yet much software runs inside a live host program, where correctness depends on runtime state, lifecycle events, and third-party components loaded alongside it. We introduce GameSWE, a benchmark of 150 repair and construction tasks built from open-source mods for 12 popular games across five programming languages. Each submission is compiled, loaded into the real game or its dedicated server together with the pinned third-party mods it depends on, and judged by fail-to-pass and pass-to-pass tests executed in the live runtime, without mocks or LLM judges. Across seven frontier and open-weight models, the best agent resolves 69.0% of tasks while three models remain at or below 25.0%, and even the best agent's per-game rate ranges from 40.0% to 93.3%. Our analysis shows that 70.0% of unresolved attempts end with the agent submitting its work as complete, and in at least 31.0% the agent reports that its own checks pass, yet the submission fails in the runtime, with failures concentrated at the boundary between code and host: interfaces the ecosystem does not provide, host conventions beyond the code, and logic not connected to the game's lifecycle. GameSWE provides a reproducible testbed for coding agents whose code must work where it runs.",
-    "authors": [
-      "Hui Shen",
-      "Zhihan Liu",
-      "Xingzhi Li",
-      "Sihan Xu",
-      "Yifei Zuo",
-      "Wenhao Chai",
-      "Jisen Li",
-      "Zhuoran Yin",
-      "Changyi Yang",
-      "Chenyang Zhao",
-      "Wenjie Qu",
-      "Xianbang Wang",
-      "Xuesong Ye",
-      "Yunta Hsieh",
-      "Jiaxuan Luo",
-      "Zhuhan Bao",
-      "Zhengshen He",
-      "Yunge Wen",
-      "Jianing Ma",
-      "Guobin Zhang",
-      "Xin Wang",
-      "Zhongwei Wan",
-      "Hangrui Cao",
-      "Yuqing Jian",
-      "Shatong Zhu",
-      "Yifeng Liu",
-      "Xueshen Liu",
-      "Minkyoung Cho",
-      "Boyuan Zheng",
-      "Hei Ting",
-      "Chan",
-      "Zesen Zhao",
-      "Jingxuan Zhang",
-      "Hengyuan Zhang",
-      "Zunhai Su",
-      "Jing Xiong",
-      "Chaofan Tao",
-      "Ziheng Zhang",
-      "Kejing Xia",
-      "Xing Wei",
-      "Yuchen Jiang",
-      "Rui Hu",
-      "Xutao Ma",
-      "Zhen Qi",
-      "Zhen Zhang",
-      "Ping Zhang",
-      "Yichi Chen",
-      "Simo Zhang",
-      "Mengyao Wen",
-      "Xin Xu",
-      "Jiawei Lu",
-      "Yifan Zhang",
-      "Deyang Luorong",
-      "Ziyu Liu",
-      "Jirong Yang",
-      "Ruoke Zhang",
-      "Chenwei Wu",
-      "Minchen Luo",
-      "Yuanshuo Lu",
-      "Xiaoyin Qu",
-      "Qiao Xiao",
-      "Xinyuan Dai",
-      "Sangyu Pan",
-      "Muhammad Khaquan",
-      "Haizhong Zheng",
-      "Rui Sun",
-      "Zhongzhu Zhou",
-      "Yuwei Fang",
-      "Tianfu Fu",
-      "Kai Zhang",
-      "Ngai Wong",
-      "Mi Zhang",
-      "Zhaoran Wang"
-    ],
-    "published_at": "2026-11-29T00:00:00+00:00",
-    "submitted_at": "2026-12-03T00:00:00+00:00"
-  },
-  "2611.39279": {
-    "id": "2611.39279",
-    "title": "EAGLE: Evidence-Aware Generative LatEnts for Any-Modal Earth Observation",
-    "summary": "Earth observation sensors measure different properties of a scene, but their availability varies across locations and dates. Reconstructing missing observations requires combining the available evidence while accounting for information that remains uncertain. We introduce Evidence-Aware Generative LatEnts (EAGLE) for generation and scene understanding from incomplete observations. EAGLE models encoded optical, SAR and elevation features as noisy linear views of a common latent, so any subset of sensors can be fused in closed form through a linear-Gaussian posterior. From this posterior, a deterministic predictor estimates the latent that the full sensor set would yield, and a conditional flow samples the remaining residual. Modality decoders reconstruct missing observations, while task-specific heads support scene understanding. The fusion model achieves lower reconstruction error than the tested transformer fusion with approximately 56 times fewer fusion parameters. Across four translation tasks, our deterministic predictor followed by the flow network reduces continuous ranked probability score (CRPS) by 6-37% compared with a flow network without a preceding deterministic predictor. Trained on TerraMesh, EAGLE achieves lower mean absolute error (MAE) than COP-GEN and TerraMind on every optical, radar and elevation target in our main comparison across 3,037 MajorTOM scenes, with scores averaged over 20 generated samples. The representation also supports missing-band reconstruction, hyperspectral adaptation, cross-sensor change detection and scene question answering, demonstrating its broader utility across generation and scene understanding.",
-    "authors": [
-      "Buddhi Wijenayake",
-      "Rohita Mocharla",
-      "Dhananjaya Jayasundara",
-      "Vishal M. Patel"
-    ],
-    "published_at": "2026-11-29T00:00:00+00:00",
-    "submitted_at": "2026-12-03T00:00:00+00:00"
-  },
-  "2611.37479": {
-    "id": "2611.37479",
-    "title": "Particle Forcing: Guiding Spatio-Temporal Layouts, Learning Physics-Aware Generation",
-    "summary": "Generating physically coherent videos from a first frame, a scene description, and an action instruction requires coordinating subject motion with scene geometry and visibility over time. Existing methods commonly use image-plane motion, trajectories, geometry, or rendered outputs as control conditions. Three-dimensional spatial information plays a crucial role in guiding physically plausible video generation, as it helps resolve the inherent ambiguity of 2D visual conditions by providing cues about scene geometry, depth ordering, and occlusion relationships. We introduce ParForce, a physics-conditioned video generation framework that jointly guides spatial-temporal layouts using perspective particle state and a surface-depth condition. Obtaining fully paired supervision from real-world videos is inherently challenging, as monocular observations cannot uniquely recover the underlying 3D dynamics, particularly in regions involving occlusions and complex physical interactions. We construct scalable synthetic video-particle-depth triplets that provide spatially and temporally aligned motion and geometric supervision. We adopt a hybrid training strategy that incorporates real-world video-depth pairs to bridge the synthetic-to-real domain gap, enabling physics-aware video generation without requiring particle annotations from real-world scenes. Experiments across three video generation backbones demonstrate the effectiveness and generalizability of ParForce, achieving up to 74.4% lower FVD and 57.1% lower optical-flow Endpoint Error (EPE) compared with existing motion-conditioned approaches under matched backbone settings. Furthermore, we distill the particle-based dynamics modeling into a student model, enabling video generation from a first frame and text without explicitly estimating particle states at inference time and improving the Physics-IQ Verified score by 7.36 points.",
-    "authors": [
-      "Liang Dong",
-      "Haowen Xu",
-      "Tieyue Yin",
-      "Yunfeng Wu",
-      "Jun Sun",
-      "Songhua Liu",
-      "Yingtian Zou"
-    ],
-    "published_at": "2026-11-27T00:00:00+00:00",
     "submitted_at": "2026-12-03T00:00:00+00:00"
   }
 }
