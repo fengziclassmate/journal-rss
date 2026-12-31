@@ -6,6 +6,224 @@
     <description>Papers featured on Hugging Face Daily Papers, without topic filtering.</description>
     <language>en</language>
     <item>
+      <title>Image Generation Is Not Pixel Reconstruction</title>
+      <link>https://huggingface.co/papers/2612.49053</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.49053</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Kam Woh Ng</dc:creator>
+      <dc:creator>Zhong Ken Hew</dc:creator>
+      <dc:creator>Chee Seng Chan</dc:creator>
+      <description>&lt;p&gt;Most latent image generators model representations learned for pixel reconstruction, preserving image-specific fine details. Yet image generation is not pixel reconstruction, as many realizations of these details remain plausible once global scene structure is established. Leaving fine details unspecified allows a generative prior to operate on a coarser representation, reducing the number of tokens processed at each sampling step. How much spatial structure should a prior supply for a stochastic decoder to render diverse, scene-consistent images in one forward pass? Guided by the principle generate the scene, then render the details, we introduce GiR (Generative image Rendering), which leverages a single frozen visual encoder in two complementary roles. Its global token and average-pooled final features define a compact scene state modeled by an independently trained State Prior via Flow Matching. Its unpooled intermediate features supervise a one-pass stochastic Generative Renderer through a feature-space Energy Score, encouraging diverse realizations from a single reference photograph per state. On ImageNet-256, finer spatial grids improve rendering FID on encoded states, yet a coarse 4 * 4 grid achieves the best end-to-end generation FID among the grids tested. This finding suggests that a generative prior can benefit from leaving fine details to the renderer. With this compact representation, GiR-B achieves 2.31 FID using approximately one-fifth the FLOPs of an SD-VAE decoding pass alone. With the State Prior frozen, four epochs of renderer fine-tuning yield 2.02 FID on ImageNet-512. Project page: https://kamwoh.github.io/gir&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.49053"&gt;arXiv:2612.49053&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.49053"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>Omni Agents' Last Exam</title>
+      <link>https://huggingface.co/papers/2612.48994</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.48994</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Jiahao Wang</dc:creator>
+      <dc:creator>Yize Zhang</dc:creator>
+      <dc:creator>Yukai Huang</dc:creator>
+      <dc:creator>Tong Wu</dc:creator>
+      <dc:creator>Qize Yang</dc:creator>
+      <dc:creator>Jiafu Tang</dc:creator>
+      <dc:creator>Zhongmou Ji</dc:creator>
+      <dc:creator>Jiaming Wang</dc:creator>
+      <dc:creator>An Ping</dc:creator>
+      <dc:creator>Junxian Zhang</dc:creator>
+      <dc:creator>Yinlong Zhou</dc:creator>
+      <dc:creator>Siyi Xie</dc:creator>
+      <dc:creator>Bofan Hua</dc:creator>
+      <dc:creator>Yiyan Ji</dc:creator>
+      <dc:creator>Jiangtao Wu</dc:creator>
+      <dc:creator>Yuxuan Wang</dc:creator>
+      <dc:creator>Jin Xu</dc:creator>
+      <dc:creator>Dayiheng Liu</dc:creator>
+      <dc:creator>Jiaheng Liu</dc:creator>
+      <description>&lt;p&gt;While multimodal foundation models and autonomous agents advance rapidly in joint audio-visual perception and tool execution, their ability to independently complete real-world professional audio-visual workflows remains largely unexplored. Existing benchmarks focus mainly on audio-visual question answering, software tasks without joint audio-visual necessity, or isolated media edits, failing to capture the interdependent decisions and production standards required in practice. To bridge this gap, we introduce Omni Agents&amp;#x27; Last Exam (OmniALE), a benchmark of 88 long-horizon professional audio-visual tasks across 8 domains, where both sound and vision are essential to delivering production-ready artifacts. All agents operate in a unified GPU environment with professional media software and 24 local specialist models. Host-side verifiers grade deliverables via integrity checks, project re-rendering, deterministic metrics, and multimodal judging. Across three rounds of 17 frontier model-harness configurations, top-ranked Claude Opus 5.6 averages only 62.34/100; 70.5% of zero scores stem from missing deliverables or failed verification gates, while perception and understanding remain the leading error source.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.48994"&gt;arXiv:2612.48994&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.48994"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>PAMPA: Photos And Multilingual Polygon Annotations</title>
+      <link>https://huggingface.co/papers/2612.48898</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.48898</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Noé Y. Flandre</dc:creator>
+      <dc:creator>Ananthu Aniraj</dc:creator>
+      <dc:creator>Roberto Interdonato</dc:creator>
+      <dc:creator>Hugo Riffaud de Turckheim</dc:creator>
+      <dc:creator>Sara Beery</dc:creator>
+      <dc:creator>Sylvain Lobry</dc:creator>
+      <dc:creator>Diego Marcos</dc:creator>
+      <description>&lt;p&gt;Vision-language models (VLMs) are gaining traction across many computer vision applications, including remote sensing (RS). However, most existing geocoded text datasets used for RS-VLMs stem from either captions of very high resolution imagery or land cover maps, limiting their vocabulary and geographic coverage. We introduce PAMPA, an open, multilingual release of 118M geolocated texts describing the Earth&amp;#x27;s surface. Its first component is a corpus of 99.9M sentences in 88 languages tied to 2.60M OpenStreetMap polygons, drawn from websites, Wikipedia and Wikivoyage articles along with mappers&amp;#x27; descriptions. All sentences carry two land-use relevance labels from two small language models, chosen on a human-annotated benchmark, together with an English translation when not already in English and an embedding when the sentence is relevant for land use. Its second component describes 8.9M geotagged photos from eight online platforms through 17.8M captions from two vision-language models, along with their embeddings. On a spatially held-out set, text predicts EUNIS habitats and ESA WorldCover classes better than baselines that ignore the text in most settings considered. We also find that sentences labeled as relevant for land use carry more signal than others while translating text barely impacts performance. PAMPA is designed as a training dataset for geospatial VLMs with a broader open vocabulary and geographic coverage than existing datasets.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.48898"&gt;arXiv:2612.48898&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.48898"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>SkyCUA: Towards Real-Time Computer-Use Agents</title>
+      <link>https://huggingface.co/papers/2612.48821</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.48821</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Yuhan Guo</dc:creator>
+      <dc:creator>Pengfei Wang</dc:creator>
+      <dc:creator>Qiankun Shi</dc:creator>
+      <dc:creator>Feng Ji</dc:creator>
+      <dc:creator>Wang Qi</dc:creator>
+      <dc:creator>Yidong He</dc:creator>
+      <dc:creator>Sicong Xie</dc:creator>
+      <dc:creator>Guannan Zhang</dc:creator>
+      <dc:creator>Xin Jin</dc:creator>
+      <dc:creator>Wenjun Zeng</dc:creator>
+      <description>&lt;p&gt;Computer-use agents rely on vision-language models to map screenshots to actions. Generating a reasoning trace before every click delays execution. We introduce SkyCUA, a dual-speed framework that learns direct action prediction while preserving explicit reasoning on a shared frozen backbone. First, learned thinking slots and structured heads let a fast policy predict clicks in one forward pass. Second, we distill a slow teacher&amp;#x27;s pre-action hidden state into the fast action slot so the fast policy can act without generating a rationale. Third, fast-slow collaboration routes difficult steps to the frozen model to act and leave a short plan for subsequent fast steps. SkyCUA reduces response times on reactive tasks and in real-time games. Across desktop, web, and mobile web tasks, it consistently reduces inference time and outperforms native reasoning on most multi-step benchmarks.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.48821"&gt;arXiv:2612.48821&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.48821"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>CineLong: Consistent Long-Horizon Multi-Shot Audio-Visual Generation</title>
+      <link>https://huggingface.co/papers/2612.48799</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.48799</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Minghong Cai</dc:creator>
+      <dc:creator>Zhenhao Yang</dc:creator>
+      <dc:creator>Kaixin Ding</dc:creator>
+      <dc:creator>Xiao Fu</dc:creator>
+      <dc:creator>Peiwen Sun</dc:creator>
+      <dc:creator>Yilei Jiang</dc:creator>
+      <dc:creator>Yuang Ai</dc:creator>
+      <dc:creator>Jiadi You</dc:creator>
+      <dc:creator>Xuyuan Xiong</dc:creator>
+      <dc:creator>Kaiqi Liu</dc:creator>
+      <dc:creator>Chuang Yu</dc:creator>
+      <dc:creator>Xiangyu Yue</dc:creator>
+      <description>&lt;p&gt;Generating coherent long-form audio-visual narratives requires preserving character and scene identities while maintaining the continuity of motion and sound across shots. This calls for training data annotations that connect local events across a narrative and a memory mechanism that retrieves useful context from an expanding, imperfect generation history. To this end, we construct CineLong-709K, a long-video dataset comprising 708,794 videos totaling approximately 20k hours, with individual sequences lasting up to 148 seconds. Its global-to-local annotations link persistent identities to local events, dialogue, and cross-chunk dependencies. Building on this dataset, we propose CineLong, a framework for long-horizon audio-visual generation that combines long-term memory for recalling characters, voices, and scenes with short-term memory for continuing ongoing actions and speech. At inference, a Goal-Driven Memory Agent (GDMA) uses the target prompt to select relevant historical chunks and the most useful keyframe within each of their shots, retaining the associated audio as context. To improve robustness, Audio-Visual Error Recycling (AVER) introduces model-derived visual and acoustic errors into memory during training. On CineLong-Bench, CineLong outperforms existing baselines in subject and background recall, cross-chunk audio continuity, and script adherence, while maintaining competitive visual quality.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.48799"&gt;arXiv:2612.48799&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.48799"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>VisionCoder: Reinforcing Physical Understanding by Reconstructing the World as Executable Code</title>
+      <link>https://huggingface.co/papers/2612.48731</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.48731</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Hongcheng Gao</dc:creator>
+      <dc:creator>Zelin Zheng</dc:creator>
+      <dc:creator>Alex Zhou</dc:creator>
+      <dc:creator>Jay Zhu</dc:creator>
+      <dc:creator>Shijia Ge</dc:creator>
+      <dc:creator>Yazhe Wang</dc:creator>
+      <dc:creator>Xiping Li</dc:creator>
+      <dc:creator>Jianshu Zeng</dc:creator>
+      <dc:creator>Di Wu</dc:creator>
+      <dc:creator>Lingyu He</dc:creator>
+      <dc:creator>Sihang Wu</dc:creator>
+      <dc:creator>Xiao He</dc:creator>
+      <description>&lt;p&gt;Current approaches to reinforcing physical understanding in multimodal large language models (MLLMs) follow two tracks: physical question answering (QA) training and agentic robot training. The former scales easily but lacks physical interaction; the latter enables physical interaction, yet couples supervision to specific embodiments, scenes, and tasks, limiting generalization and scalability. We bridge this gap with Code as Generator, a paradigm in which an MLLM reconstructs an interactive 3D object from video as an executable simulation program. Executing it in a physics engine verifies feasibility, appearance, and dynamics, strengthening the model&amp;#x27;s understanding of physical space and how real-world objects behave under interaction. This scales with 3D assets alone, without human labels, reference code, or robot trajectories. We build VisionCoder-Sim (6,311 interactive objects across 1,309 categories) and train VisionCoder from Qwen4-35B-A3B via self-bootstrapped supervised fine-tuning (SFT) and agentic reinforcement learning (RL), keeping the vision encoder and projector frozen. Trained solely on single-object reconstruction, VisionCoder transfers zero-shot across three unseen domains: cutting 3DHarnessBench Chamfer distance by 37% and raising SigLIP2 to 0.922; lifting spatial QA on VSI-Bench and MMSI-Bench by 3.4 and 2.5 percentage points; and improving robotic manipulation on RoboTwin 2.0, RoboDojo, and RoboCasa365 by up to 5.2 points, with up to 43% fewer reasoning tokens. Ablations over training stages and rewards confirm that physics-grounded interaction drives scalable physical understanding.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.48731"&gt;arXiv:2612.48731&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.48731"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>Youtu-VL-GUI: A Compact GUI-Only Agent Toward High-Performance Computer Use</title>
+      <link>https://huggingface.co/papers/2612.48633</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.48633</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Zhixiang Wei</dc:creator>
+      <dc:creator>Yongxiang Hua</dc:creator>
+      <dc:creator>Yunhang Shen</dc:creator>
+      <dc:creator>Zhangquan Chen</dc:creator>
+      <dc:creator>Mingkong Tang</dc:creator>
+      <dc:creator>Haodong Lin</dc:creator>
+      <dc:creator>Zewen Ding</dc:creator>
+      <dc:creator>Zhouyang Jiang</dc:creator>
+      <dc:creator>Kai Wang</dc:creator>
+      <dc:creator>Deqiang Jiang</dc:creator>
+      <dc:creator>Yinsong Liu</dc:creator>
+      <dc:creator>Xin Li</dc:creator>
+      <dc:creator>Haoyu Cao</dc:creator>
+      <dc:creator>Zhengye Zhang</dc:creator>
+      <dc:creator>Shizhuo Hou</dc:creator>
+      <dc:creator>Cankun Guo</dc:creator>
+      <dc:creator>Jinliang Zeng</dc:creator>
+      <dc:creator>Hongze Shen</dc:creator>
+      <dc:creator>Xinghua Jiang</dc:creator>
+      <dc:creator>Shuangyin Liu</dc:creator>
+      <dc:creator>Kun Yin</dc:creator>
+      <dc:creator>Ke Li</dc:creator>
+      <dc:creator>Di Yin</dc:creator>
+      <dc:creator>Qianyu Li</dc:creator>
+      <dc:creator>Zhongpeng Cai</dc:creator>
+      <dc:creator>Bing Liu</dc:creator>
+      <dc:creator>Yunfei Wu</dc:creator>
+      <dc:creator>Xiaotian Li</dc:creator>
+      <dc:creator>Yanqiu Qu</dc:creator>
+      <dc:creator>Peng Li</dc:creator>
+      <dc:creator>Yi Zhang</dc:creator>
+      <dc:creator>Zhaoxu Zhong</dc:creator>
+      <dc:creator>Shunxing Zhong</dc:creator>
+      <dc:creator>Kaijing Chen</dc:creator>
+      <dc:creator>Huijun Cheng</dc:creator>
+      <description>&lt;p&gt;We present Youtu-VL-GUI, an open GUI-only computer-use agent that uses a compact model and controls macOS, Windows, and Ubuntu through screenshots, a mouse, and a keyboard alone. Large language models are increasingly asked not only to answer questions but to operate computers, and existing efforts follow two routes: CLI-oriented agents act through shells, scripts, and command-line tools, whereas GUI-oriented agents perceive the screen and act with a mouse and keyboard. We pursue the GUI route because it requires nothing beyond the interface software already offers to humans, while placing the agent on a shared screen that the user can watch, interrupt, and correct. Open models, however, still trail closed systems under GUI-only control, and their strongest published results often rely on shells or application APIs, which leaves open how far the screen alone can take an open model. We build tasks whose outcome a program can check, and apply supervised fine-tuning to selected turns of verified demonstrations, progressing from short to long contexts. We train on live desktops with reinforcement learning and use prefix trees to assign credit to individual turns. One harness drives data collection, training, and evaluation through the same interaction loop. Under GUI-only evaluation, Youtu-VL-GUI delivers competitive performance across all three desktop platforms while activating a small fraction of the parameters used by the strongest open-source agents. On macOS, it leads the open-source models in our comparison with scores of 75.0% on MacAgentBench and 89.6% on MacArena. On Ubuntu, it records the strongest GUI-only score in that comparison on the long-horizon workflows of OSWorld2.1 (56.1%), and on Windows it reaches 67.5% on Windows Agent Arena, remaining competitive with open-source models an order of magnitude larger.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.48633"&gt;arXiv:2612.48633&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.48633"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>R-DiT: Recursive Diffusion Transformers</title>
+      <link>https://huggingface.co/papers/2612.48479</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.48479</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Hojung Jung</dc:creator>
+      <dc:creator>Youngrok Park</dc:creator>
+      <dc:creator>Sihyun Yu</dc:creator>
+      <dc:creator>Jaehyeong Jo</dc:creator>
+      <dc:creator>Sangwon Jang</dc:creator>
+      <dc:creator>Juhyeong Kim</dc:creator>
+      <dc:creator>Sangmin Bae</dc:creator>
+      <dc:creator>Se-Young Yun</dc:creator>
+      <description>&lt;p&gt;Diffusion models have primarily scaled along two axes: increasing the number of model estimations and increasing the capacity of the denoiser. The former exhibits diminishing returns as sampling depth grows, while the latter improves generation at the cost of increasingly large parameter and memory footprints. We introduce Recursive Diffusion Transformer (R-DiT), which introduces recursion depth as an additional compute-scaling axis. R-DiT repeatedly refines its hidden representation through shared Transformer blocks, increasing within-step computational depth without a proportional increase in the number of unique parameters. To make shared computation effective, we introduce recursion modulation, which conditions the denoiser jointly on diffusion time and recursion time. We further propose time-adaptive recursion, allocating different amounts of recursive computation across the denoising trajectory under a fixed compute budget. Remarkably, R-DiT achieves FIDs of 2.25 and 1.65 with only one and three Transformer blocks, respectively, on ImageNet 256times256. For text-to-image generation, scaling recursion within a single multimodal Transformer block improves GenEval from 13.46 to 81.12. Across image, language, and molecular diffusion, R-DiT consistently improves the quality-compute-parameter trade-off.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.48479"&gt;arXiv:2612.48479&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.48479"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>Multi-Turn FlowBalance: Outcome-Grounded Self-Improvement for Interactive Agents</title>
+      <link>https://huggingface.co/papers/2612.48151</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.48151</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Kishan Panaganti</dc:creator>
+      <dc:creator>Zixun Huang</dc:creator>
+      <dc:creator>Haitao Mi</dc:creator>
+      <dc:creator>Leowei Liang</dc:creator>
+      <description>&lt;p&gt;Multi-turn reasoning agents must coordinate information gathering and action execution to complete a task. Learning from their own interactions requires preserving episode-level feedback across long histories that mix policy actions with environment observations. We introduce Multi-Turn FlowBalance and Multi-Turn FlowRL for outcome-grounded self-improvement. Both methods score only policy actions against a frozen reference, construct targets from complete episodes of the same task, and carry those targets into training segments through fixed group offsets and action-token weights. FlowRL uses terminal outcomes alone; FlowBalance adds guidance held fixed during each update. On finite interaction trees with fixed dynamics and terminal scores, we prove an exact improvement identity for the ideal outcome-only target, bound outcome degradation quadratically in residual guidance misalignment, and quantify the effects of episode segmentation. Across eight ALFWorld and AppWorld model--environment settings, a flow method leads every comparison with matched training budgets. FlowRL improves task success over group relative policy optimization (GRPO) by up to 4.69 percentage points on ALFWorld and 5.91 points on AppWorld. FlowBalance also improves on GRPO in AppWorld settings where competing baselines collapse. Focused behavioral studies show fewer state revisits with action-score normalization, successful completion of workflows left unfinished by baselines, and lower interaction cost. Together, these results support learning complete reasoning and execution strategies from agents&amp;#x27; own outcomes.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.48151"&gt;arXiv:2612.48151&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.48151"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>WeaveWAM: Weaving Public Human and Robotic Data into a Causal World Action Model</title>
+      <link>https://huggingface.co/papers/2612.48085</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.48085</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Guanjie Chen</dc:creator>
+      <dc:creator>Runjia Qian</dc:creator>
+      <dc:creator>Zile Wang</dc:creator>
+      <dc:creator>Kai Zou</dc:creator>
+      <dc:creator>Jiaxing Li</dc:creator>
+      <dc:creator>Fan Wu</dc:creator>
+      <dc:creator>Yuhan Zhou</dc:creator>
+      <dc:creator>Boyi Jiang</dc:creator>
+      <dc:creator>Yunyi Li</dc:creator>
+      <dc:creator>Yuzhong Wu</dc:creator>
+      <dc:creator>Fan Xie</dc:creator>
+      <dc:creator>Yaokun Li</dc:creator>
+      <dc:creator>Xingyu Lai</dc:creator>
+      <dc:creator>Jihai Zhang</dc:creator>
+      <dc:creator>Zidong Wang</dc:creator>
+      <dc:creator>Ping Liu</dc:creator>
+      <dc:creator>Jingqi Tong</dc:creator>
+      <dc:creator>Yurong Mou</dc:creator>
+      <dc:creator>Zexiang Liu</dc:creator>
+      <dc:creator>Fei Kang</dc:creator>
+      <dc:creator>Mengyin An</dc:creator>
+      <dc:creator>Jiancheng He</dc:creator>
+      <dc:creator>Hua Xue</dc:creator>
+      <dc:creator>Bolun Wang</dc:creator>
+      <dc:creator>Yu Cheng</dc:creator>
+      <dc:creator>Yang Liu</dc:creator>
+      <dc:creator>Yaohui Wang</dc:creator>
+      <dc:creator>Yangguang Li</dc:creator>
+      <description>&lt;p&gt;Scaling generalist world action models (WAMs) has outgrown robot teleoperation alone, making public human, handheld, and robotic videos a compelling foundation. Yet weaving them faces moving head versus fixed robot cameras, unstructured narrations and articulated hands versus grippers and heterogeneous actions, and future-video latency before acting. We present WeaveWAM, a ~31B causal WAM pre-trained and mid-trained exclusively on publicly available open-source and open-access data, coupling a sparse video backbone with a compact action expert under asymmetric block-causal attention that separates self-generated visual goals from action-conditioned future dynamics for sparse goal reuse and video-free closed-loop updates. Anchored at the sequence origin without task duration upfront, this self-generated goal decouples horizon from refresh rate, unifying episode-terminal and periodic local guidance while staying robust to imperfect goals via noisy and dropout training. Across four stages, a curated data engine processes 60,000+ hours of egocentric video via camera-jump filtering, 3D hand-camera reconstruction, and VLM-audited anti-hindsight captions with radial tanh PRoPE, then bridges low-motion hands to grippers and unifies filtered robot logs into observed end-effector trajectories. Downstream, WeaveWAM reaches 96.37% on RoboTwin 2.0 (highest overall among baselines), 28.53% bare (31.48% with low-touch harnesses) in exploratory RoboDojo evaluation, and 90.0% / 80.0% real-world dual-arm success on one RTX 5090 under W4A16 (37.8 to 50.0 actions/s). Together, weaving public human and robotic data builds a scalable foundation for generalist manipulation without proprietary teleoperation fleets.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.48085"&gt;arXiv:2612.48085&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.48085"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
       <title>OCR Without Neural Nets</title>
       <link>https://huggingface.co/papers/2612.47867</link>
       <guid isPermaLink="false">hf-papers:arxiv:2612.47867</guid>
@@ -26,6 +244,99 @@
       <dc:creator>Conghan Yue</dc:creator>
       <dc:creator>Shijie Li</dc:creator>
       <description>&lt;p&gt;Deep learning has transformed optical character recognition (OCR), yet much of the process by which a machine reads remains hidden inside a black box. OCR Without Neural Nets is an ambitious experiment in making the entire act of reading open to inspection. We return to classical image processing to explore how far we can take a simple visual intuition. The shapes of characters and the spaces between them provide clues to both what we are reading and where one character ends and the next begins. With fonts as its only training data, our reader outperforms Tesseract on 16 of 35 tasks across three public benchmarks, while Tesseract leads overall. The value of an explicit model extends beyond its accuracy. We can trace a transcription back to the image and test competing explanations for an error. We release the full implementation and a browser demo so that anyone can study how the system works and build on it.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.47867"&gt;arXiv:2612.47867&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.47867"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>TOWER: A Physically Grounded Benchmark for Contact-Rich, Long-Horizon Bimanual Manipulation</title>
+      <link>https://huggingface.co/papers/2612.47800</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.47800</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Chak-Wing Mak</dc:creator>
+      <dc:creator>Zewen Yang</dc:creator>
+      <dc:creator>Xiaojie Zhang</dc:creator>
+      <dc:creator>Guanyu Zhu</dc:creator>
+      <dc:creator>Yuhan Rui</dc:creator>
+      <dc:creator>Yu-Kai Wang</dc:creator>
+      <dc:creator>Yinyu Wu</dc:creator>
+      <dc:creator>Chuyao Fu</dc:creator>
+      <dc:creator>Kuangzhi Ge</dc:creator>
+      <dc:creator>Shengjie Gao</dc:creator>
+      <dc:creator>Kevin Zhang</dc:creator>
+      <dc:creator>Xiaowei Chi</dc:creator>
+      <dc:creator>Yike Guo</dc:creator>
+      <dc:creator>Sirui Han</dc:creator>
+      <dc:creator>Shanghang Zhang</dc:creator>
+      <description>&lt;p&gt;Complex robotic manipulation requires interpreting visual scenes and reasoning over physical interactions whose consequences compound across steps, yet existing benchmarks largely focus on short-horizon skills where actions remain weakly coupled. We introduce TOWER, a physically grounded benchmark for contact-rich, long-horizon bimanual manipulation, in which actions alter object contacts, structural stability, and the feasibility of subsequent interactions. Built on repeatable Jenga structures, TOWER defines six configurable task families spanning bimanual coordination and tool use across twelve two- and three-layer configurations, with 6,000 teleoperated real and 6,000 scripted simulated demonstrations. A measurement-grounded Real2Sim pipeline calibrates scene geometry, camera views, robot dynamics, and contact friction to construct aligned simulated counterparts for scalable evaluation. Evaluating four policy architectures across 48 paired real-sim settings (960 human-scored rollouts), our progress and disturbance metrics uncover substantial partial completion (11.9%-77.5%) hidden by zero binary task success, lower progress in five of six tasks at greater height, and strong real-sim correspondence (Pearson r = 0.880, normalized MMRV 0.1217). TOWER provides a unified, reproducible testbed for studying how policies respond to interaction-induced structural change and supports systematic policy evaluation across reality and simulation. Project materials are available at https://tower-benchmark.com.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.47800"&gt;arXiv:2612.47800&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.47800"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>ENCORE: Training-Free Few-Step Diffusion Sampling with Terminal Moment Correction</title>
+      <link>https://huggingface.co/papers/2612.47778</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.47778</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Jinwoo Jung</dc:creator>
+      <dc:creator>DongHoon Lim</dc:creator>
+      <dc:creator>Joon-Hyuk Chang</dc:creator>
+      <dc:creator>Defang Chen</dc:creator>
+      <description>&lt;p&gt;Diffusion models achieve state-of-the-art quality in visual and audio generation, but sampling requires many evaluations of an expensive denoising network, and fewer steps severely degrade sample quality. Existing approaches either design fast ODE solvers or rely on auxiliary trained networks for post-hoc refinement. We show that even with optimized ODE solvers, few-step generation deviates systematically from many-step runs in two distributional ways: (i) a loss of power across frequency bands and (ii) a mean shift in a feature space. Because both are distribution-level properties, they cannot be precisely measured or corrected along a single sampling trajectory: the large per-sample variance masks the overall mean shift and distorts frequency measurements. To address this issue, we propose ENCORE, a training-free, post-hoc correction that reuses the differences between denoising outputs at consecutive steps, which the sampler otherwise discards, and thus requires no additional network evaluation. In a spectral-then-mean (S2M) pipeline, ENCORE first compensates for the per-band power loss via magnitude scaling and then realigns the sample centroid in a pre-trained feature space by ridge regression over these differences. Because it operates after sampling, ENCORE is plug-and-play and yields further gains on top of sampler-level optimizations. Evaluations across pixel-space, image latent, and audio latent diffusion models demonstrate that ENCORE improves sample quality with negligible overhead. Code is available at https://github.com/jinwoo0302/ENCORE.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.47778"&gt;arXiv:2612.47778&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.47778"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>DofiAvatar: Towards Cost-Efficient and Deployable Real-Time Avatar Generation</title>
+      <link>https://huggingface.co/papers/2612.47762</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.47762</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Xulu Zhang</dc:creator>
+      <dc:creator>Yuanhang Li</dc:creator>
+      <dc:creator>Taiheng Zhang</dc:creator>
+      <dc:creator>Shujie Luo</dc:creator>
+      <dc:creator>Huaxin Zhang</dc:creator>
+      <dc:creator>Yizhen Shao</dc:creator>
+      <dc:creator>Min Chen</dc:creator>
+      <dc:creator>Longtao Wang</dc:creator>
+      <dc:creator>Junze Yu</dc:creator>
+      <dc:creator>Han Zhang</dc:creator>
+      <description>&lt;p&gt;Recent advances in avatar generation have improved visual quality and motion control, but real-time deployment remains computationally expensive. To solve this problem, we present DofiAvatar, a multimodal framework that combines strong generation quality with low deployment cost. It supports audio-driven animation and text-guided motion across real humans, virtual characters, and animals, with a 4-step 14B model for offline generation and a 5B model for real-time streaming. Our training pipeline combines curated data, progressive fine-tuning, and preference optimization to improve visual fidelity and motion quality before distillation. For streaming generation, Diffusion Forcing adaptation followed by Rolling Forcing distillation enables few-step generation with self-generated history. In addition, hardware-specific training and inference optimizations on Huawei Ascend accelerators further reduce resource requirements. On a single Ascend 910B4, DofiAvatar-5B generates 832x480 video at 24 FPS with a real-time factor of 0.85 and an estimated cost of $0.005 per generated video minute. This cost is 6-34 times lower than those of the evaluated real-time configurations. Automatic and human evaluations on public and in-house datasets demonstrate strong visual quality, natural motion, and instruction following.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.47762"&gt;arXiv:2612.47762&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.47762"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>The Data Foundations of Multimodal Intelligence: Part 2 Constructing Speech, Audio-Visual, and Embodied Data for Pretraining and Mid-training</title>
+      <link>https://huggingface.co/papers/2612.47699</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.47699</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Di Yin</dc:creator>
+      <dc:creator>Junru Lu</dc:creator>
+      <dc:creator>Xinyi Dai</dc:creator>
+      <dc:creator>Lingfeng Qiao</dc:creator>
+      <dc:creator>Yunjia Xi</dc:creator>
+      <dc:creator>Qinglong Zhang</dc:creator>
+      <dc:creator>Yun Liu</dc:creator>
+      <dc:creator>Haoyu Cao</dc:creator>
+      <dc:creator>Zhijun Chen</dc:creator>
+      <description>&lt;p&gt;A transcript records what was said but may not identify the speaker. A robot action can be ambiguous without its coordinate frame. This survey compares speech, audio-visual and embodied data for pretraining and mid-training by asking what each sample retains, what the model predicts and how the target can be checked. Fifteen overview tables list 287 resource entries, counting a resource once in each category where it appears. A caption may identify a sound without locating its source. A simulator can check a spatial answer against saved state without showing that a physical robot can execute the action. The comparison traces which recordings and annotations pass between datasets: new labels do not remove overlap with a test recording, and common tools do not imply shared audio. These distinctions guide the choice of evaluation splits, the interpretation of redistribution terms and comparisons of training exposure across recordings and trajectories.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.47699"&gt;arXiv:2612.47699&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.47699"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>Learning the dynamics of clinical trajectories during hospitalization</title>
+      <link>https://huggingface.co/papers/2612.47620</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.47620</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>The LYNIC Project Team</dc:creator>
+      <description>&lt;p&gt;Modern healthcare generates vast amounts of heterogeneous clinical data, yet integrating these data into unified patient representations that generalize across clinical tasks remains a fundamental challenge. During hospitalization, this challenge is compounded by the high temporal density and irregular timing of diverse clinical observations and therapeutic interventions. Here we present LYNIC, a medical world model that learns the dynamics of inpatient clinical trajectories. We assembled a corpus of 506.4 million clinical events, and pretrained LYNIC on 2.09 million stays from 1.49 million patients. LYNIC learns a unified representation space encompassing over 53,000 standardized clinical concepts spanning diagnoses, medications, laboratory tests, examinations and procedures, alongside free-text clinical narratives. Through self-supervised learning, LYNIC predicts the timing of the next clinical event and its representation in this shared space. At inference, LYNIC combines observed and predicted event embeddings to form a unified patient representation. To assess the generalizability of these patient representations, we evaluated LYNIC on 606 prediction and retrieval tasks across 10 clinical task families involving 37,074 patients from two hospital cohorts. Frozen LYNIC representations supported a broad range of clinical applications, spanning patient phenotyping, clinical risk assessment and outcome prediction during and after hospitalization. Beyond clinical prediction, we demonstrate the potential of LYNIC as a clinical search engine for identifying patients with similar clinical trajectories and retrieving candidate cohorts based on free-text eligibility criteria. By learning transferable patient representations from longitudinal clinical records, LYNIC provides a foundation for advancing clinical prediction and data-driven medical research.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.47620"&gt;arXiv:2612.47620&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.47620"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>Learning Motion Correspondence for Generative Line-Art Inbetweening</title>
+      <link>https://huggingface.co/papers/2612.47616</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.47616</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Yinhan Zhang</dc:creator>
+      <dc:creator>Xuyi Yang</dc:creator>
+      <dc:creator>Haoran Mo</dc:creator>
+      <dc:creator>Yue Ma</dc:creator>
+      <dc:creator>Zeyu Wang</dc:creator>
+      <dc:creator>Anyi Rao</dc:creator>
+      <description>&lt;p&gt;Generating intermediate frames from keyframes can reduce the manual workload of hand-drawn animation, but it requires preserving clean lines during the transition to support downstream applications. Sparse line structures make reliable endpoint correspondence challenging, and even correctly matched endpoints leave the motion trajectories. We present SketchInbetween, a generative line-art inbetweening framework that uses the video synthesis objective to train its sparse point trajectory predictor, helping preserve fine strokes and contour continuity across intermediate frames. An endpoint-constrained trajectory predictor separates point matching from trajectory shape, using aligned shape supervision and a shared latent variable to produce multiple plausible motions. To reduce the cost of dense spatiotemporal attention while retaining interactions between corresponding regions across frames, we introduce motion sparse attention, which uses the same trajectories to prioritize motion-linked block pairs within a fixed attention budget. On our synthetic benchmark, SketchInbetween reduces Chamfer Distance by 61% relative to the next-best method and achieves the highest camera consistency. It also reduces attention calculation by 50% without lowering the quality on the ML240 benchmark.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.47616"&gt;arXiv:2612.47616&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.47616"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
       <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
     </item>
     <item>
@@ -75,6 +386,44 @@
       <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
     </item>
     <item>
+      <title>WorldBind: Surfel-Anchored Memory for Persistent World Generation</title>
+      <link>https://huggingface.co/papers/2612.47186</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.47186</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Zijie Wu</dc:creator>
+      <dc:creator>Wenbo Hu</dc:creator>
+      <dc:creator>Wangbo Yu</dc:creator>
+      <dc:creator>Kunhao Liu</dc:creator>
+      <dc:creator>Menghan Xia</dc:creator>
+      <dc:creator>Ying Shan</dc:creator>
+      <dc:creator>Xiang Bai</dc:creator>
+      <description>&lt;p&gt;Generating persistent scenes across viewpoint changes in video world models requires memory that can reliably consolidate generated observations. Existing explicit 3D memories associate surfaces by noisy 3D proximity and suffer from false splits/merges and in-place overwriting, whereas retrieval-based memories lack consistent 3D surface alignment across novel views and accumulate drifted revisit observations that contaminate future rollouts. We present WorldBind, a video world model equipped with a hybrid surfel-anchored memory that couples explicit 3D surfel geometry with historical keyframe textures. Rather than relying on metric 3D alignment, our approach tracks surface correspondences in 2D space, updates 3D surfel geometry only when multi-view rays are consistent, and anchors appearance to trusted earlier keyframes, which are backward-warped through surfel depth to synthesize geometrically aligned conditioning views. Across controlled memory corruptions, multi-cycle revisits, and long-horizon roaming benchmarks, WorldBind suppresses closed-loop drift, maintains a compact memory footprint, and outperforms existing explicit 3D and retrieval-based systems.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.47186"&gt;arXiv:2612.47186&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.47186"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations</title>
+      <link>https://huggingface.co/papers/2612.47164</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.47164</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Suhwan Choi</dc:creator>
+      <dc:creator>Jaeyoon Jung</dc:creator>
+      <dc:creator>Seonghu Jeon</dc:creator>
+      <dc:creator>Woojin Cheong</dc:creator>
+      <dc:creator>MinSeo Kim</dc:creator>
+      <dc:creator>Tongmin Kim</dc:creator>
+      <dc:creator>Jin Hyeon Kim</dc:creator>
+      <dc:creator>Junsu Kim</dc:creator>
+      <dc:creator>Kyochul Jang</dc:creator>
+      <dc:creator>Junhyeok Choi</dc:creator>
+      <dc:creator>Hyunkoo Lee</dc:creator>
+      <dc:creator>Seungryong Kim</dc:creator>
+      <dc:creator>Youngjae Yu</dc:creator>
+      <dc:creator>Sunghwan Hong</dc:creator>
+      <dc:creator>Yunsung Lee</dc:creator>
+      <description>&lt;p&gt;Frontier vision-language models (VLMs) can control robots through their native text interface even on tasks that require memory and reasoning. On RoboMME, zero-shot success reaches 92.1% for GPT-6 Astra but only 2.6-18.5% for the three open-weight robot control VLMs we evaluate. We introduce WoRV-0, a compact 9B VLM trained in simulation to remember, reason and act. It remembers evidence that is no longer visible, infers rules from the outcomes of its actions and controls the robot through Adaptive Keypose, a text-based action representation that specifies how to move and when to request feedback. Our data engine provides supervision for all three abilities by recording what an expert observes, remembers and decides throughout each demonstration. After just 401 H200 GPU-hours of supervised robot training on 26K simulated demonstrations, a single checkpoint achieves 93.1% success on RoboMME, scores 33.8 on the Mind2Act World Clean validation split and reaches 71.5% success on LIBERO-PRO. WoRV-0 uses about 1/82 of the robot training GPU-hours and 1/84 of the model time per LIBERO-PRO episode reported for PEAR. Our model weights, code, and data are available at https://worv-ai.github.io/worv-0&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.47164"&gt;arXiv:2612.47164&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.47164"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
       <title>PanoExchange: Consistent Multi-Agent World Modeling with a Shared Panoramic State</title>
       <link>https://huggingface.co/papers/2612.47118</link>
       <guid isPermaLink="false">hf-papers:arxiv:2612.47118</guid>
@@ -91,6 +440,186 @@
       <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
     </item>
     <item>
+      <title>StreamingR2V: Towards Long and Interactive Reference-to-Video Generation</title>
+      <link>https://huggingface.co/papers/2612.46912</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.46912</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Yiyang Cai</dc:creator>
+      <dc:creator>Nan Chen</dc:creator>
+      <dc:creator>Rongchang Xie</dc:creator>
+      <dc:creator>Dengsheng Chen</dc:creator>
+      <dc:creator>Junwen Pan</dc:creator>
+      <dc:creator>Chunyang Jiang</dc:creator>
+      <dc:creator>Xinyu Liu</dc:creator>
+      <dc:creator>Zihao Wang</dc:creator>
+      <dc:creator>Chang Liu</dc:creator>
+      <dc:creator>Wenhan Luo</dc:creator>
+      <dc:creator>Yike Guo</dc:creator>
+      <description>&lt;p&gt;Reference-to-video (R2V) generation renders user-specified subjects faithfully, but only within a short clip whose reference set is fixed before generation begins. In practice, however, subjects often enter or leave partway through a shot, and users need interactive control over the cast as the video unfolds over a long horizon. We therefore extend R2V to Streaming Reference-to-Video (SR2V), which keeps the horizon open and lets references be added or removed as generation proceeds, and identify two challenges that both peak at the moment of interaction. First, history frames carry the identities already rendered, which override the expressiveness of newly inserted references. Second, the chunk where the reference set changes must render a subject unseen in history, which can raise its error, and may accumulate more acutely during generation. We accordingly propose StreamingR2V with two complementary designs. The reference reflective value gate reconstructs each history token from the references and subtracts the reference-explainable identity from its value, leaving the attention map untouched. The virtual rollout error chain adds history-error banks indexed by rollout depth, approximating error accumulation at one forward pass per iteration. On an SR2V benchmark with diverse events of subject entry and exit, StreamingR2V matches or exceeds leading commercial models and several baselines across a wide range of metrics, especially on long-term consistency and interaction compliance. The anonymous demo is available at: https://sr2v-demo.github.io/ .&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.46912"&gt;arXiv:2612.46912&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.46912"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>Soft-Matte Sky Purification for Low-Frequency Mottling in AI-Generated Images</title>
+      <link>https://huggingface.co/papers/2612.46857</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.46857</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Yicheng Xu</dc:creator>
+      <dc:creator>Muting Wang</dc:creator>
+      <dc:creator>Jiayin Chen</dc:creator>
+      <description>&lt;p&gt;AI-generated images can exhibit faint, non-periodic luminance blotches across large flat skies. Replacing the sky through a hard mask can leave adjacent sky pixels under different processing rules, creating a gray-blue canopy halo that global edge metrics miss. We present soft-matte sky purification (SMSP), a training-free post-processing method that fits a robust quadratic sky field, composites it through a continuous color-likelihood matte, recalls foliage-enclosed sky under chroma and vertical extent constraints, and withholds blending when an applicability gate finds the sky core too complex for the field. On one 3840 by 2160 scene with a structure-aware base, mean lightness at the canopy rim falls from 82.92 to 79.47 with the hard mask and to 82.65 with the soft matte. Gap recall then reduces the color difference between canopy gaps and open sky from 4.84 to 1.98 CIE76 units while modifying 3.23% of the frame. On 36 controlled pairs from three scenes with quadratic sky targets, SMSP reaches 0.692 flat-error reduction with 99.86% edge retention, outperforming guided filtering (0.463) and the debanding baseline (0.296). On the three open-sky cases in a ten-image stress set, the standard deviation of the filtered lightness residual falls by 81.5% to 95.0%. Cloud texture can also be lost. The canopy example shows why sky cleanup needs local boundary measurements alongside global edge scores.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.46857"&gt;arXiv:2612.46857&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.46857"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>VividWorld: Agentic Generation of Explorable and Dynamic 3D Worlds</title>
+      <link>https://huggingface.co/papers/2612.46643</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.46643</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Zhengyuan Lin</dc:creator>
+      <dc:creator>Xiaojie Xu</dc:creator>
+      <dc:creator>Zhen Li</dc:creator>
+      <dc:creator>Yufei Zheng</dc:creator>
+      <dc:creator>Runyi Li</dc:creator>
+      <dc:creator>Yonghao Yu</dc:creator>
+      <dc:creator>Gongxuan Wang</dc:creator>
+      <dc:creator>Zian Meng</dc:creator>
+      <dc:creator>Yuanyang Yin</dc:creator>
+      <dc:creator>Chuanhao Li</dc:creator>
+      <dc:creator>Kaipeng Zhang</dc:creator>
+      <description>&lt;p&gt;Generating freely explorable dynamic worlds from text requires long-term spatiotemporal consistency. Video world models directly synthesize visual observations, making such consistency difficult to maintain during prolonged exploration and repeated revisits. Explicit 3D representations naturally support consistency across viewpoints and time through persistent geometry and motion, while remaining editable and extensible. Although spatial layout, asset modeling, and animation traditionally require substantial manual effort, recent advances in large multimodal models enable agents to automate these processes by operating 3D tools and inspecting rendered results. In this paper, we present VividWorld, a multi-agent framework for constructing freely explorable dynamic 3D worlds from a single text prompt. A planner agent first conducts subject-specific research and develops a shared world specification encompassing scene composition, navigable regions, visual quality requirements, and dynamic behaviors. To promote visual completeness throughout the navigable space, the framework allocates modeling detail according to asset visibility from reachable viewpoints. Guided by this specification and predefined reference designs, builder agents model and animate assets to promote spatial and temporal coherence. Independent reviewer agents evaluate rendered views, traversal sequences, and motion clips sampled throughout the navigable space, while a supervisor agent oversees the construction process and directs revisions based on their feedback. The resulting worlds can be freely explored, edited, and extended.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.46643"&gt;arXiv:2612.46643&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.46643"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>VisualFD-27k: Building 27k-Hour Audio-Visual Full-Duplex Dialogue with Streaming Causal Vision-Speech Rollout</title>
+      <link>https://huggingface.co/papers/2612.46430</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.46430</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Kuang Wang</dc:creator>
+      <dc:creator>Yunxin Li</dc:creator>
+      <dc:creator>Zhaokai Sun</dc:creator>
+      <dc:creator>Zhenyu Liu</dc:creator>
+      <dc:creator>Yitian Rong</dc:creator>
+      <dc:creator>Longteng Zhao</dc:creator>
+      <dc:creator>Taihua Chen</dc:creator>
+      <dc:creator>Xuanyu Zhang</dc:creator>
+      <dc:creator>Yunrong Ma</dc:creator>
+      <dc:creator>Shuhan Zhang</dc:creator>
+      <dc:creator>Zhengjun Yue</dc:creator>
+      <dc:creator>Baotian Hu</dc:creator>
+      <dc:creator>Min Zhang</dc:creator>
+      <dc:creator>Haizhou Li</dc:creator>
+      <description>&lt;p&gt;Multimodal assistants are evolving toward full-duplex, omni interaction--seeing, listening, and speaking concurrently. Yet large-scale open datasets that capture the continuous alignment between ongoing speech and evolving visual scenes remain scarce. To bridge this gap, we introduce VisualFD, a scalable framework for synthesizing audio-visual full-duplex dialogue from real-world videos. We curate videos suitable for sustained interaction from 1.7 million source videos and leverage 620K user personas to construct role-specific hierarchical visual contexts. Streaming Causal Vision-Speech Rollout then combines these contexts with synthesized speech timing to synchronize dialogue with the unfolding video, grounding each participant&amp;#x27;s decisions in what they have seen and heard so far. The resulting VisualFD-27k comprises 27.3K hours of full-duplex interaction across nearly 600K dialogues grounded in 300K real-world videos, with balanced coverage of Chinese and English. Beyond scale, VisualFD-27k captures how visual events reshape ongoing dialogue through interruptions and mid-utterance self-revisions. These behaviors occur in 80.8% of dialogues, with 95.5% of interruptions visually grounded. To evaluate this capability, we introduce VisualFD-Bench, a benchmark for visually grounded full-duplex interaction, and fine-tune MiniCPM-o 4.5 on VisualFD-27k. On our benchmark, the fine-tuned model better tracks evolving user intent (70% to 81%), alongside improved real-time self-revision capabilities, with gains in both success rate (8.16% to 15.31%) and revision quality (1.94 to 2.21). Beyond our benchmark, the model demonstrates strong cross-task generalization, improving accuracy across all four streaming video benchmarks (gains of 16.89% on OVO-Bench) and raising the overall score for speech-only full-duplex interaction on HumDial-FDBench by an average of 11.00 points across both languages.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.46430"&gt;arXiv:2612.46430&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.46430"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>Instant-RUA: Less Reasoning through Skill and Program Reuse</title>
+      <link>https://huggingface.co/papers/2612.46283</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.46283</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Kangjie Chen</dc:creator>
+      <dc:creator>Xiangyu Li</dc:creator>
+      <dc:creator>Boyi Sun</dc:creator>
+      <dc:creator>Wenxuan Zeng</dc:creator>
+      <dc:creator>Choo Sin Wai</dc:creator>
+      <dc:creator>Dake Zhong</dc:creator>
+      <dc:creator>Puyi Wang</dc:creator>
+      <dc:creator>Jinlong Wang</dc:creator>
+      <dc:creator>Dongbin Zhang</dc:creator>
+      <dc:creator>Yu Zhang</dc:creator>
+      <dc:creator>Xianming Liu</dc:creator>
+      <dc:creator>Boyang Wang</dc:creator>
+      <description>&lt;p&gt;Robot-use agents (RUAs) reduce latency through speculative decoding or by overlapping inference with motion. Yet they may still plan the same task from scratch each time. Instant-RUA shifts the focus from faster reasoning to less reasoning. It reuses successful programs by aligning each contact independently and calls a language model when transfer or local repair fails. With a fixed library and geometric skills, it achieves 4.81x-19.02x speedups over Fast-RUA* across six simulation suites (8.44x pooled) and raises success from 82.6% to 95.9%. On LIBERO, it delivers 2.70x-32.14x speedups over nine RUA baselines while maintaining task success comparable to the state of the art. In a separate test, the robot builds its library online. Including first visits, it achieves a 3.70x speedup over Fast-RUA* with only a slight drop in success from 95.8% to 95.1%. Speedups use wall time on shared successes. We will release our code at https://github.com/chenkangjie1123/Instant-RUA.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.46283"&gt;arXiv:2612.46283&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.46283"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>Weight-Space Programming as Compilation</title>
+      <link>https://huggingface.co/papers/2612.46094</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.46094</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Ahmed Bahloul</dc:creator>
+      <description>&lt;p&gt;Recent work on Weight-Space Programming (WSP) asks frontier LLMs to read, edit, or write neural network weights directly as if they were code. Because this relies on closed-source models iterating over repeated rollouts, the process is opaque, expensive, and carries no formal guarantees. We introduce wsp-compiler, an open-source framework for deterministic weight-space programming that separates writing readable Python logic from generating PyTorch weights, using neither gradient descent nor LLM-written floats. From a compilation perspective, the main WSP tasks reduce to simple deterministic operations: splicing, fingerprinting, AST lowering, and pruning. On eight WeightBench tasks, wsp-compiler reaches a 0.962 mean score with zero interference and zero forward passes, outperforming frontier LLM baselines, while matching or exceeding prior baselines across six control and game benchmarks. Beyond existing benchmarks, the compiler produces formally verified looped Transformers (including exact A* search, plain Python programs, and a 3-layer RISC CPU) whose compiled FFN rules can be symbolically decompiled back into readable form. It further bridges compilation with gradient-based learning in both directions: backpropagating through frozen compiled planners so a small vision network learns obstacles and terrain without terrain labels, and compiling nonlinear backpropagation with momentum itself into a frozen Transformer&amp;#x27;s forward pass. Finally, extending splicing to a pretrained LLM (Qwen2.5-0.5B) yields a single-neuron safety LoRA that refuses 99% of unseen biosecurity prompts while leaving normal text generation intact.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.46094"&gt;arXiv:2612.46094&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.46094"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>From Pixels to Sounds -- Towards Native Omni-Modal Understanding</title>
+      <link>https://huggingface.co/papers/2612.46057</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.46057</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Ningning Wang</dc:creator>
+      <dc:creator>Zhiyuan Han</dc:creator>
+      <dc:creator>Wenwen Tong</dc:creator>
+      <dc:creator>Hewei Guo</dc:creator>
+      <dc:creator>Haiwen Diao</dc:creator>
+      <dc:creator>Jiahao Wang</dc:creator>
+      <dc:creator>Lewei Lu</dc:creator>
+      <dc:creator>Ziwei Liu</dc:creator>
+      <dc:creator>Beier Zhu</dc:creator>
+      <dc:creator>Xun Yang</dc:creator>
+      <description>&lt;p&gt;Omni-modal understanding requires jointly modeling modality-specific information and cross-modal relationships. While existing models typically rely on separate modality encoders, how to capture fine-grained temporal and semantic relationships within a native architecture remains underexplored. We introduce NEO-Omni, a native omni-modal model that enables cross-modal interactions to emerge directly from audio, visual, and textual tokens within a unified encoder-free backbone. We further interleave audio and video tokens in temporal order and extend Native RoPE to align them on a shared timeline. With an estimated 81B additional training tokens, NEO-Omni develops auditory perception from scratch through a progressive training recipe, advancing from speech-text alignment to general audio understanding and audio-visual reasoning. We evaluate NEO-Omni at two scales, 2B and 9B, across diverse multimodal tasks. NEO-Omni-9B outperforms the encoder-free Gemma 4 12B Unified on all 10 audio and audio-video understanding benchmarks by an average of 9.58 points. Even the compact NEO-Omni-2B surpasses it on 8 of 10 benchmarks, including all 6 audio-video benchmarks. NEO-Omni-9B also remains competitive with similarly sized encoder-based dense models, highlighting the potential of native omni-modal modeling.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.46057"&gt;arXiv:2612.46057&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.46057"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>Does Looping Really Reduce Chain-of-Thought Length in Reasoning LLMs?</title>
+      <link>https://huggingface.co/papers/2612.45939</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.45939</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Xiaoyang Chen</dc:creator>
+      <dc:creator>Zefeng He</dc:creator>
+      <dc:creator>Xinyu Zhang</dc:creator>
+      <dc:creator>Yunkai Chai</dc:creator>
+      <dc:creator>Dehong Zheng</dc:creator>
+      <dc:creator>Jingyi Yang</dc:creator>
+      <dc:creator>Tong Zhu</dc:creator>
+      <dc:creator>Yafu Li</dc:creator>
+      <dc:creator>Yun Luo</dc:creator>
+      <dc:creator>Yu Cheng</dc:creator>
+      <description>&lt;p&gt;Looped Transformers repeatedly apply a shared block of layers per token, which inherently entails parameter reuse. Although recent looped LLMs report higher accuracy alongside shorter Chain-of-Thought (CoT) responses, prior studies do not isolate the effect of parameter reuse, leaving open whether parameter reuse itself yields these gains. Across six open-weight models under an identical long-CoT SFT setup, we test this directly by comparing weight-tied (Shared) pretrained looped models against their untied (Expanded) counterparts, alongside Vanilla, Shared-loop, and untied (Growth) variants on standard backbones. Our analysis observes no accuracy gain or CoT reduction from parameter reuse alone: when per-token computation is strictly matched, untied models outperform Shared in accuracy across all comparison pairs, produce shorter overall responses, and match or exceed its shortening on matched EOS-terminated common-correct traces. Contrary to the common intuition that parameter reuse itself shortens CoT, our results indicate that these accuracy gains and length reductions are driven by the compute scaling that typically accompanies looping. Further analysis of the shortened outputs shows that compute scaling reduces average CoT length primarily as a byproduct of accuracy gains, as long incorrect attempts flip into shorter correct solutions, while also yielding a smaller reduction on matched common-correct traces. Overall, parameter reuse itself yields no observed benefit beyond saving memory; rather, looping serves as a memory-efficient mechanism that delivers higher accuracy and shorter CoT through compute scaling.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.45939"&gt;arXiv:2612.45939&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.45939"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>When Offline Evaluation Picks the Wrong In-Context Agent</title>
+      <link>https://huggingface.co/papers/2612.45616</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.45616</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Bahiskara Ananda Arryanto</dc:creator>
+      <description>&lt;p&gt;Agents that learn in context, including AI scientists, are often evaluated offline, where each candidate reads a fixed history collected by someone else and is scored on its next decision. Once deployed, however, it must act in closed loop and read its own trajectories. We ask when such fixed-history evaluation still picks the best deployed agent, and show that it can fail even when its rankings look highly reliable. Offline tests measure how well an agent uses given evidence, not whether it collects informative evidence or reads its own noisy histories accurately. We formalize this closed-loop gap, split it into missing evidence and misread evidence, and bound it by how far the agent&amp;#x27;s own histories diverge from the logged ones. Across four settings, offline selection can fail under identifiable conditions. In one of three BoxingGym environments (peregrines), the LLM picked by our fixed-history variant (Qwen3 32B) incurs 1.7 times the error of the online pick (Phi-4) on 300 new tasks for this pair. In a constructed Dark Room task, an offline-picked Decision-Pretrained Transformer loses 0.51 more (0-1 scale) because it rarely explores the rare-goal region (7% of rare tasks). Fine-tuned LLMs on fault localization show a 0.24 gap across all six seeds, though below the corrected significance bar. By contrast, 15 off-the-shelf open LLMs and a bandit pool show no failure (gaps at most 0.03). Replaying an adaptive online check, successive halving at 10% of full online evaluation cost, avoids the fault-localization failure and picks a near-best agent.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.45616"&gt;arXiv:2612.45616&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.45616"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>Reelvolve: Recursively Self-Evolving Code-Video Agents</title>
+      <link>https://huggingface.co/papers/2612.45391</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.45391</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Merrick Lei</dc:creator>
+      <dc:creator>Yujia Zhang</dc:creator>
+      <dc:creator>Longbin Ji</dc:creator>
+      <dc:creator>Kaifei Wang</dc:creator>
+      <dc:creator>Xiaodi Li</dc:creator>
+      <dc:creator>Le Wang</dc:creator>
+      <dc:creator>Quande Liu</dc:creator>
+      <dc:creator>Xi Chen</dc:creator>
+      <description>&lt;p&gt;Code-video agents use 3D programs to stage scenes and render proxy videos that guide video foundation models. However, collaboration between code and video models still faces the dual challenges of under-following and over-following. The generated video may deviate from the interaction timing specified in code while faithfully reproducing the proxy video&amp;#x27;s crude appearance. This makes it difficult to handcraft a general strategy for deciding what code should explicitly control, to what extent, and how to convey these constraints to the video model. Thus, we propose Reelvolve, a framework for recursively self-evolving code-video agents. Reelvolve extends the role of code from expressing creative intent for individual scenes to supporting controlled experiments on video generation and encoding evolvable production strategies shared across tasks. This allows the division of control between code and the video model to evolve with experience. Within a hierarchical program evolution space, the agent uses evidence from its own experiments to choose the granularity of its revisions. It can refine behavioral instructions, develop reusable tools, or restructure workflows to jointly improve scene construction and video conditioning. Through dual inheritance of programs and knowledge, Reelvolve preserves both validated production capabilities and insights gained during exploration. We further introduce CVRSI-Bench to evaluate recursive self-improvement in code-video agents. Experiments show that Reelvolve improves both spatiotemporal control and video quality through evolution. Its overall score exceeds that of the initial agent by 7.1% with MiniMax H3 and 6.0% with Seedance 2.5. Project page: https://reelvolve.github.io/&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.45391"&gt;arXiv:2612.45391&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.45391"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>Kinvas: Grounding World Action Models with Kinematic Canvases</title>
+      <link>https://huggingface.co/papers/2612.44926</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.44926</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Weirong Chen</dc:creator>
+      <dc:creator>Duncan Frost</dc:creator>
+      <dc:creator>Henry Howard-Jenkins</dc:creator>
+      <dc:creator>Stefan Popov</dc:creator>
+      <dc:creator>Oscar Mañas</dc:creator>
+      <dc:creator>Hauke Strasdat</dc:creator>
+      <dc:creator>Hanzhi Chen</dc:creator>
+      <dc:creator>Lingni Ma</dc:creator>
+      <dc:creator>Daniel Cremers</dc:creator>
+      <dc:creator>Jakob Julian Engel</dc:creator>
+      <dc:creator>Yawar Siddiqui</dc:creator>
+      <description>&lt;p&gt;World action models (WAMs) predict future observations alongside the actions that induce them, yet they typically learn joint-to-pixel mappings purely from appearance without explicit 3D spatial grounding. A robot, however, already knows its own kinematics, and its camera parameters can be readily calibrated. We introduce Kinvas-WAM, which exploits this self-knowledge by rendering the robot&amp;#x27;s geometry and camera viewing rays into image space as a kinematic canvas, predicted jointly with future observations and actions. This canvas bridges action and observation spaces: predicting the wrist-camera canvas visually draws the action in pixels, while decoupling active robot motion from passive scene dynamics. We further introduce agent-centric foveation, dynamically cropping static views around the end-effector to concentrate visual attention on interaction regions. Across different benchmarks, Kinvas-WAM consistently improves over an RGB-only baseline, and is competitive with the state-of-the-art policies.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.44926"&gt;arXiv:2612.44926&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.44926"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
       <title>GoodRUA: A Practical Recipe for Efficient Post-Training of Robot-Use Agents</title>
       <link>https://huggingface.co/papers/2612.44628</link>
       <guid isPermaLink="false">hf-papers:arxiv:2612.44628</guid>
@@ -99,6 +628,30 @@
       <dc:creator>Weiyu Guo</dc:creator>
       <dc:creator>Xiangyu Xu</dc:creator>
       <description>&lt;p&gt;Robot-use agents (RUAs) leverage the reasoning and coding capabilities of vision-language models to perform robotic manipulation through closed-loop interactions. While online reinforcement learning (RL) has shown promise in improving RUAs, low learning efficiency and limited generalization remain key challenges. Under binary terminal rewards, group relative policy optimization (GRPO) suffers from two sources of inefficiency: all-success rollout groups waste computational resources on already-mastered layouts, while all-failure groups provide no learning signal, causing exploration to stall on challenging tasks. In this work, we systematically explore practical strategies to address these challenges and establish GoodRUA, a strong and efficient baseline for RUA post-training. Specifically, we dynamically allocate rollout budgets toward layouts that are likely to yield informative learning signals. To address the exploration cold-start problem on challenging tasks, we employ corrective on-policy distillation, in which a teacher provides corrections at intermediate states of unsuccessful student-generated trajectories to bootstrap autonomous exploration. We further incorporate group-consistent visual augmentation to improve generalization. Compared with Fast-RUA under the same model initialization and number of RL updates, GoodRUA increases the proportion of informative rollout groups from 17.9% to 51.0%, achieving a 3.37times speedup in rollout collection and a 2.42times speedup in overall online training. Meanwhile, GoodRUA achieves success rates of 98.50%, 88.12%, and 86.79% on LIBERO, LIBERO-PRO, and LIBERO-Plus, outperforming Fast-RUA by 6.50, 3.75, and 2.86 percentage points, respectively, while reaching 92% on LIBERO 5.0times faster. We hope that GoodRUA and our empirical findings will provide a strong foundation for future research on robot-use agents.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.44628"&gt;arXiv:2612.44628&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.44628"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>Paidex: Dense Interaction Caption is All You Need</title>
+      <link>https://huggingface.co/papers/2612.44304</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.44304</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Primotion Team</dc:creator>
+      <dc:creator>Shiyi Liang</dc:creator>
+      <dc:creator>Xinpan Meng</dc:creator>
+      <dc:creator>Tong Lin</dc:creator>
+      <dc:creator>Haisen He</dc:creator>
+      <dc:creator>Yifan Bai</dc:creator>
+      <dc:creator>Zihao Liu</dc:creator>
+      <dc:creator>Siyi Lang</dc:creator>
+      <dc:creator>Yiming Mao</dc:creator>
+      <dc:creator>Zhijie Kang</dc:creator>
+      <dc:creator>Chi Zhang</dc:creator>
+      <dc:creator>Chunsen Huang</dc:creator>
+      <dc:creator>Hanqi Zhang</dc:creator>
+      <dc:creator>Gangcheng Zhang</dc:creator>
+      <dc:creator>Xinyuan Chang</dc:creator>
+      <dc:creator>Zhiheng Ma</dc:creator>
+      <description>&lt;p&gt;What limits the scalability of dexterous manipulation pretraining from egocentric human demonstrations? A single task description can span many hand movements, allowing a policy to predict actions from visual cues alone. More videos may reinforce these shortcuts and limit generalization. We introduce Paidex, a vision-language-action model pretrained on approximately 200,000 hours of egocentric human demonstrations. We align hand trajectories with automatically generated Dense Interaction Captions describing the scene and each hand&amp;#x27;s actions and targets. These captions distinguish actions within a scene and link similar skills across scenes. To help preserve the backbone&amp;#x27;s vision-language capabilities, we extend next-token prediction to discrete actions and jointly train a continuous action expert via flow matching. Our progress model, Yuheng, guides reinforcement learning by scoring how much each action segment advances the task. Paidex achieves 50.3% success on HandsOn Core-50 versus 43.0% for TouchWAM. On DexJoCo-X Training v1, Paidex averages 70.67% success across seven hands versus 41.62% for Being-H0.5 with FAAS. On Bench2Dex, Paidex earns a composite score of 72.32 and achieves 61.62% success in the Full setting, comparable to the 61.54% reported for GPT-6 Astra with in-context learning and a 10times execution budget. Across six real-world tasks, Paidex averages 28.3% success with 10 demonstrations per task, compared with 10.0% for π_{0.5} with 50. After fine-tuning on 50 demonstrations per task and reinforcement learning on autonomous and expert-corrected rollouts, Paidex reaches 66.7%, 56.7 percentage points above the same π_{0.5} baseline.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.44304"&gt;arXiv:2612.44304&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.44304"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
       <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
     </item>
     <item>
@@ -112,6 +665,102 @@
       <dc:creator>Yi-Hsuan Tsai</dc:creator>
       <dc:creator>Wei-Chen Chiu</dc:creator>
       <description>&lt;p&gt;Referring Audio-Visual Segmentation (Ref-AVS) aims to segment object described by natural-language expressions in audio-visual scenes. A central challenge is audio grounding: even when expressions require acoustic evidence (e.g., the loudest sounding object), models may ignore audio by simply exploiting spurious visual-text correlations. To mitigate shortcut learning in Ref-AVS, we propose CATI, a data-centric counterfactual augmentation pipeline that re-pairs acoustic states with matched expressions via Counterfactual Audio-Text Intervention with three functional stages: isolating sound sources, intervening on acoustic attributes (e.g., volume), and recombining them with matched expressions to form counterfactual training samples. This process is designed to reduce reliance on spurious visual-text shortcuts by generating intervention-inspired training samples. To learn from the intervened data without sacrificing performance on standard tasks, we propose MISA, an audio-video MLLM-based segmentation framework. MISA aligns acoustic representations with language instructions, ensuring sensitivity to subtle acoustic cues in counterfactual scenarios while preserving robust multimodal behavior. To diagnose modality reliance, we introduce C-Ref-AVSBench, which splits test expressions into Audio-Centric, AV-Grounded, and Visual-Centric subsets. Experiments show that CATI and MISA consistently improve Audio-Centric performance, indicating more reliable use of the audio modality. Because a counterfactual pair requires several concurrent separable sources, the gains concentrate in the categories where such scenes are common, without degrading the other subsets. Project page: https://kyoyachuan.github.io/CATI/.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.44220"&gt;arXiv:2612.44220&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.44220"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>BlenderWorks: Can Multimodal Agents Do Real Work in Blender?</title>
+      <link>https://huggingface.co/papers/2612.43824</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.43824</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Tianfei Ren</dc:creator>
+      <dc:creator>Minhao Jing</dc:creator>
+      <dc:creator>Haodong Li</dc:creator>
+      <dc:creator>Yiran Zhu</dc:creator>
+      <dc:creator>Zhen Fang</dc:creator>
+      <dc:creator>Bo Zhao</dc:creator>
+      <dc:creator>Xiuyang Wu</dc:creator>
+      <dc:creator>Chenxi Sun</dc:creator>
+      <dc:creator>Hai Huang</dc:creator>
+      <dc:creator>Yan Feng</dc:creator>
+      <dc:creator>Hengyi Wang</dc:creator>
+      <dc:creator>Xinge Peng</dc:creator>
+      <dc:creator>Yongxuan Lv</dc:creator>
+      <dc:creator>Ruibing Wang</dc:creator>
+      <dc:creator>Yuzhu Wang</dc:creator>
+      <dc:creator>Yao Zhang</dc:creator>
+      <dc:creator>Lin Chen</dc:creator>
+      <dc:creator>Zehui Chen</dc:creator>
+      <dc:creator>Jie Huang</dc:creator>
+      <dc:creator>Feng Zhao</dc:creator>
+      <description>&lt;p&gt;Multimodal coding agents can already generate plausible 3D assets and scenes in Blender, but whether they can handle real production work remains unclear. A working 3D project is far more than a convincing render: favorable camera angles can hide geometric errors, non-rigid motion, or unintended edits to intact components. We introduce BlenderWorks, a benchmark grounded in real engineering practice for end-to-end 3D work in Blender. Comprising 67 tasks curated from measured drawings, technical manuals, and patents, it spans three core workflows: from-scratch construction (Build), procedural and driven animation (Animate), and scene diagnosis and repair (Revise). To verify open-ended scenes with exact 3D precision, we propose a two-stage Bind-then-Probe protocol: a Bind stage maps custom-named objects and hierarchies to semantic parts; a Probe stage then runs 505 executable checks on 3D geometry, kinematics, baseline preservation, and orthographic form. Benchmarking 8 frontier models shows that GPT-6.2 Sol leads at 81.4%, followed by GPT-6.1 Sol (79.6%) and Kimi K3.1 Pro (71.5%). However, even the strongest models solve fewer than half of the tasks completely (49.3%), struggling with cross-view 3D coherence, rigid-body motion, and non-destructive editing. By separating plausible visuals from working deliverables, BlenderWorks offers a diagnostic testbed for reliable 3D engineering.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.43824"&gt;arXiv:2612.43824&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.43824"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>Harvesting SWE Benchmarks from Wild Vibe Coding Sessions</title>
+      <link>https://huggingface.co/papers/2611.02440</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2611.02440</guid>
+      <pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Ao Lu</dc:creator>
+      <dc:creator>Yuanhao Zeng</dc:creator>
+      <dc:creator>Shaocheng Lan</dc:creator>
+      <dc:creator>Sijie Xu</dc:creator>
+      <dc:creator>Jiacheng Bao</dc:creator>
+      <dc:creator>Kuang Yan</dc:creator>
+      <dc:creator>Heng Lin</dc:creator>
+      <dc:creator>Kan Ren</dc:creator>
+      <description>&lt;p&gt;Development teams need reproducible tasks from their own repositories and workflows to evaluate coding agents. While conversational developer-agent collaboration (&amp;quot;vibe coding&amp;quot;) leaves behind abundant interaction logs, these raw records are noisy and fragmented across turns and sessions, obscuring true task boundaries. We present SessionFarmer, an automated framework that harvests wild coding sessions into self-contained, executable software engineering (SWE) tasks. SessionFarmer aligns dialogues with commit history to consolidate related interactions into goal-centered work episodes, recovering each task&amp;#x27;s specification and execution environment. To ensure reliable evaluation, it pairs code-quality rubrics with unit tests refined through closed-loop calibration. With SessionFarmer, we construct CropChat (242 tasks across 61 public repositories) and CropEnterprise from proprietary enterprise logs. Controlled experiments and expert audits confirm that episode-level consolidation and test calibration yield faithful, non-redundant tasks and reliable verifiers. Across 12 model-harness configurations on CropChat, even the strongest setup reaches only 39.3% Pass@1, with performance sensitive to harness choice and rollout variance.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2611.02440"&gt;arXiv:2611.02440&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2611.02440"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>Rethinking Scene Graphs in the Foundation Model Era: From Visual Relations to World-State Abstractions</title>
+      <link>https://huggingface.co/papers/2612.41457</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.41457</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Shengqiong Wu</dc:creator>
+      <dc:creator>Michael Ying Yang</dc:creator>
+      <dc:creator>Long Chen</dc:creator>
+      <dc:creator>Angela Dai</dc:creator>
+      <dc:creator>Ranjay Krishna</dc:creator>
+      <dc:creator>Hao Fei</dc:creator>
+      <description>&lt;p&gt;Scene graphs were introduced to describe the objects in an image and the relations between them. Researchers have since extended them to environments observed from many viewpoints, to scenes that change over time, and to states over which embodied agents plan and act. Multimodal foundation models are trained to answer questions about objects, their attributes, and their relations without explicit scene graphs, so it is not evident when an explicit scene graph is worth building. This survey examines that question for scene graphs extracted at test time to reason or act, and for those used in training. We study scene graphs of images, text, videos, 3D scenes, and 4D sequences, how they represent space and time, and how they support downstream tasks. For each task, we ask whether a scene graph keeps all the information that the task needs, which we call state sufficiency, and how far published experiments show it. For construction, foundation models supply the vocabulary and the commonsense knowledge, whereas associating entities across observations and updating their states remain open. For use, controlled comparisons show that scene graphs contribute to retrieval, question answering, generation, and simulated navigation, and in the few studies that test it, a model that reads the scene graph alone scores lower than one that reads the raw input. The object states that manipulation needs come mostly from annotation or simulators, and no system yet learns to predict how a scene graph that it estimates itself changes under its own actions. For evaluation, existing metrics measure agreement with sparse annotation, and no standard protocol tests consistency across views or the correctness of updates. We conclude that explicit scene graphs remain worth maintaining for content that has to be checked independently of a foundation model, queried over time, edited, or reused across tasks.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.41457"&gt;arXiv:2612.41457&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.41457"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>The Data Foundations of Multimodal Intelligence: Part 1 Constructing Text and Visual Data for Pretraining and Mid-training</title>
+      <link>https://huggingface.co/papers/2612.39124</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.39124</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Di Yin</dc:creator>
+      <dc:creator>Junru Lu</dc:creator>
+      <dc:creator>Xinyi Dai</dc:creator>
+      <dc:creator>Lingfeng Qiao</dc:creator>
+      <dc:creator>Yunjia Xi</dc:creator>
+      <dc:creator>Qinglong Zhang</dc:creator>
+      <dc:creator>Yun Liu</dc:creator>
+      <dc:creator>Zhijun Chen</dc:creator>
+      <description>&lt;p&gt;Training corpora drawn from the same sources can supply different supervision. Extracting a table as prose may retain its values but lose their units. Keeping a search result in an agent&amp;#x27;s context does not require training the model to predict that result. We survey how such decisions shape text and visual data for pretraining and mid-training, including continued pretraining and annealing. For text, we examine web pages, specialist documents, books, code, and synthetic corpora, followed by multilingual alignment, long-context examples, and interaction trajectories. For vision, we trace how interleaved documents and videos are collected and how captions, spatial annotations, and multi-image tasks are derived from them. Within each category, we distinguish reuse of source material from reuse of methods, reconstruct the common processing steps, and compare the targets and verification procedures of individual datasets. These distinctions clarify what corpus statistics alone cannot establish: whether synthetic text adds independent evidence, whether evaluation data have been excluded, which material can be redistributed, and the model&amp;#x27;s exposure to each modality.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.39124"&gt;arXiv:2612.39124&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.39124"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>CIPS: Correct-Incorrect Prefix Score as a Baseline for RL with Verifiable Rewards</title>
+      <link>https://huggingface.co/papers/2612.36549</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.36549</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Alexander Weers</dc:creator>
+      <dc:creator>Daniel Rueckert</dc:creator>
+      <dc:creator>Martin J. Menten</dc:creator>
+      <description>&lt;p&gt;Reinforcement learning with verifiable rewards (RLVR) is a simple and effective recipe for improving the reasoning capabilities of large language models, but its sequence-level rewards provide only a coarse signal for credit assignment. Cheaper alternatives to process reward models and Monte Carlo sampling use the likelihood of the correct answer as a prefix-level signal, but this likelihood also reflects spurious context and answer syntax rather than reasoning progress alone. We introduce the correct-incorrect prefix score (CIPS), which uses the likelihood of plausible incorrect answers from the same rollout group as a control for these effects. A prefix counts as progress only if it raises the likelihood of correct answers relative to incorrect ones. We show that CIPS is robust to spurious prefix content, retains the prompt-difficulty information of the group-mean baseline, and additionally distinguishes rollouts within a group and along the reasoning trace. Used as a prefix-dependent baseline in place of the group mean, CIPS requires neither a learned reward model nor additional rollouts. For many model scales, two model families, and multiple reasoning tasks, CIPS consistently outperforms outcome-only training and prior dense-credit methods. Additionally, with essentially unchanged step time, it reaches the final performance of Dr. GRPO with about 25% shorter training time. The code is available at https://github.com/aweers/cips.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.36549"&gt;arXiv:2612.36549&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.36549"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>RoboVIF: Do Robots Follow What They Are Shown?</title>
+      <link>https://huggingface.co/papers/2612.35352</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.35352</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Yuyang Liu</dc:creator>
+      <dc:creator>Xueguang Lyu</dc:creator>
+      <dc:creator>Yang Gao</dc:creator>
+      <description>&lt;p&gt;A demonstration can communicate both what to do and how to do it, including spatial and procedural details that are cumbersome to express in words. We formally study visual instruction following (VIF): inferring the task requirements conveyed by a visual demonstration and fulfilling them in the agent&amp;#x27;s own environment. A robot can complete a familiar task without following the demonstration at all. The real test is whether changing the demonstration changes its behavior as intended---and whether that intent survives a change of scene. This calls for a benchmark that systematically varies both visual instructions and execution environments. We therefore introduce RoboVIF, a benchmark designed to put these abilities to the test across diverse robotic manipulation tasks. RoboVIF covers 22 robotic manipulation families of tasks, with over 10M distinct missions. By design, we pair each execution environment with multiple distinct visual instructions that specify different missions, so RoboVIF tests whether a policy follows the specified intent rather than relying on environment cues. RoboVIF also enables the robotics community to separately evaluate generalization to unseen environments and to missions not encountered during training. With evaluations of representative robot policies, RoboVIF provides the community with a shared testbed for advancing visual instruction following toward more general embodied intelligence.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.35352"&gt;arXiv:2612.35352&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.35352"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
       <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
     </item>
     <item>
@@ -129,6 +778,18 @@
       <dc:creator>Pei Fu</dc:creator>
       <dc:creator>Jian Luan</dc:creator>
       <description>&lt;p&gt;Streaming video understanding requires retaining visual history before future queries are known and identifying relevant evidence once they arrive. We present InMem, a framework that uses a frozen answering model&amp;#x27;s forward representations to organize history and backward prediction signals to guide evidence selection. During streaming, InMem detects event transitions in decoder hidden states and groups frames into event blocks with compact low-resolution caches. At query time, integrated gradients estimate each block&amp;#x27;s contribution to answer predictions and guide selection under a fixed visual token budget. For multiple-choice queries, attribution differences across candidate answers favor blocks that distinguish competing hypotheses. The same model then revisits selected source frames at higher spatial resolution with denser temporal sampling to confirm or revise its preliminary prediction. InMem thus couples compact memory with detailed evidence processing, requiring neither auxiliary representation or retrieval models nor backbone updates. Across three streaming video benchmarks and two backbones, InMem achieves the highest overall accuracy among the evaluated training-free memory baselines on StreamArena historical retrospection and S-EMBER. Ablations support the use of decoder representations and prediction attribution for memory organization and evidence selection.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.28931"&gt;arXiv:2612.28931&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.28931"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
+      <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
+    </item>
+    <item>
+      <title>WEAVE: Warp Every Angle via 3D Geometry for Reference-Guided Image Completion</title>
+      <link>https://huggingface.co/papers/2612.31360</link>
+      <guid isPermaLink="false">hf-papers:arxiv:2612.31360</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Kiet A. Nguyen</dc:creator>
+      <dc:creator>Aneesh Vartakavi</dc:creator>
+      <dc:creator>Serdar Cellat</dc:creator>
+      <dc:creator>Ismini Lourentzou</dc:creator>
+      <description>&lt;p&gt;Reference-guided image completion uses auxiliary views of a scene to reconstruct missing image content faithfully. Existing approaches often require per-scene optimization, pairwise alignment, or a fixed number of reference images, limiting their flexibility and practical use. We introduce WEAVE, a feed-forward framework that supports variable numbers of references without per-scene fine-tuning. WEAVE uses camera poses and depths predicted by a strong frozen geometry model to reproject each reference into the target view. These projections form two complementary conditioning inputs: a merged query warp (Q-Warp) providing a target-aligned estimate, and separate reference warps (R-Warps) retaining view-specific details and disagreements that merging would discard. WEAVE combines these inputs with the original references to resolve cross-view discrepancies and synthesize the missing content. Experiments on MegaDepth and RealBench show consistent improvements with both MM-DiT and U-Net backbones. WEAVE achieves state-of-the-art reconstruction performance on both benchmarks, outperforming scene-finetuned methods on RealBench without test-time optimization.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.31360"&gt;arXiv:2612.31360&lt;/a&gt; | &lt;a href="https://arxiv.org/pdf/2612.31360"&gt;PDF&lt;/a&gt;&lt;/p&gt;</description>
       <source url="https://huggingface.co/papers">Hugging Face Daily Papers</source>
     </item>
     <item>
