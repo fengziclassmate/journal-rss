@@ -11,6 +11,19 @@
     "published_at": "2026-12-30T00:00:00+00:00",
     "submitted_at": "2026-12-31T00:00:00+00:00"
   },
+  "2612.49042": {
+    "id": "2612.49042",
+    "title": "Asking or Confirming? How People and Simulated Users Answer AI Agents' Clarifying Questions",
+    "summary": "AI agents built on large language models (LLMs) stop to ask clarifying questions when a request is underspecified. Often the question is a multiple-choice menu. The agent writes the options itself, usually puts its favourite first, and may mark it as recommended. So is the agent asking or confirming? We study the answers to 21,289 such questions that agents put to more than 3,000 people in two public logs, SWE-chat and Agent Arena. Developers working with coding agents take the agent's first option in 59% of the questions. They answer something else in 31% and leave 10% open. For general users, the three shares are 33%, 46% and 21%. We then give a sample of the same questions to LLM-based user simulators. People often leave the menu: they type their own answer or give none. Developers do so in 17% of the sampled questions and general users in 34%. Three Claude models acting as the user do so in at most 4%, even when told how often people do. This accounts for most of their surplus of first options. Once on the menu, Claude Opus 5.6 takes the first option about as often as people. The assistant bias of simulated users looks like siding with the agent, but it is mostly a user who never walks away. Asked for probabilities instead of an answer, Opus predicts which option a person will take better than fixed answer rates do. When an agent asks several questions at once, people mostly leave or keep the menu for all of them. A user simulator should therefore decide about the menu first, mostly once for all questions asked together, and only then choose options. The probabilities also rank an agent's interruptions by how likely a different answer is. Skipping the lowest-ranked quarter keeps 91% (developers) and 85% (general users) of those with a different answer. Evaluations with simulated users should report two baselines that need no model: the first-option rule and fixed answer rates.",
+    "authors": [
+      "Zihan Chen",
+      "Di Zhu",
+      "Zixuan Li",
+      "Lei Nico Zheng"
+    ],
+    "published_at": "2026-12-30T00:00:00+00:00",
+    "submitted_at": "2026-12-31T00:00:00+00:00"
+  },
   "2612.48994": {
     "id": "2612.48994",
     "title": "Omni Agents' Last Exam",
@@ -321,6 +334,17 @@
       "Yun Liu",
       "Haoyu Cao",
       "Zhijun Chen"
+    ],
+    "published_at": "2026-12-30T00:00:00+00:00",
+    "submitted_at": "2026-12-31T00:00:00+00:00"
+  },
+  "2612.47693": {
+    "id": "2612.47693",
+    "title": "ByteHand: How Many Bytes Do We Need for 2D Hand Pose Estimation?",
+    "summary": "Hand pose estimation enables users to interact with wearable devices such as smart glasses through gestures. As more vision tasks run locally on these devices, the storage available to each task becomes limited. While compact networks reduce the number of learned parameters, the space required to decode the weights and compute a prediction can itself account for a substantial fraction of a small model. We propose ByteHand, a method for 2D hand pose estimation from a single 64 X 64 RGB hand image. ByteHand predicts 21 joint locations under a shared storage budget for code and weights. To represent many hand orientations with few parameters, we reuse each appearance filter across rotations and reflections through circular correlation. We then score fingers individually and refine joint locations in local bone coordinates. On FreiHAND, PCK@0.1 measures the percentage of joints localized within 10% of the crop width. ByteHand scores 33.07% in 1,017 bytes and 55.44% in 16,374 bytes.",
+    "authors": [
+      "Daniel Sungho Jung",
+      "Kyoung Mu Lee"
     ],
     "published_at": "2026-12-30T00:00:00+00:00",
     "submitted_at": "2026-12-31T00:00:00+00:00"
@@ -647,6 +671,17 @@
     "published_at": "2026-12-28T00:00:00+00:00",
     "submitted_at": "2026-12-31T00:00:00+00:00"
   },
+  "2612.44631": {
+    "id": "2612.44631",
+    "title": "Analysing foreign information manipulation and interference (FIMI) and disinformation with MISP",
+    "summary": "This paper shows how analysts can use MISP, an open-source threat intelligence platform, to investigate foreign information manipulation and interference (FIMI) and disinformation. Evidence that a message circulated may tell us little about who coordinated its spread or what effect it had. The MISP standard lets analysts record these as separate questions and link each assessment to the evidence that supports or challenges it. Recent additions to MISP and its data libraries support this work from initial collection through review, correction and sharing with partners. We map guidance from the European External Action Service to MISP records and illustrate their use with examples from the Mueller report and VIGINUM's investigation of Rokh Solis. In a fictional case, we test whether a partner can trace a correction back to the original assessment and a reviewer's objection. In MISP 3.0.2, the Event JSON export preserved both source links and the link to the original assessment. The tested STIX 2.1 conversion lost all three. These results show why analysts need to check that recipients can reconstruct the reasoning behind a shared assessment.",
+    "authors": [
+      "Alexandre Dulaunoy",
+      "Cédric Bonhomme"
+    ],
+    "published_at": "2026-12-28T00:00:00+00:00",
+    "submitted_at": "2026-12-31T00:00:00+00:00"
+  },
   "2612.44628": {
     "id": "2612.44628",
     "title": "GoodRUA: A Practical Recipe for Efficient Post-Training of Robot-Use Agents",
@@ -829,6 +864,19 @@
       "Ismini Lourentzou"
     ],
     "published_at": "2026-12-18T00:00:00+00:00",
+    "submitted_at": "2026-12-31T00:00:00+00:00"
+  },
+  "2612.29415": {
+    "id": "2612.29415",
+    "title": "DuplexKV: Understanding and Learning KV Cache Eviction in Full-Duplex Speech Models",
+    "summary": "Full-duplex spoken dialogue models listen and speak at once, and every audio frame of both speakers appends key-value states to the cache, so its memory grows with elapsed session time, even during silence, rather than only with the amount of speech exchanged. We first analyze what this cache holds on two full-duplex models, MiniCPM-o 4.5 and Raon-SpeechChat. The cost of losing a token depends not only on its recency and accumulated attention but also on its content and on whether the token belongs to the user or to the agent. Eviction under a budget can also leave the model taking the turn while the reply loses its content, a failure that the next-token loss tracks poorly because the loss scores a given reply token by token rather than the reply that the model generates under eviction. We propose DuplexKV, a lightweight L_0-Gate trained jointly with the backbone under a fixed cache budget with an L_0-regularized objective and combined with attention and recency at inference, together with Judged Eviction Tuning (JET), which tunes the gate on an LLM judge's verdicts about the replies the model generates. On the user interruption task of Full-Duplex-Bench, DuplexKV with JET attains the highest judge score among prior eviction policies on both backbones even at small budgets, responding to almost every interruption, and its advantage grows as conversations become longer.",
+    "authors": [
+      "Jungwon Choi",
+      "Saehoon Kim",
+      "Byungseok Roh",
+      "Juho Lee"
+    ],
+    "published_at": "2026-12-17T00:00:00+00:00",
     "submitted_at": "2026-12-31T00:00:00+00:00"
   },
   "2612.47147": {
@@ -18195,106 +18243,5 @@
     ],
     "published_at": "2026-11-21T00:00:00+00:00",
     "submitted_at": "2026-12-04T00:00:00+00:00"
-  },
-  "2611.25460": {
-    "id": "2611.25460",
-    "title": "LoongForge-Embodied: A Unified Framework for Training Heterogeneous Embodied Models",
-    "summary": "Training Vision-Language-Action (VLA) models and World-Action Models (WAMs) is computationally expensive, while their heterogeneous architectures and fragmented training stacks make system optimizations difficult to reuse across models. To address these challenges, we present LoongForge-Embodied, a native-PyTorch framework that unifies and accelerates the training of heterogeneous embodied models. At its core, LoongForge-Embodied introduces a common abstraction layer that decouples model-specific implementations from shared training infrastructure, enabling cross-model reuse without constraining individual architectures or execution requirements. Buildingon this unified infrastructure, the framework combines reusable acceleration mechanisms with model-specific and hardware-aware optimization strategies across computation, execution, memory, data I/O, and distributed communication, including FP8-based communication optimizations for DDP and FSDP. Beyond training acceleration, LoongForge-Embodied integrates a unified data infrastructure with a pipeline for synthesizing robot data from egocentric data, and an efficient evaluation framework that supports concurrency and optimized computation in simulator. Experiments across representative VLA and WAM models demonstrate 1.47x-4.38x end-to-end training throughput improvements over their corresponding open-source baselines, as well as 4.1x-23.2x faster evaluation under the same protocols.",
-    "authors": [
-      "LoongForge Team"
-    ],
-    "published_at": "2026-11-19T00:00:00+00:00",
-    "submitted_at": "2026-12-04T00:00:00+00:00"
-  },
-  "2612.04362": {
-    "id": "2612.04362",
-    "title": "EmbodiVerse: Benchmarking General Physical Intelligence for Open-World Embodiments",
-    "summary": "Existing benchmarks for physical AI remain concentrated on a narrow range of robotic platforms and activities, limiting their ability to assess unfamiliar embodiment use in unexpected conditions. We introduce EmbodiVerse, the first large-scale benchmark focused on open-world embodiments and task scenarios. It comprises 1,000 tasks spanning 143 embodiments, derived from real-world scenarios and constructed through a comprehensive real-to-sim pipeline. Beyond ideal operating conditions, EmbodiVerse incorporates disruptions encountered in practical deployment, evaluating adaptation to missing configuration information, sensor faults, and actuator faults. Extensive experiments reveal emerging embodiment awareness and online identification as frontier foundation models perform manipulation and locomotion across diverse morphologies. Yet translating this understanding into reliable, safe action remains challenging for precise contact control and continuous dynamic stabilization. By open-sourcing EmbodiVerse, we provide a shared platform for advancing physical AI in the open world.",
-    "authors": [
-      "Chengyang Li",
-      "Bai Xu",
-      "Chi Su",
-      "Anqi Li",
-      "Haowen Sun",
-      "Kui Wu",
-      "Li Lin",
-      "Yiming Shi",
-      "Jinshan Ren",
-      "Fengrui Tian",
-      "Chenhao Li",
-      "Maximilian Schmitz",
-      "Zhiyang Dou",
-      "Zhen Wu",
-      "Zihan Wang",
-      "Shuangyu Xie",
-      "Kaiyuan Chen",
-      "Yuxin Chen",
-      "Thomas Tian",
-      "Boris Ivanovic",
-      "Yi Ru Wang",
-      "Kolento Hou",
-      "Yuxuan Kuang",
-      "Xiangtong Yao",
-      "Yi Xie",
-      "Jiahui Lei",
-      "Wentao Zhu",
-      "Yizhou Wang",
-      "Yueqi Duan",
-      "Mingsheng Long",
-      "Mingyu Ding",
-      "Alois Knoll",
-      "Jan Peters",
-      "Danica Kragic",
-      "Aude Billard",
-      "Robert Katzschmann",
-      "Dhruv Shah",
-      "Wojciech Matusik",
-      "Marco Pavone",
-      "Abhishek Gupta",
-      "Dieter Fox",
-      "Masayoshi Tomizuka",
-      "Ken Goldberg",
-      "Jitendra Malik",
-      "Zhaoshuo Li",
-      "C. Karen Liu",
-      "Jiajun Wu",
-      "Jianfei Yang",
-      "Shuran Song",
-      "Linxi \"Jim\" Fan",
-      "Ming-Yu Liu",
-      "Pieter Abbeel",
-      "Jialong Wu",
-      "Fangfu Liu",
-      "Jiangran Lyu"
-    ],
-    "published_at": "2026-12-02T00:00:00+00:00",
-    "submitted_at": "2026-12-03T00:00:00+00:00"
-  },
-  "2612.04360": {
-    "id": "2612.04360",
-    "title": "AnyH: One Action-Chunking Policy for Any Execution Horizon",
-    "summary": "Modern robot manipulation policies predict action chunks and execute a prefix before replanning. The execution horizon governs a fundamental deployment trade-off: short horizons exhaust their action queue when inference is delayed, whereas long horizons commit to outdated observations as the scene evolves. Existing chunking policies nevertheless fix the execution horizon during training, leaving one model unable to adapt as latency and scene speed change online. We present AnyH, a horizon-conditioned policy that turns the execution horizon into an explicit runtime command across the integer range [2, H_{max}], including off-menu lengths never seen during training. We combine horizon-conditioned prefix learning across a sparse training menu with single-pass flow-map generation that preserves one-step inference at every requested length, and formulate a feasible-horizon deployment interface that separates horizon execution from external horizon selection. Evaluated across three policy backbones (A2A, Consistency Policy, and π_{0.5}) in simulation and on a physical Franka arm, our method matches or exceeds separately trained per-horizon specialists across all trained horizons while interpolating smoothly to untrained integer requests. Its single-pass generator runs 11-12x faster than ten-step flow sampling, eliminates zero-success regimes across varying conveyor speeds and latencies, and completes 59 of 60 physical trials under injected inference delays.",
-    "authors": [
-      "Guian Fang",
-      "Hai Ci",
-      "Mike Zheng Shou"
-    ],
-    "published_at": "2026-12-02T00:00:00+00:00",
-    "submitted_at": "2026-12-03T00:00:00+00:00"
-  },
-  "2612.04359": {
-    "id": "2612.04359",
-    "title": "WAMderer: Spatially Grounded World-Action Model for Coherent Traversals",
-    "summary": "Imagining traversals from sparse egocentric observations and a goal image requires predicting where to move and what to see. Yet joint generation can produce camera trajectories that disagree with viewpoint changes in the video. We introduce WAMderer, a spatially grounded world-action generation framework that jointly models camera motion and visual observations using image-aligned camera-ray tokens and shared spatiotemporal positional encoding. To capture 3D scene structure, we further introduce an auxiliary depth branch predicting depth from shared features. We incorporate goal-relative supervision to encourage movement toward the destination, and develop a geometry-guided residual consistency loss to promote coherent visual predictions across viewpoints. We construct a CARLA traversal dataset with aligned RGB, depth, and camera poses, and evaluate video-action coherence by comparing predicted trajectories with motion recovered from generated videos. Experiments on synthetic and unseen real-world benchmarks demonstrate superior performance across most metrics. Our code will be publicly released.",
-    "authors": [
-      "Siyoon Jin",
-      "Dahyun Chung",
-      "Deokhwa Kim",
-      "Kwonyoung Kim",
-      "Seungryong Kim",
-      "Somi Jeong"
-    ],
-    "published_at": "2026-12-02T00:00:00+00:00",
-    "submitted_at": "2026-12-03T00:00:00+00:00"
   }
 }
